@@ -1,0 +1,1344 @@
+﻿{
+  "code": 200,
+  "data": [
+    {
+      "path": "/nexpro/dashboard",
+      "name": "nexproDashboard",
+      "component": "/nexpro/dashboard/index",
+      "meta": {
+        "icon": "Odometer",
+        "title": "Dashboard",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": true
+      }
+    },
+    {
+      "path": "/nexpro/master-data",
+      "name": "masterData",
+      "meta": {
+        "icon": "Document",
+        "title": "Master Data",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/nexpro/namaProyek",
+          "name": "nexproNamaProyek",
+          "component": "/nexpro/masterProyek/index",
+          "meta": {
+            "icon": "Folder",
+            "title": "Nama Proyek",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/nexpro/masterPekerjaan",
+          "name": "nexproMasterPekerjaan",
+          "component": "/nexpro/informasiPekerjaan/index",
+          "meta": {
+            "icon": "Document",
+            "title": "Informasi Pekerjaan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/nexpro/jenisPekerjaan",
+          "name": "nexproJenisPekerjaan",
+          "component": "/nexpro/masterPekerjaan/index",
+          "meta": {
+            "icon": "List",
+            "title": "Jenis Pekerjaan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/nexpro/jenisMaterial",
+          "name": "nexproJenisMaterial",
+          "component": "/nexpro/jenisMaterial/index",
+          "meta": {
+            "icon": "Box",
+            "title": "Jenis Material",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/nexpro/data-pelaksana",
+      "name": "dataPelaksana",
+      "meta": {
+        "icon": "User",
+        "title": "Data Pelaksana",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/nexpro/masterPelaksana",
+          "name": "nexproMasterPelaksana",
+          "component": "/nexpro/masterPelaksana/index",
+          "meta": {
+            "icon": "User",
+            "title": "Daftar Pelaksana",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/nexpro/penugasanProyek",
+          "name": "nexproPenugasanProyek",
+          "component": "/nexpro/penugasanProyek/index",
+          "meta": {
+            "icon": "Sort",
+            "title": "Penugasan Pelaksana",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/nexpro/pelaksanaan",
+      "name": "pelaksanaan",
+      "meta": {
+        "icon": "Operation",
+        "title": "Pelaksanaan",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/nexpro/materialDiterima",
+          "name": "nexproMaterialDiterima",
+          "component": "/nexpro/materialDiterima/index",
+          "meta": {
+            "icon": "Box",
+            "title": "Material Diterima",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/nexpro/opnameLapangan",
+          "name": "nexproOpnameLapangan",
+          "component": "/nexpro/opnameLapangan/index",
+          "meta": {
+            "icon": "Monitor",
+            "title": "Jumlah Opname",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/nexpro/rekapitulasi",
+          "name": "nexproRekapitulasi",
+          "component": "/nexpro/placeholder/index",
+          "meta": {
+            "icon": "DataAnalysis",
+            "title": "Rekapitulasi",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/manajemen-akun",
+      "name": "manajemenAkun",
+      "meta": {
+        "icon": "Setting",
+        "title": "Manajemen Akun",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/nexpro/personalisasiUser",
+          "name": "nexproPersonalisasiUser",
+          "component": "/nexpro/placeholder/index",
+          "meta": {
+            "icon": "User",
+            "title": "Personalisasi User",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/pricing",
+          "name": "pricing",
+          "component": "/pricing/index",
+          "meta": {
+            "icon": "Money",
+            "title": "Pricing",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/billing",
+          "name": "billing",
+          "component": "/billing/index",
+          "meta": {
+            "icon": "Bill",
+            "title": "Billing",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/nexpro/tautan-eksternal",
+      "name": "tautanEksternal",
+      "meta": {
+        "icon": "Link",
+        "title": "Tautan Eksternal",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/nexpro/tautan/website",
+          "name": "nexproWebsite",
+          "component": "/nexpro/placeholder/index",
+          "meta": {
+            "icon": "House",
+            "title": "Website",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true,
+            "placeholderType": "external"
+          }
+        },
+        {
+          "path": "/nexpro/tautan/pusat-bantuan",
+          "name": "nexproPusatBantuan",
+          "component": "/nexpro/placeholder/index",
+          "meta": {
+            "icon": "Service",
+            "title": "Pusat Bantuan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true,
+            "placeholderType": "external"
+          }
+        },
+        {
+          "path": "/nexpro/tautan/panduan",
+          "name": "nexproPanduan",
+          "component": "/nexpro/placeholder/index",
+          "meta": {
+            "icon": "Reading",
+            "title": "Panduan Penggunaan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true,
+            "placeholderType": "external"
+          }
+        },
+        {
+          "path": "/nexpro/tautan/kontak",
+          "name": "nexproKontakDukungan",
+          "component": "/nexpro/placeholder/index",
+          "meta": {
+            "icon": "Phone",
+            "title": "Kontak Dukungan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true,
+            "placeholderType": "external"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/demo-aplikasi",
+      "name": "demoAplikasi",
+      "redirect": "/dashboard/dataVisualize",
+      "meta": {
+        "title": "Demo Aplikasi"
+      },
+      "children": [
+        {
+          "path": "/home/index",
+          "name": "home",
+          "component": "/home/index",
+          "meta": {
+            "icon": "HomeFilled",
+            "title": "Beranda Demo",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": true,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/dataScreen",
+          "name": "dataScreen",
+          "component": "/dataScreen/index",
+          "meta": {
+            "icon": "Histogram",
+            "title": "Layar Visualisasi",
+            "isLink": "",
+            "isHide": false,
+            "isFull": true,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/proTable",
+          "name": "proTable",
+          "redirect": "/proTable/useProTable",
+          "meta": {
+            "icon": "MessageBox",
+            "title": "Data dan Tabel",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/proTable/useProTable",
+              "name": "useProTable",
+              "component": "/proTable/useProTable/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Daftar Data",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              },
+              "children": [
+                {
+                  "path": "/proTable/useProTable/detail/:id",
+                  "name": "useProTableDetail",
+                  "component": "/proTable/useProTable/detail",
+                  "meta": {
+                    "icon": "Menu",
+                    "title": "ProTable ÃƒÆ’Ã‚Â¨Ãƒâ€šÃ‚Â¯Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â¦Ãƒâ€ Ã¢â‚¬â„¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦",
+                    "activeMenu": "/proTable/useProTable",
+                    "isLink": "",
+                    "isHide": true,
+                    "isFull": false,
+                    "isAffix": false,
+                    "isKeepAlive": true
+                  }
+                }
+              ]
+            },
+            {
+              "path": "/proTable/useTreeFilter",
+              "name": "useTreeFilter",
+              "component": "/proTable/useTreeFilter/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Filter Bertingkat",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/proTable/useTreeFilter/detail/:id",
+              "name": "useTreeFilterDetail",
+              "component": "/proTable/useTreeFilter/detail",
+              "meta": {
+                "icon": "Menu",
+                "title": "TreeFilter ÃƒÆ’Ã‚Â¨Ãƒâ€šÃ‚Â¯Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â¦Ãƒâ€ Ã¢â‚¬â„¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦",
+                "activeMenu": "/proTable/useTreeFilter",
+                "isLink": "",
+                "isHide": true,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/proTable/useSelectFilter",
+              "name": "useSelectFilter",
+              "component": "/proTable/useSelectFilter/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Filter Pilihan",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/proTable/treeProTable",
+              "name": "treeProTable",
+              "component": "/proTable/treeProTable/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Tabel Hierarki",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/proTable/complexProTable",
+              "name": "complexProTable",
+              "component": "/proTable/complexProTable/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Tabel Lanjutan",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/proTable/document",
+              "name": "proTableDocument",
+              "component": "/proTable/document/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Panduan Tabel",
+                "isLink": "https://juejin.cn/post/7166068828202336263/#heading-14",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/auth",
+          "name": "auth",
+          "redirect": "/auth/menu",
+          "meta": {
+            "icon": "Lock",
+            "title": "Akses dan Izin",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/auth/menu",
+              "name": "authMenu",
+              "component": "/auth/menu/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Hak Akses Menu",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/auth/button",
+              "name": "authButton",
+              "component": "/auth/button/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Hak Akses Tombol",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/assembly",
+          "name": "assembly",
+          "redirect": "/assembly/guide",
+          "meta": {
+            "icon": "Briefcase",
+            "title": "Komponen Aplikasi",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/assembly/guide",
+              "name": "guide",
+              "component": "/assembly/guide/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Panduan Komponen",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/tabs",
+              "name": "tabs",
+              "component": "/assembly/tabs/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Tab dan Navigasi",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              },
+              "children": [
+                {
+                  "path": "/assembly/tabs/detail/:id",
+                  "name": "tabsDetail",
+                  "component": "/assembly/tabs/detail",
+                  "meta": {
+                    "icon": "Menu",
+                    "title": "Tab ÃƒÆ’Ã‚Â¨Ãƒâ€šÃ‚Â¯Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â¦Ãƒâ€ Ã¢â‚¬â„¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦",
+                    "activeMenu": "/assembly/tabs",
+                    "isLink": "",
+                    "isHide": true,
+                    "isFull": false,
+                    "isAffix": false,
+                    "isKeepAlive": true
+                  }
+                }
+              ]
+            },
+            {
+              "path": "/assembly/selectIcon",
+              "name": "selectIcon",
+              "component": "/assembly/selectIcon/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Pemilih Ikon",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/selectFilter",
+              "name": "selectFilter",
+              "component": "/assembly/selectFilter/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Filter Pilihan",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/treeFilter",
+              "name": "treeFilter",
+              "component": "/assembly/treeFilter/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Filter Hierarki",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/svgIcon",
+              "name": "svgIcon",
+              "component": "/assembly/svgIcon/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Ikon Aplikasi",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/uploadFile",
+              "name": "uploadFile",
+              "component": "/assembly/uploadFile/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Unggah Berkas",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/batchImport",
+              "name": "batchImport",
+              "component": "/assembly/batchImport/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Impor Data",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/wangEditor",
+              "name": "wangEditor",
+              "component": "/assembly/wangEditor/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Editor Teks",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/assembly/draggable",
+              "name": "draggable",
+              "component": "/assembly/draggable/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Atur Urutan",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/dashboard",
+          "name": "dashboard",
+          "redirect": "/dashboard/dataVisualize",
+          "meta": {
+            "icon": "Odometer",
+            "title": "Dashboard",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/dashboard/dataVisualize",
+              "name": "dataVisualize",
+              "component": "/dashboard/dataVisualize/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Visualisasi Data",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/form",
+          "name": "form",
+          "redirect": "/form/proForm",
+          "meta": {
+            "icon": "Tickets",
+            "title": "Formulir",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/form/proForm",
+              "name": "proForm",
+              "component": "/form/proForm/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Formulir Lengkap",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/form/basicForm",
+              "name": "basicForm",
+              "component": "/form/basicForm/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Formulir Dasar",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/form/validateForm",
+              "name": "validateForm",
+              "component": "/form/validateForm/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Validasi Formulir",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/form/dynamicForm",
+              "name": "dynamicForm",
+              "component": "/form/dynamicForm/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Formulir Dinamis",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/echarts",
+          "name": "echarts",
+          "redirect": "/echarts/waterChart",
+          "meta": {
+            "icon": "TrendCharts",
+            "title": "Grafik dan Statistik",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/echarts/waterChart",
+              "name": "waterChart",
+              "component": "/echarts/waterChart/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Grafik Progres",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/echarts/columnChart",
+              "name": "columnChart",
+              "component": "/echarts/columnChart/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Grafik Batang",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/echarts/lineChart",
+              "name": "lineChart",
+              "component": "/echarts/lineChart/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Grafik Garis",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/echarts/pieChart",
+              "name": "pieChart",
+              "component": "/echarts/pieChart/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Grafik Lingkaran",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/echarts/radarChart",
+              "name": "radarChart",
+              "component": "/echarts/radarChart/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Grafik Radar",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/echarts/nestedChart",
+              "name": "nestedChart",
+              "component": "/echarts/nestedChart/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Grafik Kombinasi",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/directives",
+          "name": "directives",
+          "redirect": "/directives/copyDirect",
+          "meta": {
+            "icon": "Stamp",
+            "title": "Interaksi",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/directives/copyDirect",
+              "name": "copyDirect",
+              "component": "/directives/copyDirect/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Salin Teks",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/directives/watermarkDirect",
+              "name": "watermarkDirect",
+              "component": "/directives/watermarkDirect/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Tanda Air",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/directives/dragDirect",
+              "name": "dragDirect",
+              "component": "/directives/dragDirect/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Geser Elemen",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/directives/debounceDirect",
+              "name": "debounceDirect",
+              "component": "/directives/debounceDirect/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Cegah Aksi Berulang",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/directives/throttleDirect",
+              "name": "throttleDirect",
+              "component": "/directives/throttleDirect/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Batasi Frekuensi Aksi",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/directives/longpressDirect",
+              "name": "longpressDirect",
+              "component": "/directives/longpressDirect/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Tekan dan Tahan",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/menu",
+          "name": "menu",
+          "redirect": "/menu/menu1",
+          "meta": {
+            "icon": "List",
+            "title": "Navigasi",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/menu/menu1",
+              "name": "menu1",
+              "component": "/menu/menu1/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Contoh Menu 1",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/menu/menu2",
+              "name": "menu2",
+              "redirect": "/menu/menu2/menu21",
+              "meta": {
+                "icon": "Menu",
+                "title": "Menu Bertingkat",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              },
+              "children": [
+                {
+                  "path": "/menu/menu2/menu21",
+                  "name": "menu21",
+                  "component": "/menu/menu2/menu21/index",
+                  "meta": {
+                    "icon": "Menu",
+                    "title": "Submenu 2.1",
+                    "isLink": "",
+                    "isHide": false,
+                    "isFull": false,
+                    "isAffix": false,
+                    "isKeepAlive": true
+                  }
+                },
+                {
+                  "path": "/menu/menu2/menu22",
+                  "name": "menu22",
+                  "redirect": "/menu/menu2/menu22/menu221",
+                  "meta": {
+                    "icon": "Menu",
+                    "title": "Submenu 2.2",
+                    "isLink": "",
+                    "isHide": false,
+                    "isFull": false,
+                    "isAffix": false,
+                    "isKeepAlive": true
+                  },
+                  "children": [
+                    {
+                      "path": "/menu/menu2/menu22/menu221",
+                      "name": "menu221",
+                      "component": "/menu/menu2/menu22/menu221/index",
+                      "meta": {
+                        "icon": "Menu",
+                        "title": "Submenu 2.2.1",
+                        "isLink": "",
+                        "isHide": false,
+                        "isFull": false,
+                        "isAffix": false,
+                        "isKeepAlive": true
+                      }
+                    },
+                    {
+                      "path": "/menu/menu2/menu22/menu222",
+                      "name": "menu222",
+                      "component": "/menu/menu2/menu22/menu222/index",
+                      "meta": {
+                        "icon": "Menu",
+                        "title": "Submenu 2.2.2",
+                        "isLink": "",
+                        "isHide": false,
+                        "isFull": false,
+                        "isAffix": false,
+                        "isKeepAlive": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "path": "/menu/menu2/menu23",
+                  "name": "menu23",
+                  "component": "/menu/menu2/menu23/index",
+                  "meta": {
+                    "icon": "Menu",
+                    "title": "Submenu 2.3",
+                    "isLink": "",
+                    "isHide": false,
+                    "isFull": false,
+                    "isAffix": false,
+                    "isKeepAlive": true
+                  }
+                }
+              ]
+            },
+            {
+              "path": "/menu/menu3",
+              "name": "menu3",
+              "component": "/menu/menu3/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Contoh Menu 3",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/system",
+          "name": "system",
+          "redirect": "/system/accountManage",
+          "meta": {
+            "icon": "Tools",
+            "title": "Manajemen Sistem",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/system/accountManage",
+              "name": "accountManage",
+              "component": "/system/accountManage/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Manajemen Akun",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/system/roleManage",
+              "name": "roleManage",
+              "component": "/system/roleManage/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Manajemen Peran",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/system/menuMange",
+              "name": "menuMange",
+              "component": "/system/menuMange/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Pengaturan Menu",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/system/departmentManage",
+              "name": "departmentManage",
+              "component": "/system/departmentManage/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Manajemen Departemen",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/system/dictManage",
+              "name": "dictManage",
+              "component": "/system/dictManage/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Data Referensi",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/system/timingTask",
+              "name": "timingTask",
+              "component": "/system/timingTask/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Jadwal Tugas",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/system/systemLog",
+              "name": "systemLog",
+              "component": "/system/systemLog/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Log Sistem",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/link",
+          "name": "link",
+          "redirect": "/link/bing",
+          "meta": {
+            "icon": "Paperclip",
+            "title": "Informasi dan Tautan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          },
+          "children": [
+            {
+              "path": "/link/bing",
+              "name": "bing",
+              "component": "/link/bing/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Mesin Pencari",
+                "isLink": "",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/link/github",
+              "name": "github",
+              "component": "/link/github/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Repositori Sumber",
+                "isLink": "https://github.com/Geeker-Admin/Geeker-Admin",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/link/docs",
+              "name": "docs",
+              "component": "/link/docs/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Dokumentasi",
+                "isLink": "https://maicss.com/geeker-admin/",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            },
+            {
+              "path": "/link/juejin",
+              "name": "juejin",
+              "component": "/link/juejin/index",
+              "meta": {
+                "icon": "Menu",
+                "title": "Artikel dan Referensi",
+                "isLink": "https://juejin.cn/user/3263814531551816/posts",
+                "isHide": false,
+                "isFull": false,
+                "isAffix": false,
+                "isKeepAlive": true
+              }
+            }
+          ]
+        },
+        {
+          "path": "/about/index",
+          "name": "about",
+          "component": "/about/index",
+          "meta": {
+            "icon": "InfoFilled",
+            "title": "Tentang Demo",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    }
+  ],
+  "msg": "ÃƒÆ’Ã‚Â¦Ãƒâ€¹Ã¢â‚¬Â Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â¥Ãƒâ€¦Ã‚Â Ãƒâ€¦Ã‚Â¸"
+}
