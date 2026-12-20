@@ -1,16 +1,16 @@
 <template>
   <el-dialog
     v-model="dialogVisible"
-    :title="`批量添加${parameter.title}`"
+    :title="`Tambah banyak ${parameter.title}`"
     :destroy-on-close="true"
     width="580px"
     draggable
   >
     <el-form class="drawer-multiColumn-form" label-width="100px">
-      <el-form-item label="模板下载 :">
-        <el-button type="primary" :icon="Download" @click="downloadTemp"> 点击下载 </el-button>
+      <el-form-item label="Unduh templat:">
+        <el-button type="primary" :icon="Download" @click="downloadTemp"> Unduh </el-button>
       </el-form-item>
-      <el-form-item label="文件上传 :">
+      <el-form-item label="Unggah berkas:">
         <el-upload
           action="#"
           class="upload"
@@ -29,16 +29,18 @@
             <el-icon class="el-icon--upload">
               <upload-filled />
             </el-icon>
-            <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+            <div class="el-upload__text">Seret berkas ke sini atau <em>klik untuk mengunggah</em></div>
           </slot>
           <template #tip>
             <slot name="tip">
-              <div class="el-upload__tip">请上传 .xls , .xlsx 标准格式文件，文件最大为 {{ parameter.fileSize }}M</div>
+              <div class="el-upload__tip">
+                Unggah berkas .xls atau .xlsx, ukuran maksimal {{ parameter.fileSize }} MB
+              </div>
             </slot>
           </template>
         </el-upload>
       </el-form-item>
-      <el-form-item label="数据覆盖 :">
+      <el-form-item label="Timpa data:">
         <el-switch v-model="isCover" />
       </el-form-item>
     </el-form>

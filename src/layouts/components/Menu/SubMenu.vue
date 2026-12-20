@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="subItem in menuList" :key="subItem.path">
     <el-sub-menu v-if="subItem.children?.length" :index="subItem.path">
       <template #title>
@@ -88,5 +88,17 @@ const handleClickMenu = (subItem: MenuOptions) => {
       }
     }
   }
+}
+
+/* NEXPRO: Hilangkan garis indikator menu aktif pada Layout Vertical */
+.layout .el-menu-item.is-active::before {
+  display: none !important;
+}
+
+/* NEXPRO: Hover submenu khusus Layout Vertical */
+.layout .el-sub-menu .el-sub-menu__title:hover,
+.layout .el-sub-menu .el-menu-item:hover {
+  color: #ffffff !important;
+  background-color: #343434 !important;
 }
 </style>

@@ -5,7 +5,6 @@
       <div class="aside-box" :style="{ width: isCollapse ? '65px' : '210px' }">
         <div class="logo flex justify-center items-center">
           <img class="logo-img" src="@/assets/branding/Logo Nexpro.png" alt="NEXPRO" />
-          <span v-show="!isCollapse" class="logo-text">{{ title }}</span>
         </div>
         <el-scrollbar>
           <el-menu
@@ -43,8 +42,6 @@ import MainContainer from '@/layouts/components/Main/index.vue'
 import ToolBarLeft from '@/layouts/components/Header/ToolBarLeft.vue'
 import ToolBarRight from '@/layouts/components/Header/ToolBarRight.vue'
 import SubMenu from '@/layouts/components/Menu/SubMenu.vue'
-
-const title = import.meta.env.VITE_GLOB_APP_TITLE
 
 const route = useRoute()
 const authStore = useAuthStore()

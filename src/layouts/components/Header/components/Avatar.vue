@@ -31,6 +31,7 @@ defineOptions({
 import { ElDropdown, ElDropdownItem, ElDropdownMenu, ElIcon, ElMessage, ElMessageBox } from 'element-plus'
 import { computed, ref } from 'vue'
 import { AuthApi } from '@/api/auth'
+import { DemoAPI } from '@/api/demo'
 import { useUserStore } from '@/stores/modules/user'
 import InfoDialog from './InfoDialog.vue'
 import PasswordDialog from './PasswordDialog.vue'
@@ -43,17 +44,20 @@ const username = computed(() => userStore.userInfo.name)
 
 // 退出登录
 const logout = () => {
-  ElMessageBox.confirm('您是否确认退出登录?', '温馨提示', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+  ElMessageBox.confirm('Apakah Anda yakin ingin keluar?', 'Konfirmasi', {
+    confirmButtonText: 'Keluar',
+    cancelButtonText: 'Batal',
     type: 'warning',
   }).then(async () => {
     // 1.执行退出登录接口
+    if (userStore.userInfo.isDemo) {
+      await DemoAPI.endSession().catch(() => {})
+    }
     await AuthApi.logout()
 
     // 2.清除 Token
     userStore.clearUserInfo()
-    ElMessage.success('退出登录成功！')
+    ElMessage.success('Berhasil keluar.')
     // 3.重定向到登陆页
     logoutWithRedirect(route)
   })

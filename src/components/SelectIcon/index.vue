@@ -21,7 +21,7 @@
       </template>
     </el-input>
     <el-dialog v-model="dialogVisible" :title="placeholder" top="50px" width="66%">
-      <el-input v-model="inputValue" placeholder="搜索图标" size="large" :prefix-icon="Icons.Search" class="my-5" />
+      <el-input v-model="inputValue" placeholder="Cari ikon" size="large" :prefix-icon="Icons.Search" class="my-5" />
       <el-scrollbar v-if="iconsList.length > 0" height="600px">
         <div class="icon-list">
           <div v-for="item in iconsList" :key="item.value" class="icon-item" @click="selectIcon(item)">
@@ -37,7 +37,7 @@
           </div>
         </div>
       </el-scrollbar>
-      <el-empty v-else description="未搜索到您要找的图标~" />
+      <el-empty v-else description="Ikon tidak ditemukan" />
     </el-dialog>
   </div>
 </template>
@@ -77,9 +77,9 @@ interface SelectIconProps {
 
 const props = withDefaults(defineProps<SelectIconProps>(), {
   iconValue: '',
-  title: '请选择图标',
+  title: 'Pilih ikon',
   clearable: true,
-  placeholder: '请选择图标',
+  placeholder: 'Pilih ikon',
 })
 
 // 重新接收一下，防止打包后 clearable 报错

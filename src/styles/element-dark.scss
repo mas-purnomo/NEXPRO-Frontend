@@ -1,5 +1,14 @@
 /* 自定义 element 暗黑模式 */
 html.dark {
+  --el-bg-color-page: #212121;
+
+  background-color: #212121;
+  body,
+  #app,
+  #watermark {
+    background-color: #212121;
+  }
+
   /* wangEditor */
   --w-e-toolbar-color: #eeeeee;
   --w-e-toolbar-bg-color: #141414;

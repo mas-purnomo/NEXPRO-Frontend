@@ -51,11 +51,29 @@ const parentLayoutRoutes: RouteRecordRaw[] = [
         },
       },
       {
+        path: '/daftar',
+        name: 'signupChoice',
+        component: () => import('@/views/account/signup-choice/index.vue'),
+        meta: {
+          title: 'Pilih Jenis Pendaftaran',
+          isPublic: true,
+        },
+      },
+      {
         path: '/masuk-bos',
         name: 'masukBos',
         component: () => import('@/views/account/signup-bos/index.vue'),
         meta: {
           title: 'Daftar Bos',
+          isPublic: true,
+        },
+      },
+      {
+        path: '/daftar-pelaksana',
+        name: 'activatePelaksana',
+        component: () => import('@/views/account/activate-pelaksana/index.vue'),
+        meta: {
+          title: 'Daftar Sebagai Pelaksana',
           isPublic: true,
         },
       },
@@ -145,6 +163,7 @@ router.beforeEach(async (to, from) => {
       userStore.setUserInfo({
         ...userStore.userInfo,
         ...user,
+        isDemo: user.is_demo === true ? true : userStore.userInfo.isDemo,
         isLoggedIn: true,
       })
 

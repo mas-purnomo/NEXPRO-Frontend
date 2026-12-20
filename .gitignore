@@ -75,3 +75,15 @@ src/assets/json/authMenuList.before-navigation*.json
 *.pre-auth-fix
 
 src/assets/mock/
+
+# NEXPRO database and persistent data
+*.db
+*.sqlite
+*.sqlite3
+data/
+archive/
+
+# Historical source snapshots and backups
+*.before_*
+*.bak_*
+*.backup*

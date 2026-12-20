@@ -1,0 +1,99 @@
+{
+  "common": {
+    "add": "Tambah",
+    "address": "Alamat",
+    "collapse": "Ciutkan",
+    "createTime": "Waktu dibuat",
+    "delete": "Hapus",
+    "edit": "Ubah",
+    "email": "Email",
+    "expand": "Perluas",
+    "export": "Ekspor",
+    "gender": "Jenis kelamin",
+    "idCard": "Nomor identitas",
+    "import": "Impor",
+    "index": "No.",
+    "layout": "Tata letak kolom",
+    "operation": "Aksi",
+    "operations": "Aksi",
+    "radio": "Pilihan tunggal",
+    "refresh": "Muat ulang",
+    "reset": "Atur ulang",
+    "resetPassword": "Atur ulang kata sandi",
+    "search": "Cari",
+    "status": "Status",
+    "submit": "Kirim",
+    "title": "Judul",
+    "userStatus": "Status pengguna",
+    "username": "Nama pengguna",
+    "view": "Lihat"
+  },
+  "confirm": "Konfirmasi",
+  "error": {
+    "fePaginationFilterMethodIsRequired": "Metode filter diperlukan untuk pencarian pada tabel dengan halaman di sisi pengguna.",
+    "localeNotSupported": "Bahasa [{locale}] tidak didukung. Periksa konfigurasi bahasa aplikasi.",
+    "notRemoteDictNeedOptions": "Pilihan wajib diisi jika kamus tidak mengambil data dari server.",
+    "tableDataShouldBeArray": "Data tabel harus berupa daftar."
+  },
+  "header": {
+    "changePassword": "Ubah kata sandi",
+    "componentSize": "Ukuran komponen",
+    "darkMode": "Mode gelap",
+    "exitFullScreen": "Keluar dari layar penuh",
+    "fullScreen": "Layar penuh",
+    "greyMode": "Mode abu-abu",
+    "language": "Bahasa",
+    "layoutConfig": "Pengaturan tata letak",
+    "logout": "Keluar",
+    "personalData": "Data pribadi",
+    "primary": "Utama",
+    "theme": "Tema aplikasi",
+    "weakMode": "Mode ramah buta warna"
+  },
+  "home": {
+    "welcome": "Selamat datang"
+  },
+  "proTable": {
+    "asc": "Naik",
+    "colName": "Nama kolom",
+    "colSetting": "Pengaturan kolom",
+    "colShow": "Tampilkan",
+    "colSort": "Urutan",
+    "columnOrder": "Urutan kolom",
+    "desc": "Turun",
+    "expand": "Perluas",
+    "fixed": "Tetapkan posisi",
+    "index": "Nomor",
+    "left": "Kiri",
+    "noColSetting": "Tidak ada kolom yang dapat diatur",
+    "operation": "Aksi",
+    "radio": "Pilihan tunggal",
+    "right": "Kanan",
+    "selection": "Pilih",
+    "sort": "Urutkan",
+    "unset": "Tidak diatur",
+    "width": "Lebar"
+  },
+  "protable": {
+    "export": "Ekspor",
+    "import": "Impor"
+  },
+  "reset": "Atur ulang",
+  "system": {
+    "dictManage": {
+      "dictCode": "Kode kamus",
+      "dictName": "Nama kamus",
+      "remark": "Catatan",
+      "status": "Status"
+    }
+  },
+  "tabs": {
+    "closeAll": "Tutup semua",
+    "closeCurrent": "Tutup tab ini",
+    "closeLeft": "Tutup tab di kiri",
+    "closeOther": "Tutup tab lain",
+    "closeRight": "Tutup tab di kanan",
+    "maximize": "Perbesar",
+    "refresh": "Muat ulang"
+  }
+}

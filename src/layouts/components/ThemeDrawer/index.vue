@@ -1,12 +1,12 @@
 <template>
-  <el-drawer v-model="drawerVisible" title="布局设置" size="290px">
+  <el-drawer v-model="drawerVisible" title="Pengaturan tampilan" size="290px">
     <!-- 布局样式 -->
     <el-divider class="divider" content-position="center">
       <el-icon><Notification /></el-icon>
-      布局样式
+      Tata letak
     </el-divider>
     <div class="layout-box">
-      <el-tooltip effect="dark" content="纵向" placement="top" :show-after="200">
+      <el-tooltip effect="dark" content="Vertikal" placement="top" :show-after="200">
         <div
           :class="['layout-item layout-vertical', { 'is-active': layout == 'vertical' }]"
           @click="setLayout('vertical')"
@@ -21,7 +21,7 @@
           </el-icon>
         </div>
       </el-tooltip>
-      <el-tooltip effect="dark" content="经典" placement="top" :show-after="200">
+      <el-tooltip effect="dark" content="Klasik" placement="top" :show-after="200">
         <div
           :class="['layout-item layout-classic', { 'is-active': layout == 'classic' }]"
           @click="setLayout('classic')"
@@ -36,7 +36,7 @@
           </el-icon>
         </div>
       </el-tooltip>
-      <el-tooltip effect="dark" content="横向" placement="top" :show-after="200">
+      <el-tooltip effect="dark" content="Horizontal" placement="top" :show-after="200">
         <div
           :class="['layout-item layout-transverse', { 'is-active': layout == 'transverse' }]"
           @click="setLayout('transverse')"
@@ -48,7 +48,7 @@
           </el-icon>
         </div>
       </el-tooltip>
-      <el-tooltip effect="dark" content="分栏" placement="top" :show-after="200">
+      <el-tooltip effect="dark" content="Kolom" placement="top" :show-after="200">
         <div
           :class="['layout-item layout-columns', { 'is-active': layout == 'columns' }]"
           @click="setLayout('columns')"
@@ -64,8 +64,8 @@
     </div>
     <div class="theme-item">
       <span>
-        侧边栏反转色
-        <el-tooltip effect="dark" content="侧边栏颜色变为深色模式" placement="top">
+        Balik warna bilah samping
+        <el-tooltip effect="dark" content="Gunakan warna gelap pada bilah samping" placement="top">
           <el-icon><QuestionFilled /></el-icon>
         </el-tooltip>
       </span>
@@ -73,8 +73,8 @@
     </div>
     <div class="theme-item mb-12">
       <span>
-        头部反转色
-        <el-tooltip effect="dark" content="头部颜色变为深色模式" placement="top">
+        Balik warna header
+        <el-tooltip effect="dark" content="Gunakan warna gelap pada header" placement="top">
           <el-icon><QuestionFilled /></el-icon>
         </el-tooltip>
       </span>
@@ -84,60 +84,60 @@
     <!-- 全局主题 -->
     <el-divider class="divider" content-position="center">
       <el-icon><ColdDrink /></el-icon>
-      全局主题
+      Tema
     </el-divider>
     <div class="theme-item">
-      <span>主题颜色</span>
+      <span>Warna tema</span>
       <el-color-picker v-model="primary" :predefine="colorList" @change="changePrimary" />
     </div>
     <div class="theme-item">
-      <span>暗黑模式</span>
+      <span>Mode gelap</span>
       <switch-dark />
     </div>
     <div class="theme-item">
-      <span>灰色模式</span>
+      <span>Mode abu-abu</span>
       <el-switch v-model="isGrey" @change="changeGreyOrWeak('grey', !!$event)" />
     </div>
     <div class="theme-item mb-10">
-      <span>色弱模式</span>
+      <span>Ramah buta warna</span>
       <el-switch v-model="isWeak" @change="changeGreyOrWeak('weak', !!$event)" />
     </div>
 
     <!-- 界面设置 -->
     <el-divider class="divider" content-position="center">
       <el-icon><Setting /></el-icon>
-      界面设置
+      Pengaturan antarmuka
     </el-divider>
     <div class="theme-item">
-      <span>菜单折叠</span>
+      <span>Ciutkan menu</span>
       <el-switch v-model="isCollapse" />
     </div>
     <div class="theme-item">
-      <span>菜单手风琴</span>
+      <span>Menu akordeon</span>
       <el-switch v-model="accordion" />
     </div>
     <div class="theme-item">
-      <span>水印</span>
+      <span>Tanda air</span>
       <el-switch v-model="watermark" />
     </div>
     <div class="theme-item">
-      <span>面包屑</span>
+      <span>Navigasi jejak</span>
       <el-switch v-model="breadcrumb" />
     </div>
     <div class="theme-item">
-      <span>面包屑图标</span>
+      <span>Ikon navigasi jejak</span>
       <el-switch v-model="breadcrumbIcon" />
     </div>
     <div class="theme-item">
-      <span>标签栏</span>
+      <span>Bilah tab</span>
       <el-switch v-model="tabs" />
     </div>
     <div class="theme-item">
-      <span>标签栏图标</span>
+      <span>Ikon bilah tab</span>
       <el-switch v-model="tabsIcon" />
     </div>
     <div class="theme-item">
-      <span>页脚</span>
+      <span>Footer</span>
       <el-switch v-model="footer" />
     </div>
   </el-drawer>

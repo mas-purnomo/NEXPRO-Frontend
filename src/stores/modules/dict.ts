@@ -21,12 +21,19 @@ export const useDictStore = defineStore('geeker-dict', () => {
   }
 
   const getAllDict = () => {
-    return DictAPI.getAllDict().then(data => {
-      data.forEach(item => {
-        dict.value[item.code] = { list: item.list, __cache_time: Date.now() }
+    return DictAPI.getAllDict()
+      .then(data => {
+        data.forEach(item => {
+          dict.value[item.code] = { list: item.list, __cache_time: Date.now() }
+        })
+        return data
       })
-      return data
-    })
+      .catch(error => {
+        console.error('Gagal memuat dictionary lengkap:', error)
+        // Return empty data instead of crashing - dictionary is optional for routing
+        dict.value = {}
+        return []
+      })
   }
 
   const clearDict = () => {

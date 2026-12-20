@@ -246,19 +246,98 @@
   }
 }
 
-/* el-dialog */
+/* NEXPRO GLOBAL DIALOG - FINAL DARK PALETTE */
 .el-dialog {
   padding: 0;
+  overflow: hidden;
+  color: #ffffff !important;
+  background-color: #343434 !important;
+  border: 1px solid #505050;
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
   .el-dialog__header {
     padding: 15px 20px;
     margin: 0;
-    border-bottom: 1px solid var(--el-border-color-lighter);
-    .el-dialog__title {
-      font-size: 17px;
-    }
+    background-color: #343434 !important;
+    border-bottom: 1px solid #505050;
+  }
+  .el-dialog__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff !important;
+  }
+  .el-dialog__headerbtn .el-dialog__close {
+    font-weight: 700;
+    color: #ffffff !important;
   }
   .el-dialog__body,
   .el-dialog__footer {
     padding: 15px 20px;
+    color: #ffffff !important;
+    background-color: #343434 !important;
+  }
+  .el-form-item__label,
+  .el-checkbox__label,
+  .el-radio__label {
+    font-weight: 600;
+    color: #ffffff !important;
+  }
+  .el-input__wrapper,
+  .el-select__wrapper {
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 1px #c5cfdb inset !important;
+  }
+  .el-input__inner,
+  .el-textarea__inner {
+    font-weight: 500;
+    color: #263238 !important;
+  }
+  .el-input__inner::placeholder,
+  .el-textarea__inner::placeholder {
+    color: #64748b !important;
+  }
+  .el-textarea__inner {
+    background-color: #ffffff !important;
+    border-color: #c5cfdb;
+  }
+  .el-button--primary {
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: #e87524 !important;
+    border-color: #e87524 !important;
+  }
+  .el-button:not(.el-button--primary) {
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #4b5563;
+    border-color: #64748b;
+  }
+}
+
+/* NEXPRO SELECT DROPDOWN - HIGH CONTRAST */
+.el-dialog {
+  .el-select__selected-item,
+  .el-select__input {
+    color: #263238 !important;
+  }
+  .el-select__placeholder {
+    color: #64748b !important;
+  }
+}
+.nexpro-select-popper {
+  background-color: #ffffff !important;
+  border: 1px solid #c5cfdb !important;
+  .el-select-dropdown {
+    background-color: #ffffff !important;
+  }
+  .el-select-dropdown__item {
+    color: #263238 !important;
+    &.is-hovering {
+      background-color: #fff1e6 !important;
+    }
+    &.is-selected {
+      font-weight: 700;
+      color: #c65b12 !important;
+    }
   }
 }

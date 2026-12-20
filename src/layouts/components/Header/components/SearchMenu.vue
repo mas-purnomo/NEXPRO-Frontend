@@ -5,7 +5,7 @@
       <el-input
         ref="menuInputRef"
         v-model="searchMenu"
-        placeholder="菜单搜索：支持菜单名称、路径"
+        placeholder="Cari menu berdasarkan nama atau alamat"
         size="large"
         clearable
         :prefix-icon="Search"
@@ -31,7 +31,7 @@
         v-else
         class="mt-5 mb-5"
         :image-size="100"
-        :description="searchMenu.length ? '没有匹配到菜单' : '请输入关键字进行搜索'"
+        :description="searchMenu.length ? 'Menu tidak ditemukan' : 'Masukkan kata kunci untuk mencari'"
       />
     </el-dialog>
   </div>

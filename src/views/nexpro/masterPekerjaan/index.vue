@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="nexpro-master-pekerjaan">
     <div class="page-header">
       <h1>Master Data Pekerjaan & RAB</h1>
@@ -22,8 +22,9 @@
                 <el-button type="primary" @click="addItem">Tambah Pekerjaan</el-button>
               </div>
             </template>
-            <el-table v-if="pekerjaanList.length > 0" :data="pekerjaanList" style="width: 100%">
-              <el-table-column prop="kode" label="Kode Pekerjaan" width="120" />
+
+            <el-table v-if="filteredPekerjaan.length > 0" :data="filteredPekerjaan" style="width: 100%">
+              <el-table-column prop="kode" label="Kode Pekerjaan" width="140" />
               <el-table-column prop="nama" label="Nama Pekerjaan" />
               <el-table-column prop="status" label="Status" width="120">
                 <template #default="scope">
@@ -33,41 +34,106 @@
                 </template>
               </el-table-column>
               <el-table-column prop="created_at" label="Dibuat Pada" width="150" />
-              <el-table-column label="Aksi" width="120">
+              <el-table-column label="Aksi" width="200">
                 <template #default="scope">
-                  <el-button size="small" type="primary" @click="editItem(scope.row as MasterPekerjaan)"
-                    >Edit</el-button
+                  <el-button
+                    size="small"
+                    type="primary"
+                    :disabled="scope.row.company_id == null"
+                    :title="scope.row.company_id == null ? 'Katalog bersama tidak dapat diubah' : undefined"
+                    @click="editItem(scope.row as MasterPekerjaan)"
                   >
-                  <el-button size="small" type="danger" @click="deleteItem(scope.row as MasterPekerjaan)"
-                    >Hapus</el-button
+                    Edit
+                  </el-button>
+                  <el-button
+                    size="small"
+                    type="danger"
+                    :disabled="scope.row.company_id == null"
+                    :title="scope.row.company_id == null ? 'Katalog bersama tidak dapat dihapus' : undefined"
+                    @click="deleteItem(scope.row as MasterPekerjaan)"
                   >
+                    Hapus
+                  </el-button>
                 </template>
               </el-table-column>
             </el-table>
-            <div v-else class="empty-state">Belum ada data pekerjaan.</div>
+
+            <div v-else class="empty-state">
+              {{ searchQuery ? 'Data pekerjaan tidak ditemukan.' : 'Belum ada data pekerjaan.' }}
+            </div>
           </el-card>
         </el-col>
       </el-row>
     </div>
+
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="500px" destroy-on-close>
+      <el-form ref="formRef" :model="form" :rules="formRules" label-position="top">
+        <el-form-item label="Nama Pekerjaan" prop="nama">
+          <el-input v-model.trim="form.nama" placeholder="Masukkan nama pekerjaan" />
+        </el-form-item>
+
+        <el-form-item v-if="formMethod === 'update'" label="Status" prop="status">
+          <el-select v-model="form.status" style="width: 100%">
+            <el-option label="Aktif" value="Aktif" />
+            <el-option label="Nonaktif" value="Nonaktif" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <el-button @click="dialogVisible = false">Batal</el-button>
+        <el-button type="primary" :loading="saving" @click="saveItem"> Simpan </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { NexproAPI, type MasterPekerjaan } from '@/api/nexpro'
 
 const loading = ref(false)
+const saving = ref(false)
 const error = ref<string | null>(null)
 const searchQuery = ref('')
 const pekerjaanList = ref<MasterPekerjaan[]>([])
 
+const dialogVisible = ref(false)
+const formRef = ref<any>(null)
+const formMethod = ref<'create' | 'update'>('create')
+const selectedId = ref<number | null>(null)
+
+const form = ref({
+  nama: '',
+  status: 'Aktif' as 'Aktif' | 'Nonaktif',
+})
+
+const dialogTitle = computed(() => (formMethod.value === 'create' ? 'Tambah Jenis Pekerjaan' : 'Edit Jenis Pekerjaan'))
+
+const formRules = {
+  nama: [{ required: true, message: 'Nama pekerjaan wajib diisi', trigger: 'blur' }],
+}
+
+const filteredPekerjaan = computed(() => {
+  const keyword = searchQuery.value.trim().toLowerCase()
+
+  if (!keyword) {
+    return pekerjaanList.value
+  }
+
+  return pekerjaanList.value.filter(
+    item => item.kode.toLowerCase().includes(keyword) || item.nama.toLowerCase().includes(keyword)
+  )
+})
+
 const loadData = async () => {
   loading.value = true
   error.value = null
+
   try {
     const res = await NexproAPI.getPekerjaan({ active_only: true })
-    pekerjaanList.value = res || []
+    pekerjaanList.value = Array.isArray(res) ? res : []
   } catch (e: any) {
     error.value = e?.message || 'Gagal memuat data pekerjaan'
   } finally {
@@ -75,23 +141,93 @@ const loadData = async () => {
   }
 }
 
-const addItem = () => ElMessage.info('Endpoint POST /api/nexpro/master-pekerjaan diperlukan dari backend')
-const editItem = (item: MasterPekerjaan) => ElMessage.info(`Edit pekerjaan: ${item.nama}`)
+const resetForm = () => {
+  form.value = {
+    nama: '',
+    status: 'Aktif',
+  }
+  selectedId.value = null
+  formRef.value?.clearValidate()
+}
+
+const addItem = () => {
+  formMethod.value = 'create'
+  resetForm()
+  dialogVisible.value = true
+}
+
+const editItem = (item: MasterPekerjaan) => {
+  formMethod.value = 'update'
+  selectedId.value = item.id
+
+  form.value = {
+    nama: item.nama,
+    status: item.status,
+  }
+
+  dialogVisible.value = true
+}
+
+const saveItem = async () => {
+  if (!formRef.value || saving.value) {
+    return
+  }
+
+  const valid = await formRef.value.validate().catch(() => false)
+  if (!valid) {
+    return
+  }
+
+  saving.value = true
+
+  try {
+    if (formMethod.value === 'create') {
+      await NexproAPI.createPekerjaan({
+        nama: form.value.nama,
+      })
+
+      ElMessage.success('Jenis pekerjaan berhasil ditambahkan')
+    } else {
+      if (selectedId.value === null) {
+        return
+      }
+
+      await NexproAPI.updatePekerjaan(selectedId.value, {
+        nama: form.value.nama,
+        status: form.value.status,
+      })
+
+      ElMessage.success('Jenis pekerjaan berhasil diperbarui')
+    }
+
+    dialogVisible.value = false
+    await loadData()
+  } catch (e: any) {
+    ElMessage.error(e?.message || 'Gagal menyimpan jenis pekerjaan')
+  } finally {
+    saving.value = false
+  }
+}
+
 const deleteItem = (item: MasterPekerjaan) => {
-  ElMessageBox.confirm(`Hapus pekerjaan ${item.nama}?`, 'Konfirmasi', {
+  ElMessageBox.confirm(`Hapus pekerjaan "${item.nama}"?`, 'Konfirmasi Hapus', {
     confirmButtonText: 'Hapus',
     cancelButtonText: 'Batal',
     type: 'warning',
   })
-    .then(() => {
-      ElMessage.success('Endpoint DELETE diperlukan dari backend')
+    .then(async () => {
+      try {
+        await NexproAPI.deletePekerjaan(item.id)
+        ElMessage.success('Proses penghapusan pekerjaan berhasil')
+        await loadData()
+      } catch (e: any) {
+        ElMessage.error(e?.message || 'Gagal menghapus pekerjaan')
+      }
     })
     .catch(() => {})
 }
 
-onMounted(() => {
-  loadData()
-})
+onMounted(loadData)
 </script>
 
 <style scoped lang="scss">
@@ -124,8 +260,12 @@ onMounted(() => {
 }
 .card-header {
   display: flex;
+  gap: 16px;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
+}
+.card-header .el-input {
+  max-width: 320px;
 }
 </style>

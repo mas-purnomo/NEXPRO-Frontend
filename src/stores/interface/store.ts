@@ -1,10 +1,10 @@
-import type { MenuOptions } from '@/api/system/menu'
+﻿import type { MenuOptions } from '@/api/system/menu'
 
 export type LayoutType = 'vertical' | 'classic' | 'transverse' | 'columns'
 
 export type AssemblySizeType = 'large' | 'default' | 'small'
 
-export type LanguageType = 'zh' | 'en' | null
+export type LanguageType = 'id' | 'en' | null
 
 /* GlobalState */
 export interface GlobalState {
@@ -34,9 +34,10 @@ export interface UserInfo {
   isLoggedIn: boolean
   email?: string
   role?: string
-  company_id?: number
+  company_id?: number | null
   nama_perusahaan?: string
   user_id?: number
+  isDemo?: boolean
 }
 
 /* tabsMenuProps */

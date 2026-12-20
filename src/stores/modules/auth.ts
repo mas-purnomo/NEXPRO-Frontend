@@ -1,16 +1,18 @@
-import { defineStore } from 'pinia'
+﻿import { defineStore } from 'pinia'
 import type { AuthState } from '@/stores/interface/store'
 import { AccountAPI } from '@/api/account'
+import { useUserStore } from '@/stores/modules/user'
 import { getFlatMenuList, getShowMenuList, getAllBreadcrumbList } from '@/utils'
 import { computed, reactive, toRefs } from 'vue'
 
 export const useAuthStore = defineStore('geeker-auth', () => {
+  const userStore = useUserStore()
   const state = reactive<AuthState>({
-    // 全部的按钮权限列表
+    // å…¨éƒ¨çš„æŒ‰é’®æƒé™åˆ—è¡¨
     allAuthButtonList: {},
-    // 菜单权限列表
+    // èœå•æƒé™åˆ—è¡¨
     authMenuList: [],
-    // 当前页面的 router name，用来做按钮权限筛选
+    // å½“å‰é¡µé¢çš„ router nameï¼Œç”¨æ¥åšæŒ‰é’®æƒé™ç­›é€‰
     routeName: '',
   })
 
@@ -28,7 +30,7 @@ export const useAuthStore = defineStore('geeker-auth', () => {
       state.allAuthButtonList = await AccountAPI.getUserButtons()
     },
     async getAuthMenuList() {
-      state.authMenuList = await AccountAPI.getUserMenu()
+      state.authMenuList = await AccountAPI.getUserMenu(userStore.userInfo?.role, userStore.userInfo?.isDemo)
     },
     async setRouteName(name: string) {
       state.routeName = name

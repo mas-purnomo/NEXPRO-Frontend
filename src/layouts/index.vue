@@ -1,4 +1,4 @@
-<!-- 💥 这里是一次性加载 LayoutComponents -->
+﻿<!-- ðŸ’¥ è¿™é‡Œæ˜¯ä¸€æ¬¡æ€§åŠ è½½ LayoutComponents -->
 <template>
   <ElWatermark id="watermark" :font="font" :content="watermark ? ['NEXPRO', 'Project Control Intelligent'] : ''">
     <component :is="LayoutComponents[layout]" />
@@ -11,6 +11,7 @@ defineOptions({
   name: 'Layout',
 })
 import { ElWatermark } from 'element-plus'
+import '@/layouts/nexpro-unified-navy.scss'
 import { computed, reactive, watch, type Component } from 'vue'
 import type { LayoutType } from '@/stores/interface/store'
 import { useGlobalStore } from '@/stores/modules/global'
@@ -41,6 +42,61 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
 
 <style scoped lang="scss">
 .layout {
-  min-width: 600px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+:deep(.el-container) {
+  min-width: 0;
+}
+:deep(.el-main) {
+  min-width: 0;
+}
+
+@media (width <= 600px) {
+  :deep(.layout > .el-aside) {
+    flex: 0 0 64px !important;
+    width: 64px !important;
+  }
+  :deep(.layout > .el-aside .aside-box) {
+    width: 64px !important;
+  }
+  :deep(.layout .el-header) {
+    min-width: 0;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+  :deep(.tool-bar-lf) {
+    min-width: 0;
+  }
+  :deep(.tool-bar-lf #breadcrumb) {
+    display: none;
+  }
+  :deep(.collapse-icon) {
+    margin-right: 8px;
+  }
+  :deep(.tool-bar-ri) {
+    min-width: 0;
+    padding-right: 0;
+  }
+  :deep(.tool-bar-ri .header-icon) {
+    gap: 0 8px;
+  }
+  :deep(#assembly-size),
+  :deep(#language),
+  :deep(#message),
+  :deep(#fullscreen) {
+    display: none;
+  }
+  :deep(.avatar .username) {
+    display: none;
+  }
+  :deep(.avatar img) {
+    width: 32px;
+    height: 32px;
+  }
+  :deep(.el-main) {
+    padding: 8px;
+  }
 }
 </style>

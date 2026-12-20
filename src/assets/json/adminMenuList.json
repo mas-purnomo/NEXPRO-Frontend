@@ -1,0 +1,117 @@
+﻿{
+  "code": 200,
+  "data": [
+    {
+      "path": "/admin/dashboard",
+      "name": "adminDashboard",
+      "component": "/admin/index",
+      "meta": {
+        "icon": "Odometer",
+        "title": "Dashboard Administrator",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": true,
+        "isKeepAlive": true
+      }
+    },
+    {
+      "path": "/admin/pelanggan",
+      "name": "adminPelanggan",
+      "component": "/admin/index",
+      "meta": {
+        "icon": "User",
+        "title": "Manajemen Pelanggan",
+        "isLink": "",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": true
+      }
+    },
+    {
+      "path": "/admin/billing",
+      "name": "adminBilling",
+      "meta": {
+        "icon": "Wallet",
+        "title": "Manajemen Billing",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/admin/billing/permintaan",
+          "name": "adminBillingRequests",
+          "component": "/admin/index",
+          "meta": {
+            "icon": "Inbox",
+            "title": "Permintaan Langganan",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/admin/billing/subscription",
+          "name": "adminSubscriptions",
+          "component": "/admin/index",
+          "meta": {
+            "icon": "Connection",
+            "title": "Subscription",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        },
+        {
+          "path": "/admin/billing/invoice",
+          "name": "adminInvoices",
+          "component": "/admin/index",
+          "meta": {
+            "icon": "Document",
+            "title": "Manajemen Invoice",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/admin/komisi",
+      "name": "adminCommission",
+      "meta": {
+        "icon": "Money",
+        "title": "Manajemen Komisi",
+        "isHide": false,
+        "isFull": false,
+        "isAffix": false,
+        "isKeepAlive": false
+      },
+      "children": [
+        {
+          "path": "/admin/komisi/rekap",
+          "name": "adminCommissionSummary",
+          "component": "/admin/index",
+          "meta": {
+            "icon": "DataAnalysis",
+            "title": "Rekap Komisi",
+            "isLink": "",
+            "isHide": false,
+            "isFull": false,
+            "isAffix": false,
+            "isKeepAlive": true
+          }
+        }
+      ]
+    }
+  ]
+}

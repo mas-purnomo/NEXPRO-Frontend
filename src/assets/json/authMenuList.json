@@ -114,12 +114,12 @@
           }
         },
         {
-          "path": "/nexpro/penugasanProyek",
-          "name": "nexproPenugasanProyek",
-          "component": "/nexpro/penugasanProyek/index",
+          "path": "/nexpro/undanganPelaksana",
+          "name": "nexproUndanganPelaksana",
+          "component": "/nexpro/undanganPelaksana/index",
           "meta": {
-            "icon": "Sort",
-            "title": "Penugasan Pelaksana",
+            "icon": "Message",
+            "title": "Undangan Pelaksana",
             "isLink": "",
             "isHide": false,
             "isFull": false,
@@ -202,7 +202,7 @@
         {
           "path": "/nexpro/personalisasiUser",
           "name": "nexproPersonalisasiUser",
-          "component": "/nexpro/placeholder/index",
+          "component": "/nexpro/personalisasiUser/index",
           "meta": {
             "icon": "User",
             "title": "Personalisasi User",
@@ -219,7 +219,7 @@
           "component": "/pricing/index",
           "meta": {
             "icon": "Money",
-            "title": "Pricing",
+            "title": "Harga",
             "isLink": "",
             "isHide": false,
             "isFull": false,

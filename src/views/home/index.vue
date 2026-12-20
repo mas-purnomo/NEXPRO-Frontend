@@ -1,7 +1,5 @@
-<template>
-  <div class="home card">
-    <img class="home-bg" src="@/assets/images/welcome.png" alt="welcome" />
-  </div>
+﻿<template>
+  <div class="home"></div>
 </template>
 
 <script setup lang="ts">

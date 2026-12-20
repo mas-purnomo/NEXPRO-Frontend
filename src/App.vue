@@ -13,7 +13,7 @@ import { ElConfigProvider } from 'element-plus'
 import type { LanguageType } from './stores/interface/store'
 import { useGlobalStore } from '@/stores/modules/global'
 import en from 'element-plus/es/locale/lang/en'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import idLocale from 'element-plus/es/locale/lang/id'
 
 const globalStore = useGlobalStore()
 
@@ -24,20 +24,18 @@ initTheme()
 // init language
 const i18n = useI18n()
 onMounted(() => {
-  const language = globalStore.language ?? (getBrowserLang() as LanguageType)
+  const savedLanguage = globalStore.language as string | null
+  const language = savedLanguage === 'en' ? 'en' : (getBrowserLang() as LanguageType)
   i18n.locale.value = language || ''
   globalStore.language = language
 })
 
 // element language
 const locale = computed(() => {
-  if (globalStore.language == 'zh') {
-    return zhCn
-  }
-  if (globalStore.language == 'en') {
+  if (globalStore.language === 'en') {
     return en
   }
-  return getBrowserLang() == 'zh' ? zhCn : en
+  return idLocale
 })
 
 // element assemblySize

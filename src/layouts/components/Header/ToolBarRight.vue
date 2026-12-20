@@ -1,7 +1,7 @@
 <template>
   <div class="tool-bar-ri">
     <div class="header-icon">
-      <assembly-size id="assemblySize" />
+      <assembly-size id="assembly-size" />
       <language id="language" />
       <search-menu id="searchMenu" />
       <theme-setting id="themeSetting" />

@@ -6,4 +6,7 @@
 
 <style scoped lang="scss">
 @use './index';
+.footer span {
+  color: #ffffff;
+}
 </style>

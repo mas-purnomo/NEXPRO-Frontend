@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="nexpro-informasi-pekerjaan">
     <div class="page-header">
       <h1>Informasi Pekerjaan</h1>
@@ -65,9 +65,12 @@
 
         <el-table-column prop="volume_kontrak" label="Volume Kontrak" width="140" align="right" />
 
-        <el-table-column label="Aksi" width="100" fixed="right">
+        <el-table-column label="Aksi" :width="isDemoSession ? 170 : 100" fixed="right">
           <template #default="scope">
             <el-button size="small" type="primary" @click="openEdit(scope.row as RABItem)"> Edit </el-button>
+            <el-button v-if="isDemoSession" size="small" type="danger" @click="deleteItem(scope.row as RABItem)">
+              Hapus
+            </el-button>
           </template>
         </el-table-column>
 
@@ -93,8 +96,9 @@
         <el-form-item label="Jenis Pekerjaan" prop="pekerjaan_id">
           <el-select
             v-model="form.pekerjaan_id"
-            placeholder="Pilih jenis pekerjaan (opsional)"
+            placeholder="Pilih jenis pekerjaan"
             filterable
+            @change="handlePekerjaanChange"
             style="width: 100%"
           >
             <el-option v-for="item in pekerjaanList" :key="item.id" :label="item.nama" :value="item.id" />
@@ -102,12 +106,7 @@
         </el-form-item>
 
         <el-form-item label="Jenis Material" prop="material_id">
-          <el-select
-            v-model="form.material_id"
-            placeholder="Pilih jenis material (opsional)"
-            filterable
-            style="width: 100%"
-          >
+          <el-select v-model="form.material_id" placeholder="Pilih jenis material" filterable style="width: 100%">
             <el-option v-for="item in materialList" :key="item.id" :label="item.nama" :value="item.id" />
           </el-select>
         </el-form-item>
@@ -119,7 +118,9 @@
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="Satuan" prop="satuan">
-              <el-input v-model="form.satuan" placeholder="Contoh: m2, m3, ton" />
+              <el-select v-model="form.satuan" placeholder="Pilih satuan" style="width: 100%">
+                <el-option v-for="item in satuanOptions" :key="item" :label="item" :value="item" />
+              </el-select>
             </el-form-item>
           </el-col>
 
@@ -141,9 +142,15 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
-import { ElMessage } from 'element-plus'
+
+const satuanOptions = ['M', 'M2', 'M3', 'Kg', 'Ton', 'Liter', 'Unit', 'Buah', 'Set', 'Zak', 'Ls']
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import { NexproAPI, type Project, type MasterPekerjaan, type MasterMaterial, type RABItem } from '@/api/nexpro'
+import { useUserStore } from '@/stores/modules/user'
+
+const userStore = useUserStore()
+const isDemoSession = computed(() => userStore.userInfo?.isDemo === true)
 
 const loading = ref(false)
 const saving = ref(false)
@@ -171,6 +178,8 @@ const form = reactive({
 })
 
 const rules: FormRules = {
+  pekerjaan_id: [{ required: true, message: 'Jenis pekerjaan wajib dipilih', trigger: 'change' }],
+  material_id: [{ required: true, message: 'Jenis material wajib dipilih', trigger: 'change' }],
   kode_item: [
     {
       required: true,
@@ -205,6 +214,14 @@ const rules: FormRules = {
 const pekerjaanName = (id?: number) => pekerjaanList.value.find(item => item.id === id)?.nama || '-'
 
 const materialName = (id?: number) => materialList.value.find(item => item.id === id)?.nama || '-'
+
+const handlePekerjaanChange = (id?: number) => {
+  const selected = pekerjaanList.value.find(item => item.id === id)
+
+  if (selected) {
+    form.uraian = selected.nama
+  }
+}
 
 const filteredRAB = computed(() => {
   const keyword = searchQuery.value.trim().toLowerCase()
@@ -335,6 +352,11 @@ const saveItem = async () => {
     return
   }
 
+  if (form.pekerjaan_id === undefined || form.material_id === undefined) {
+    ElMessage.warning('Jenis pekerjaan dan jenis material wajib dipilih.')
+    return
+  }
+
   saving.value = true
 
   try {
@@ -350,12 +372,33 @@ const saveItem = async () => {
     if (isEdit.value && editingId.value !== null) {
       const updatePayload: Partial<RABItem> = { ...payload }
 
-      if (form.pekerjaan_id !== undefined) {
-        updatePayload.pekerjaan_id = form.pekerjaan_id
-      }
+      updatePayload.pekerjaan_id = form.pekerjaan_id
+      updatePayload.material_id = form.material_id
 
-      if (form.material_id !== undefined) {
-        updatePayload.material_id = form.material_id
+      const previous = rabList.value.find(item => item.id === editingId.value)
+      const identityChanged = Boolean(
+        previous &&
+        (previous.pekerjaan_id !== form.pekerjaan_id ||
+          previous.material_id !== form.material_id ||
+          previous.satuan !== form.satuan.trim())
+      )
+      if (identityChanged) {
+        try {
+          const { value: reason } = await ElMessageBox.prompt(
+            'Item ini akan memiliki identitas atau satuan baru. Catatan transaksi lama tetap tersimpan dengan data saat transaksi dibuat. Masukkan alasan koreksi:',
+            'Konfirmasi Koreksi RAB',
+            {
+              confirmButtonText: 'Lanjutkan',
+              cancelButtonText: 'Batal',
+              inputPlaceholder: 'Alasan koreksi',
+              inputValidator: value => Boolean(value?.trim()) || 'Alasan koreksi wajib diisi',
+            }
+          )
+          updatePayload.konfirmasi_perubahan_identitas = true
+          updatePayload.alasan_perubahan = reason.trim()
+        } catch {
+          return
+        }
       }
 
       await NexproAPI.updateRABItem(editingId.value, updatePayload)
@@ -364,8 +407,8 @@ const saveItem = async () => {
       await NexproAPI.createRABItem({
         ...payload,
         project_id: selectedProjectId.value,
-        ...(form.pekerjaan_id !== undefined ? { pekerjaan_id: form.pekerjaan_id } : {}),
-        ...(form.material_id !== undefined ? { material_id: form.material_id } : {}),
+        pekerjaan_id: form.pekerjaan_id,
+        material_id: form.material_id,
       })
       ElMessage.success('Informasi pekerjaan berhasil ditambahkan')
     }
@@ -376,6 +419,31 @@ const saveItem = async () => {
     ElMessage.error(e instanceof Error ? e.message : 'Gagal menyimpan informasi pekerjaan')
   } finally {
     saving.value = false
+  }
+}
+
+const deleteItem = async (item: RABItem) => {
+  if (!isDemoSession.value) {
+    return
+  }
+  try {
+    await ElMessageBox.confirm(
+      `Hapus item RAB "${item.uraian}"? Jika sudah memiliki transaksi, item akan diarsipkan agar riwayat tetap utuh.`,
+      'Konfirmasi Hapus RAB (Demo)',
+      {
+        confirmButtonText: 'Hapus',
+        cancelButtonText: 'Batal',
+        type: 'warning',
+      }
+    )
+    const res = await NexproAPI.deleteRABItem(item.id)
+    ElMessage.success(res?.archived ? 'Item RAB memiliki transaksi sehingga diarsipkan.' : 'Item RAB berhasil dihapus.')
+    await loadData()
+  } catch (e: unknown) {
+    if (e === 'cancel' || e === 'close') {
+      return
+    }
+    ElMessage.error(e instanceof Error ? e.message : 'Gagal menghapus item RAB')
   }
 }
 

@@ -137,13 +137,7 @@ export function getTimeState() {
  */
 export function getBrowserLang() {
   const browserLang = navigator.language ? navigator.language : navigator.browserLanguage
-  let defaultBrowserLang = ''
-  if (['cn', 'zh', 'zh-cn'].includes(browserLang.toLowerCase())) {
-    defaultBrowserLang = 'zh'
-  } else {
-    defaultBrowserLang = 'en'
-  }
-  return defaultBrowserLang
+  return browserLang.toLowerCase().startsWith('en') ? 'en' : 'id'
 }
 
 /**
@@ -458,10 +452,11 @@ export const logoutWithRedirect = (to: RouteLocationNormalized | string) => {
  * @returns { path: string, queryParams: Record<string, string> } 解析后的 path 和 queryParams
  */
 export const parseRedirect = (query: LocationQuery): { path: string; queryParams: Record<string, string> } => {
-  const redirect = (query.redirect as string) ?? HOME_URL
+  // Default ke Dashboard utama setelah login, bukan Beranda publik
+  const redirect = (query.redirect as string) ?? '/nexpro/dashboard'
 
   const url = new URL(redirect, window.location.origin)
-  const path = url.pathname === LOGIN_URL ? HOME_URL : url.pathname
+  const path = url.pathname === LOGIN_URL ? '/nexpro/dashboard' : url.pathname
   const queryParams: Record<string, string> = {}
 
   url.searchParams.forEach((value, key) => {

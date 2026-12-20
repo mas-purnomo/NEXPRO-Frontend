@@ -1,32 +1,46 @@
 <template>
-  <div class="public-layout">
-    <header class="public-header">
+  <div
+    class="public-layout"
+    :class="{
+      'is-signup-bos': route.path === '/masuk-bos',
+      'is-signup-choice': route.path === '/daftar',
+      'is-activate-pelaksana': route.path === '/daftar-pelaksana',
+      'is-home': route.path === '/home',
+      'is-pricing': route.path === '/pricing',
+      'is-login': route.path === '/login',
+      'mobile-nav-open': toggleMenu,
+    }"
+  >
+    <header v-if="route.path !== '/masuk-bos'" class="public-header">
       <div class="layout-container">
         <div class="layout-logo">
           <img src="@/assets/branding/Logo Nexpro.png" alt="NEXPRO" />
-          <span>NEXPRO</span>
         </div>
+
+        <button
+          class="hamburger-menu"
+          :class="{ 'is-open': toggleMenu }"
+          @click="toggleMenu = !toggleMenu"
+          :aria-expanded="toggleMenu"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
         <nav class="layout-nav">
           <el-menu mode="horizontal" :default-active="navMenu" class="nav-menu" @select="handleMenuSelect">
-            <el-menu-item index="1">
-              <template #title> <i class="el-icon-s-home"></i> Beranda </template>
-            </el-menu-item>
-            <el-menu-item index="2">
-              <template #title> <i class="el-icon-s-shopping-basket"></i> Pricing </template>
-            </el-menu-item>
-            <el-menu-item index="3">
-              <template #title> <i class="el-icon-s-marketing"></i> Demo Aplikasi </template>
-            </el-menu-item>
-            <el-menu-item index="4">
-              <template #title> <i class="el-icon-user"></i> Daftar Bos </template>
-            </el-menu-item>
-            <el-menu-item index="5">
-              <template #title> <i class="el-icon-user"></i> Login </template>
-            </el-menu-item>
+            <el-menu-item index="1">Beranda</el-menu-item>
+            <el-menu-item index="2">Harga</el-menu-item>
+            <el-menu-item index="3">Demo Aplikasi</el-menu-item>
+            <el-menu-item index="4">Daftar</el-menu-item>
+            <el-menu-item index="5">Login</el-menu-item>
           </el-menu>
         </nav>
       </div>
     </header>
+
     <main class="public-main">
       <div class="layout-content">
         <router-view />
@@ -36,106 +50,342 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
-import { ElMenu, ElMenuItem, ElHeader, ElMain, ElIcon } from 'element-plus'
+import { ref, watch } from 'vue'
+import { ElMenu, ElMenuItem } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()
 const route = useRoute()
 
 const navMenu = ref('1')
+const toggleMenu = ref(false)
 
-// Set active menu based on current route
 watch(
   () => route.path,
   path => {
-    switch (path) {
-      case '/home':
-        navMenu.value = '1'
-        break
-      case '/pricing':
-        navMenu.value = '2'
-        break
-      case '/demo-aplikasi':
-        navMenu.value = '3'
-        break
-      case '/masuk-bos':
-        navMenu.value = '4'
-        break
-      case '/login':
-        navMenu.value = '5'
-        break
-      default:
-        navMenu.value = '1'
+    const routes: Record<string, string> = {
+      '/home': '1',
+      '/pricing': '2',
+      '/demo-aplikasi': '3',
+      '/daftar': '4',
+      '/login': '5',
     }
-  }
+
+    navMenu.value = routes[path] || '1'
+    toggleMenu.value = false
+  },
+  { immediate: true }
 )
 
 const handleMenuSelect = (key: string) => {
-  switch (key) {
-    case '1':
-      router.push('/home')
-      break
-    case '2':
-      router.push('/pricing')
-      break
-    case '3':
-      router.push('/demo-aplikasi')
-      break
-    case '4':
-      router.push('/masuk-bos')
-      break
-    case '5':
-      router.push('/login')
-      break
+  const routes: Record<string, string> = {
+    '1': '/home',
+    '2': '/pricing',
+    '3': '/demo-aplikasi',
+    '4': '/daftar',
+    '5': '/login',
+  }
+
+  const target = routes[key]
+
+  if (target) {
+    toggleMenu.value = false
+    router.push(target)
   }
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .public-layout {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
   .public-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    position: relative;
+    z-index: 20;
+    box-sizing: border-box;
+    width: 100%;
     padding: 10px 20px;
-    background-color: #ffffff;
+    background: #ffffff;
     border-bottom: 1px solid #dcdfe0;
     .layout-container {
+      box-sizing: border-box;
       display: flex;
-      gap: 20px;
       align-items: center;
-      .layout-logo {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        img {
-          width: 32px;
-          height: 32px;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .layout-logo {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      img {
+        display: block;
+        width: 240px;
+        max-width: 100%;
+        height: auto;
+        max-height: 60px;
+        object-fit: contain;
+      }
+      span {
+        font-size: 18px;
+        font-weight: bold;
+        color: #1f2d3d;
+      }
+    }
+    .layout-nav {
+      display: flex;
+      align-items: center;
+    }
+    .nav-menu {
+      border-bottom: 0;
+      :deep(.el-menu-item) {
+        height: 44px;
+        line-height: 44px;
+      }
+    }
+    .hamburger-menu {
+      display: none;
+    }
+  }
+  .public-main {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
+  }
+  .layout-content {
+    width: 100%;
+    min-height: 300px;
+  }
+  &.is-pricing {
+    .public-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 100%;
+      padding: 20px 32px;
+      background: transparent;
+      border: 0;
+    }
+    .public-main {
+      min-height: 100vh;
+      padding: 0;
+    }
+    .layout-content {
+      min-height: 100vh;
+    }
+    .nav-menu {
+      background: transparent;
+      :deep(.el-menu-item) {
+        background: transparent !important;
+      }
+    }
+  }
+  &.is-login {
+    .public-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 100%;
+      padding: 20px 32px;
+      background: transparent;
+      border: 0;
+    }
+    .public-main {
+      min-height: 100vh;
+      padding: 0;
+    }
+    .layout-content {
+      min-height: 100vh;
+    }
+    .nav-menu {
+      background: transparent;
+      :deep(.el-menu-item) {
+        background: transparent !important;
+      }
+    }
+  }
+  &.is-signup-choice,
+  &.is-activate-pelaksana {
+    .public-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 100%;
+      padding: 20px 32px;
+      background: transparent;
+      border: 0;
+    }
+    .public-main,
+    .layout-content {
+      min-height: 100vh;
+    }
+    .public-main {
+      padding: 0;
+    }
+    .nav-menu {
+      background: transparent;
+      :deep(.el-menu-item) {
+        color: #ffffff !important;
+        background: transparent !important;
+        border-bottom: 2px solid transparent;
+        &:hover,
+        &:focus {
+          color: #ffffff !important;
+          background: rgb(255 255 255 / 12%) !important;
         }
-        span {
-          font-size: 18px;
-          font-weight: bold;
-          color: #1f2d3d;
+        &.is-active {
+          color: #ffffff !important;
+          border-bottom-color: #ffffff !important;
+        }
+      }
+    }
+  }
+
+  /* Homepage: background penuh tanpa blok header */
+  &.is-home {
+    .public-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 32px;
+      background: transparent;
+      border: 0;
+    }
+    .layout-container {
+      justify-content: flex-end;
+    }
+    .layout-logo {
+      display: none;
+    }
+    .public-main {
+      min-height: 100vh;
+      padding: 0;
+    }
+    .layout-content {
+      min-height: 100vh;
+    }
+    .nav-menu {
+      background: transparent;
+      :deep(.el-menu-item) {
+        color: #ffffff !important;
+        background: transparent !important;
+        border-bottom: 2px solid transparent;
+        &:hover,
+        &:focus {
+          color: #ffffff !important;
+          background: rgb(255 255 255 / 12%) !important;
+        }
+        &.is-active {
+          color: #ffffff !important;
+          border-bottom-color: #ffffff !important;
+        }
+      }
+    }
+  }
+}
+
+/* Responsive navigation */
+@media (width <= 900px) {
+  .public-layout {
+    &.is-signup-choice .public-header .hamburger-menu .bar,
+    &.is-activate-pelaksana .public-header .hamburger-menu .bar {
+      background: #ffffff;
+    }
+    .public-header {
+      .layout-logo img {
+        width: 168px;
+        max-width: 100%;
+        height: auto;
+        max-height: 43.2px;
+        object-fit: contain;
+      }
+      .hamburger-menu {
+        z-index: 1002;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        justify-content: center;
+        padding: 8px;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        .bar {
+          display: block;
+          width: 25px;
+          height: 3px;
+          background: #343541;
+          border-radius: 2px;
+          transition: 0.25s;
+        }
+        &.is-open {
+          .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+          }
+          .bar:nth-child(2) {
+            opacity: 0;
+          }
+          .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+          }
         }
       }
       .layout-nav {
+        position: fixed;
+        top: 72px;
+        right: 16px;
+        z-index: 1001;
+        display: none;
+        width: min(280px, calc(100vw - 32px));
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+      }
+      .nav-menu {
         display: flex;
-        gap: 20px;
-        .nav-menu {
-          .el-menu-item,
-          .el-menu-item__title {
-            height: 40px;
-            padding: 0 15px;
-            line-height: 40px;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        background: #ffffff;
+        border: 0;
+        :deep(.el-menu-item) {
+          height: 48px;
+          line-height: 48px;
+          color: #343541 !important;
+          background: #ffffff !important;
+          border-right: 0;
+          border-bottom: 1px solid #e5e7eb;
+          &.is-active {
+            color: #409eff !important;
+            border-bottom-color: #e5e7eb;
           }
         }
       }
     }
-    .public-main {
-      padding: 20px;
-      .layout-content {
-        min-height: 300px;
+    &.mobile-nav-open {
+      .public-header {
+        .layout-nav {
+          display: block;
+        }
+      }
+    }
+    &.is-home {
+      .public-header {
+        padding: 16px 20px;
+        .hamburger-menu .bar {
+          background: #ffffff;
+        }
+        .layout-nav {
+          background: #ffffff;
+        }
       }
     }
   }

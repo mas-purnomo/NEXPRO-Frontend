@@ -1,10 +1,10 @@
 <template>
-  <el-dialog v-model="dialogVisible" title="个人信息" width="500px" draggable>
-    <span>This is userInfo</span>
+  <el-dialog v-model="dialogVisible" title="Informasi pribadi" width="500px" draggable>
+    <span>Informasi akun pengguna</span>
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="dialogVisible = false">确认</el-button>
+        <el-button @click="dialogVisible = false">Batal</el-button>
+        <el-button type="primary" @click="dialogVisible = false">Konfirmasi</el-button>
       </span>
     </template>
   </el-dialog>

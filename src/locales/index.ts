@@ -1,20 +1,20 @@
 import { createI18n } from 'vue-i18n'
 import { getBrowserLang } from '@/utils'
 
-import zh from './zh.json'
+import id from './id.json'
 import en from './en.json'
 
 const i18n = createI18n({
   allowComposition: true,
   legacy: false,
   locale: getBrowserLang(),
-  messages: { zh, en },
+  messages: { id, en },
 })
 
 const { availableLocales, t } = i18n.global
 
 export const localeMapping = {
-  zh: '简体中文',
+  id: 'Bahasa Indonesia',
   en: 'English',
 } as const
 

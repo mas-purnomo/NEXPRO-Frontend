@@ -1,4 +1,4 @@
-<!-- 💥 这里是异步加载 LayoutComponents -->
+﻿<!-- ðŸ’¥ è¿™é‡Œæ˜¯å¼‚æ­¥åŠ è½½ LayoutComponents -->
 <template>
   <el-watermark id="watermark" :font="font" :content="watermark ? ['NEXPRO', 'Project Control Intelligent'] : ''">
     <suspense>
@@ -18,6 +18,7 @@ defineOptions({
   name: 'LayoutAsync',
 })
 import { ElWatermark } from 'element-plus'
+import '@/layouts/nexpro-unified-navy.scss'
 import { computed, defineAsyncComponent, reactive, watch, type Component } from 'vue'
 import type { LayoutType } from '@/stores/interface/store'
 import { useGlobalStore } from '@/stores/modules/global'

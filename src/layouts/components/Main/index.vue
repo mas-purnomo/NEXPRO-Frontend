@@ -2,6 +2,13 @@
   <Maximize v-show="maximize" />
   <Tabs v-show="tabs" />
   <el-main>
+    <div v-if="userInfo.isDemo" class="demo-session-banner">
+      <strong>Sesi Demo</strong>
+      <span
+        >Contoh 2 proyek aktif. Alur: Proyek → RAB → Material Diterima → Opname → Dashboard. Data sesi ini bisa
+        ditambah.</span
+      >
+    </div>
     <router-view v-slot="{ Component, route }">
       <transition appear name="fade-transform" mode="out-in">
         <keep-alive :include="keepAliveName">
@@ -20,11 +27,12 @@ defineOptions({
   name: 'MainContainer',
 })
 import { ElFooter, ElMain } from 'element-plus'
-import { ref, provide, watch, h } from 'vue'
+import { ref, provide, watch, h, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useDebounceFn, useEventListener } from '@vueuse/core'
 import { useGlobalStore } from '@/stores/modules/global'
 import { useKeepAliveStore } from '@/stores/modules/keepAlive'
+import { useUserStore } from '@/stores/modules/user'
 import Maximize from './components/Maximize.vue'
 import Tabs from '@/layouts/components/Tabs/index.vue'
 import Footer from '@/layouts/components/Footer/index.vue'
@@ -34,6 +42,8 @@ const { maximize, isCollapse, layout, tabs, footer } = storeToRefs(globalStore)
 
 const keepAliveStore = useKeepAliveStore()
 const { keepAliveName } = storeToRefs(keepAliveStore)
+const userStore = useUserStore()
+const { userInfo } = storeToRefs(userStore)
 
 // 注入刷新页面方法
 const isRouterShow = ref(true)
@@ -91,9 +101,33 @@ const listeningWindow = useDebounceFn(() => {
   }
 }, 100)
 
+onMounted(() => listeningWindow())
 useEventListener(window, 'resize', listeningWindow)
 </script>
 
 <style scoped lang="scss">
 @use './index';
+.demo-session-banner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #76510b;
+  background: #fff8e8;
+  border: 1px solid #f2d39b;
+  border-radius: 8px;
+  strong {
+    white-space: nowrap;
+  }
+}
+
+@media (width <= 600px) {
+  .demo-session-banner {
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+  }
+}
 </style>

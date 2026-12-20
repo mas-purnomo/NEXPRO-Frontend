@@ -14,6 +14,7 @@ import { logoutWithRedirect } from '..'
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
   loading?: boolean
   cancel?: boolean
+  suppressGlobalError?: boolean
 }
 
 // 声明一个 Map 用于存储每个请求的标识和取消函数
@@ -120,6 +121,11 @@ export class RequestHttp {
         const userStore = useUserStore()
         axiosCanceler.removePending(config)
         config.loading && tryHideFullScreenLoading()
+
+        // Return binary responses directly instead of parsing them as JSON.
+        if (config.responseType === 'blob' || config.responseType === 'arraybuffer') {
+          return data
+        }
         // 登录失效
         if (data.code == ResultEnum.OVERDUE) {
           userStore.clearUserInfo()
@@ -147,8 +153,10 @@ export class RequestHttp {
           ElMessage.error('网络错误！请您稍后重试')
         }
         // 根据服务器响应的错误状态码，做不同的处理
-        if (response) {
-          const message = statusMessages[response.status] || '请求失败！'
+        const requestConfig = error.config as CustomAxiosRequestConfig | undefined
+        if (response && !requestConfig?.suppressGlobalError) {
+          const responseData = response.data as { message?: string; msg?: string } | undefined
+          const message = responseData?.message || responseData?.msg || statusMessages[response.status] || '请求失败！'
           ElMessage.error(message)
         }
         // 服务器结果都没有返回(可能服务器错误可能客户端断网)，断网处理:可以跳转到断网页面

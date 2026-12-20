@@ -8,6 +8,13 @@ export interface ReqLoginForm {
   password: string
 }
 
+export interface ReqRegisterBos {
+  nama: string
+  email: string
+  password: string
+  nama_perusahaan: string
+}
+
 export interface ResLogin {
   token: string
   token_type: string
@@ -16,7 +23,7 @@ export interface ResLogin {
     nama: string
     email: string
     role: string
-    company_id: number
+    company_id: number | null
     nama_perusahaan: string
   }
 }
@@ -25,19 +32,51 @@ export interface ResAuthButtons {
   [key: string]: string[]
 }
 
+export interface ReqValidatePelaksanaInvitation {
+  token: string
+}
+
+export interface ReqActivatePelaksanaInvitation {
+  token: string
+  password: string
+}
+
+export interface ResPelaksanaInvitationValidation {
+  valid: boolean
+  nama: string
+  email: string
+  kode_pelaksana: string
+  nama_perusahaan: string
+  expires_at: string
+}
+
+export interface ResActivatePelaksanaInvitation {
+  user_id: number
+  nama: string
+  email: string
+  role: string
+  company_id: number
+  kode_pelaksana: string
+}
+
 export const AuthApi = {
   me: async (): Promise<{
     user_id: number
     nama: string
     email: string
     role: string
-    company_id: number
+    company_id: number | null
+    is_demo?: boolean
   }> => {
     return await http.get('/auth/me')
   },
   login: async (params: ReqLoginForm): Promise<ResLogin> => {
-    const response = await http.post<ResLogin>('/auth/login', undefined, { params })
+    const response = await http.post<ResLogin>('/auth/login', params)
     return response
+  },
+
+  registerBos: async (params: ReqRegisterBos) => {
+    return await http.post('/auth/register', params)
   },
 
   getAuthMenuList: async (): Promise<MenuOptions[]> => {
@@ -47,6 +86,11 @@ export const AuthApi = {
   getAuthButtonList: async (): Promise<ResAuthButtons> => {
     return authButtonList.data as ResAuthButtons
   },
+
+  validatePelaksanaInvitation: (params: ReqValidatePelaksanaInvitation) =>
+    http.post<ResPelaksanaInvitationValidation>('/auth/pelaksana-invitation/validate', params),
+  activatePelaksanaInvitation: (params: ReqActivatePelaksanaInvitation) =>
+    http.post<ResActivatePelaksanaInvitation>('/auth/pelaksana-invitation/activate', params),
 
   logout: async (): Promise<void> => {
     return

@@ -54,7 +54,7 @@ const props = withDefaults(defineProps<RichEditorProps>(), {
   },
   editorConfig: () => {
     return {
-      placeholder: '请输入内容...',
+      placeholder: 'Masukkan konten...',
       MENU_CONF: {},
     }
   },

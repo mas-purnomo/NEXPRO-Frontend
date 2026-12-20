@@ -4,15 +4,15 @@
       {{ title }}
     </h4>
     <div class="search">
-      <el-input v-model="filterText" placeholder="输入关键字进行过滤" clearable />
+      <el-input v-model="filterText" placeholder="Masukkan kata kunci untuk menyaring" clearable />
       <el-dropdown trigger="click">
         <el-icon size="20">
           <More />
         </el-icon>
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item @click="toggleTreeNodes(true)"> 展开全部 </el-dropdown-item>
-            <el-dropdown-item @click="toggleTreeNodes(false)"> 折叠全部 </el-dropdown-item>
+            <el-dropdown-item @click="toggleTreeNodes(true)"> Buka semua </el-dropdown-item>
+            <el-dropdown-item @click="toggleTreeNodes(false)"> Tutup semua </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
