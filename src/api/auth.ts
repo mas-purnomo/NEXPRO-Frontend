@@ -68,15 +68,15 @@ export const AuthApi = {
     company_id: number | null
     is_demo?: boolean
   }> => {
-    return await http.get('/auth/me')
+    return await http.get('/api/auth/me')
   },
   login: async (params: ReqLoginForm): Promise<ResLogin> => {
-    const response = await http.post<ResLogin>('/auth/login', params)
+    const response = await http.post<ResLogin>('/api/auth/login', params)
     return response
   },
 
   registerBos: async (params: ReqRegisterBos) => {
-    return await http.post('/auth/register', params)
+    return await http.post('/api/auth/register', params)
   },
 
   getAuthMenuList: async (): Promise<MenuOptions[]> => {
@@ -88,9 +88,9 @@ export const AuthApi = {
   },
 
   validatePelaksanaInvitation: (params: ReqValidatePelaksanaInvitation) =>
-    http.post<ResPelaksanaInvitationValidation>('/auth/pelaksana-invitation/validate', params),
+    http.post<ResPelaksanaInvitationValidation>('/api/auth/pelaksana-invitation/validate', params),
   activatePelaksanaInvitation: (params: ReqActivatePelaksanaInvitation) =>
-    http.post<ResActivatePelaksanaInvitation>('/auth/pelaksana-invitation/activate', params),
+    http.post<ResActivatePelaksanaInvitation>('/api/auth/pelaksana-invitation/activate', params),
 
   logout: async (): Promise<void> => {
     return
