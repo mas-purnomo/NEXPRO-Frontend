@@ -18,9 +18,9 @@ export interface DemoSession {
 }
 
 export const DemoAPI = {
-  startSession: (role: DemoRole) => http.post<DemoSession>('/demo/session', { role }),
+  startSession: (role: DemoRole) => http.post<DemoSession>('/api/demo/session', { role }),
   endSession: () =>
-    http.delete<{ deleted: boolean }>('/demo/session', undefined, {
+    http.delete<{ deleted: boolean }>('/api/demo/session', undefined, {
       suppressGlobalError: true,
       loading: false,
     }),
