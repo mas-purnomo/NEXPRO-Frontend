@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="message">
     <el-popover placement="bottom" :width="310" trigger="click">
       <template #reference>
@@ -7,55 +7,55 @@
         </el-badge>
       </template>
       <el-tabs v-model="activeName">
-        <el-tab-pane label="é€šçŸ¥(5)" name="first">
+        <el-tab-pane label="Notifikasi (5)" name="first">
           <div class="message-list">
             <div class="message-item">
               <img src="@/assets/images/msg01.webp" alt="" class="message-icon" />
               <div class="message-content">
                 <span class="message-title">Informasi NEXPRO</span>
-                <span class="message-date">ä¸€åˆ†é’Ÿå‰</span>
+                <span class="message-date">1 menit yang lalu</span>
               </div>
             </div>
             <div class="message-item">
               <img src="@/assets/images/msg02.webp" alt="" class="message-icon" />
               <div class="message-content">
                 <span class="message-title">Informasi NEXPRO</span>
-                <span class="message-date">ä¸€å°æ—¶å‰</span>
+                <span class="message-date">1 jam yang lalu</span>
               </div>
             </div>
             <div class="message-item">
               <img src="@/assets/images/msg03.webp" alt="" class="message-icon" />
               <div class="message-content">
                 <span class="message-title">Informasi NEXPRO</span>
-                <span class="message-date">åŠå¤©å‰</span>
+                <span class="message-date">12 jam yang lalu</span>
               </div>
             </div>
             <div class="message-item">
               <img src="@/assets/images/msg04.webp" alt="" class="message-icon" />
               <div class="message-content">
                 <span class="message-title">Informasi NEXPRO</span>
-                <span class="message-date">ä¸€æ˜ŸæœŸå‰</span>
+                <span class="message-date">1 minggu yang lalu</span>
               </div>
             </div>
             <div class="message-item">
               <img src="@/assets/images/msg05.webp" alt="" class="message-icon" />
               <div class="message-content">
                 <span class="message-title">Informasi NEXPRO</span>
-                <span class="message-date">ä¸€ä¸ªæœˆå‰</span>
+                <span class="message-date">1 bulan yang lalu</span>
               </div>
             </div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="æ¶ˆæ¯(0)" name="second">
+        <el-tab-pane label="Pesan (0)" name="second">
           <div class="message-empty">
             <img src="@/assets/images/noData.webp" alt="noData" />
-            <div>æš‚æ— æ¶ˆæ¯</div>
+            <div>Belum ada pesan</div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="å¾…åŠž(0)" name="third">
+        <el-tab-pane label="Tugas (0)" name="third">
           <div class="message-empty">
             <img src="@/assets/images/noData.webp" alt="noData" />
-            <div>æš‚æ— å¾…åŠž</div>
+            <div>Belum ada tugas</div>
           </div>
         </el-tab-pane>
       </el-tabs>
