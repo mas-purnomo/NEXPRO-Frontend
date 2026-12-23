@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <el-form ref="loginFormRef" :model="loginForm" :rules="loginRules" size="large">
     <el-form-item prop="accountType">
       <el-select
@@ -155,10 +155,11 @@ const login = (formEl: FormInstance | undefined) => {
         query: destinationPath === path && hasRedirect ? queryParams : {},
       })
       ElNotification({
-        title: getTimeState(),
-        message: 'Selamat datang di NEXPRO',
+        title: 'NEXPRO',
+        message: `${getTimeState()}, ${user.nama}`,
+        customClass: 'nexpro-login-notification',
         type: 'success',
-        duration: 3000,
+        duration: 6000,
       })
     } catch (error) {
       console.error(error)

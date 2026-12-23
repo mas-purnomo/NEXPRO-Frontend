@@ -2,7 +2,7 @@
   <el-dropdown trigger="click">
     <div class="avatar">
       <span class="username">{{ username }}</span>
-      <img src="@/assets/images/avatar.gif" alt="avatar" />
+      <img src="@/assets/branding/foto_user.png" alt="avatar" />
     </div>
     <template #dropdown>
       <el-dropdown-menu>
@@ -42,28 +42,28 @@ const route = useRoute()
 const userStore = useUserStore()
 const username = computed(() => userStore.userInfo.name)
 
-// 退出登录
+// é€€å‡ºç™»å½•
 const logout = () => {
   ElMessageBox.confirm('Apakah Anda yakin ingin keluar?', 'Konfirmasi', {
     confirmButtonText: 'Keluar',
     cancelButtonText: 'Batal',
     type: 'warning',
   }).then(async () => {
-    // 1.执行退出登录接口
+    // 1.æ‰§è¡Œé€€å‡ºç™»å½•æŽ¥å£
     if (userStore.userInfo.isDemo) {
       await DemoAPI.endSession().catch(() => {})
     }
     await AuthApi.logout()
 
-    // 2.清除 Token
+    // 2.æ¸…é™¤ Token
     userStore.clearUserInfo()
     ElMessage.success('Berhasil keluar.')
-    // 3.重定向到登陆页
+    // 3.é‡å®šå‘åˆ°ç™»é™†é¡µ
     logoutWithRedirect(route)
   })
 }
 
-// 打开修改密码和个人信息弹窗
+// æ‰“å¼€ä¿®æ”¹å¯†ç å’Œä¸ªäººä¿¡æ¯å¼¹çª—
 const infoRef = ref<InstanceType<typeof InfoDialog> | null>(null)
 const passwordRef = ref<InstanceType<typeof PasswordDialog> | null>(null)
 const openDialog = (ref: string) => {

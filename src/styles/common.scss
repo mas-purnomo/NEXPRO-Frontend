@@ -68,3 +68,8 @@ body,
     0 0 10px var(--el-color-primary),
     0 0 5px var(--el-color-primary) !important;
 }
+
+/* NEXPRO login notification title color */
+.nexpro-login-notification .el-notification__title {
+  color: #d02b27 !important;
+}

@@ -1,4 +1,4 @@
-import http from '@/utils/request'
+import http from '@/utils/request/nexpro'
 import authMenuList from '@/assets/json/authMenuList.json'
 import authButtonList from '@/assets/json/authButtonList.json'
 import type { MenuOptions } from '@/api/system/menu'
