@@ -95,5 +95,21 @@
     "closeRight": "Tutup tab di kanan",
     "maximize": "Perbesar",
     "refresh": "Muat ulang"
+  },
+  "assistenku": {
+    "eyebrow": "TERAS NEXPRO",
+    "title": "Assistenku",
+    "subtitle": "NEXPRO Intelligent Assistant",
+    "welcomeTitle": "Selamat Datang di Teras NEXPRO",
+    "welcomeDescription": "Ruang diskusi dan bantuan cerdas untuk mendukung pengendalian proyek konstruksi Anda.",
+    "suggestionsTitle": "CONTOH PERTANYAAN",
+    "suggestion1": "Bagaimana cara menggunakan NEXPRO?",
+    "suggestion2": "Apa fungsi Material Diterima?",
+    "suggestion3": "Bagaimana menghitung progres pekerjaan?",
+    "suggestion4": "Apa perbedaan RAB dan Opname?",
+    "placeholder": "Tuliskan pertanyaan Anda...",
+    "send": "Kirim",
+    "footer": "Asisten NEXPRO",
+    "aiPending": "Koneksi layanan AI akan diaktifkan pada tahap integrasi."
   }
 }

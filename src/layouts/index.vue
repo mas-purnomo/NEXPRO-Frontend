@@ -1,8 +1,9 @@
-﻿<!-- ðŸ’¥ è¿™é‡Œæ˜¯ä¸€æ¬¡æ€§åŠ è½½ LayoutComponents -->
+<!-- ðŸ’¥ è¿™é‡Œæ˜¯ä¸€æ¬¡æ€§åŠ è½½ LayoutComponents -->
 <template>
   <ElWatermark id="watermark" :font="font" :content="watermark ? ['NEXPRO', 'Project Control Intelligent'] : ''">
     <component :is="LayoutComponents[layout]" />
     <ThemeDrawer />
+    <Assistenku />
   </ElWatermark>
 </template>
 
@@ -16,6 +17,7 @@ import { computed, reactive, watch, type Component } from 'vue'
 import type { LayoutType } from '@/stores/interface/store'
 import { useGlobalStore } from '@/stores/modules/global'
 import ThemeDrawer from './components/ThemeDrawer/index.vue'
+import Assistenku from '@/components/Assistenku/index.vue'
 import LayoutVertical from './LayoutVertical/index.vue'
 import LayoutClassic from './LayoutClassic/index.vue'
 import LayoutTransverse from './LayoutTransverse/index.vue'

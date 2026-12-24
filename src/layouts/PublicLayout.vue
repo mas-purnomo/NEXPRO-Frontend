@@ -46,12 +46,14 @@
         <router-view />
       </div>
     </main>
+    <Assistenku v-if="route.path === '/demo-aplikasi'" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { ElMenu, ElMenuItem } from 'element-plus'
+import Assistenku from '@/components/Assistenku/index.vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()

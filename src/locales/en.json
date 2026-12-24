@@ -95,5 +95,21 @@
     "closeRight": "Close right",
     "maximize": "Maximize",
     "refresh": "Refresh"
+  },
+  "assistenku": {
+    "eyebrow": "NEXPRO HUB",
+    "title": "Assistenku",
+    "subtitle": "NEXPRO Intelligent Assistant",
+    "welcomeTitle": "Welcome to the NEXPRO Hub",
+    "welcomeDescription": "A helpful space to ask questions and get guidance on using NEXPRO for construction project control.",
+    "suggestionsTitle": "SUGGESTED QUESTIONS",
+    "suggestion1": "How do I use NEXPRO?",
+    "suggestion2": "What is the Material Received feature for?",
+    "suggestion3": "How is work progress calculated?",
+    "suggestion4": "What is the difference between RAB and Opname?",
+    "placeholder": "Type your question here...",
+    "send": "Send",
+    "footer": "NEXPRO Assistant",
+    "aiPending": "The AI service will be connected during the integration stage."
   }
 }

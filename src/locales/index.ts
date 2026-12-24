@@ -1,14 +1,21 @@
-import { createI18n } from 'vue-i18n'
+import { createI18n, type LocaleMessageValue } from 'vue-i18n'
 import { getBrowserLang } from '@/utils'
 
 import id from './id.json'
 import en from './en.json'
 
-const i18n = createI18n({
-  allowComposition: true,
+type NexProMessageDictionary = Record<string, LocaleMessageValue>
+type NexProSchema = {
+  message: NexProMessageDictionary
+}
+
+const i18n = createI18n<NexProSchema, 'id' | 'en', false>({
   legacy: false,
-  locale: getBrowserLang(),
-  messages: { id, en },
+  locale: getBrowserLang() as 'id' | 'en',
+  messages: {
+    id: id as NexProMessageDictionary,
+    en: en as NexProMessageDictionary,
+  },
 })
 
 const { availableLocales, t } = i18n.global
