@@ -56,13 +56,6 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
 }
 
 @media (width <= 600px) {
-  :deep(.layout > .el-aside) {
-    flex: 0 0 64px !important;
-    width: 64px !important;
-  }
-  :deep(.layout > .el-aside .aside-box) {
-    width: 64px !important;
-  }
   :deep(.layout .el-header) {
     min-width: 0;
     padding-right: 8px;
@@ -86,7 +79,6 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
   }
   :deep(#assembly-size),
   :deep(#language),
-  :deep(#message),
   :deep(#fullscreen) {
     display: none;
   }

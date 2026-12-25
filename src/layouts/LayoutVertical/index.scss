@@ -1,5 +1,7 @@
-﻿.el-container {
+.el-container {
+  position: relative;
   width: 100%;
+  min-width: 0;
   height: 100%;
   :deep(.el-aside) {
     width: auto;
@@ -46,5 +48,57 @@
     padding: 0 15px;
     background-color: var(--el-header-bg-color);
     border-bottom: none;
+  }
+}
+.mobile-aside-backdrop {
+  display: none;
+}
+
+@media (width <= 768px) {
+  :deep(.layout > .layout-aside) {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3001;
+    display: block;
+    flex: 0 0 min(280px, 82vw) !important;
+    width: min(280px, 82vw) !important;
+    max-width: 82vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    pointer-events: none;
+    box-shadow: 8px 0 28px rgb(0 0 0 / 22%);
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    will-change: transform;
+  }
+  :deep(.layout.mobile-menu-open > .layout-aside) {
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  :deep(.layout .aside-box) {
+    width: min(280px, 82vw) !important;
+    height: 100%;
+  }
+  :deep(.layout > .el-container) {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+  .mobile-aside-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: block;
+    background: rgb(5 15 28 / 55%);
+    backdrop-filter: blur(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep(.layout > .layout-aside) {
+    transition: none;
   }
 }
