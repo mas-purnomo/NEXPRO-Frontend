@@ -304,7 +304,33 @@ export interface RABItem {
   alasan_perubahan?: string
 }
 
+export interface NexproNotification {
+  id: number
+  event_type: 'material_received' | 'field_opname'
+  title: string
+  message: string
+  project_id: number | null
+  project_nama: string | null
+  is_read: boolean
+  created_at: string
+  read_at: string | null
+}
+
+export interface NotificationCenterData {
+  items: NexproNotification[]
+  unread_count: number
+}
 export const NexproAPI = {
+  // Notifications
+  getNotifications: (params?: { limit?: number }) =>
+    http.get<NotificationCenterData>('/api/nexpro/notifications', params, {
+      loading: false,
+      cancel: false,
+      suppressGlobalError: true,
+    }),
+  markNotificationRead: (id: number) =>
+    http.put<{ id: number; is_read: boolean }>(`/api/nexpro/notifications/${id}/read`, {}),
+  markAllNotificationsRead: () => http.post<{ updated: number }>('/api/nexpro/notifications/read-all', {}),
   // Dashboard
   getDashboard: (params?: {
     project_id?: number
