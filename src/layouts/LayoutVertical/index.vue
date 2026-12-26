@@ -48,8 +48,9 @@ defineOptions({
 })
 
 import { ElAside, ElContainer, ElHeader, ElMenu, ElScrollbar } from 'element-plus'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useMobileNavigation } from '@/hooks/useMobileNavigation'
 import { useAuthStore } from '@/stores/modules/auth'
 import { useGlobalStore } from '@/stores/modules/global'
 import MainContainer from '@/layouts/components/Main/index.vue'
@@ -66,50 +67,7 @@ const isCollapse = computed(() => globalStore.isCollapse)
 const menuList = computed(() => authStore.showMenuListGet)
 const activeMenu = computed(() => (route.meta.activeMenu ? route.meta.activeMenu : route.path) as string)
 
-const isMobile = ref(false)
-const mobileMenuOpen = ref(false)
-
-const syncViewport = () => {
-  isMobile.value = window.matchMedia('(max-width: 768px)').matches
-
-  if (!isMobile.value) {
-    mobileMenuOpen.value = false
-  }
-}
-
-const toggleMobileMenu = () => {
-  if (isMobile.value) {
-    mobileMenuOpen.value = !mobileMenuOpen.value
-  }
-}
-
-const closeMobileMenu = () => {
-  mobileMenuOpen.value = false
-}
-
-const handleKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape') {
-    closeMobileMenu()
-  }
-}
-
-onMounted(() => {
-  syncViewport()
-  window.addEventListener('resize', syncViewport)
-  window.addEventListener('nexpro:toggle-mobile-menu', toggleMobileMenu)
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('resize', syncViewport)
-  window.removeEventListener('nexpro:toggle-mobile-menu', toggleMobileMenu)
-  window.removeEventListener('keydown', handleKeydown)
-})
-
-watch(
-  () => route.fullPath,
-  () => closeMobileMenu()
-)
+const { isMobile, mobileMenuOpen, closeMobileMenu } = useMobileNavigation()
 </script>
 
 <style scoped lang="scss">

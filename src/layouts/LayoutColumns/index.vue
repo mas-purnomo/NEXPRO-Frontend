@@ -1,6 +1,7 @@
 <!-- 分栏布局 -->
 <template>
-  <ElContainer class="layout">
+  <ElContainer class="layout" :class="{ 'mobile-menu-open': isMobile && mobileMenuOpen }">
+    <div v-if="isMobile && mobileMenuOpen" class="mobile-aside-backdrop" aria-hidden="true" @click="closeMobileMenu" />
     <div class="aside-split">
       <div class="logo flex justify-center items-center">
         <img class="logo-img" src="@/assets/branding/Logo Nexpro.png" alt="NEXPRO" />
@@ -22,7 +23,11 @@
         </div>
       </ElScrollbar>
     </div>
-    <ElAside :class="{ 'not-aside': !subMenuList.length }" :style="{ width: isCollapse ? '65px' : '210px' }">
+    <ElAside
+      :class="{ 'not-aside': !subMenuList.length, 'mobile-secondary-aside': isMobile }"
+      :style="{ width: isMobile ? 'min(210px, calc(82vw - 70px))' : isCollapse ? '65px' : '210px' }"
+      :aria-hidden="isMobile && !mobileMenuOpen ? 'true' : 'false'"
+    >
       <div class="logo flex justify-center items-center">
         <span v-show="subMenuList.length" class="logo-text">{{ isCollapse ? 'G' : title }}</span>
       </div>
@@ -30,9 +35,10 @@
         <ElMenu
           :router="false"
           :default-active="activeMenu"
-          :collapse="isCollapse"
+          :collapse="isMobile ? false : isCollapse"
           :unique-opened="accordion"
           :collapse-transition="false"
+          @select="closeMobileMenu"
         >
           <SubMenu :menu-list="subMenuList" />
         </ElMenu>
@@ -54,6 +60,7 @@ defineOptions({
 })
 import { ElAside, ElContainer, ElHeader, ElIcon, ElMenu, ElScrollbar } from 'element-plus'
 import { ref, computed, watch } from 'vue'
+import { useMobileNavigation } from '@/hooks/useMobileNavigation'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/modules/auth'
 import { useGlobalStore } from '@/stores/modules/global'
@@ -69,6 +76,7 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 const globalStore = useGlobalStore()
+const { isMobile, mobileMenuOpen, closeMobileMenu } = useMobileNavigation()
 const accordion = computed(() => globalStore.accordion)
 const isCollapse = computed(() => globalStore.isCollapse)
 const menuList = computed(() => authStore.showMenuListGet)
@@ -105,6 +113,7 @@ const changeSubMenu = (item: MenuOptions) => {
     return (subMenuList.value = item.children)
   }
   subMenuList.value = []
+  closeMobileMenu()
   router.push(item.path)
 }
 </script>
