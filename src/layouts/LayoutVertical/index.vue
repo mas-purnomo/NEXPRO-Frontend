@@ -17,7 +17,7 @@
           <img class="logo-img" src="@/assets/branding/Logo Nexpro.png" alt="NEXPRO" />
         </div>
 
-        <el-scrollbar>
+        <el-scrollbar always>
           <el-menu
             :router="false"
             :default-active="activeMenu"

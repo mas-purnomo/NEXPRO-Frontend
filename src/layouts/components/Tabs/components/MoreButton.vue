@@ -1,5 +1,5 @@
 <template>
-  <el-dropdown trigger="click" :teleported="false">
+  <el-dropdown trigger="click" :teleported="false" popper-class="nexpro-tabs-actions-popper">
     <div class="more-button">
       <el-icon><ArrowDownBold /></el-icon>
     </div>
@@ -82,4 +82,14 @@ const closeAllTab = () => {
 
 <style scoped lang="scss">
 @use '../index';
+:deep(.el-dropdown__popper.nexpro-tabs-actions-popper.el-popper) {
+  background-color: #142b45 !important;
+  border: 1px solid rgb(255 255 255 / 18%);
+}
+:deep(.nexpro-tabs-actions-popper .el-dropdown-menu) {
+  background-color: #142b45 !important;
+}
+:deep(.nexpro-tabs-actions-popper .el-dropdown-menu__item) {
+  color: #ffffff !important;
+}
 </style>
