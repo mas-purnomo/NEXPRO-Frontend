@@ -1,7 +1,6 @@
 <!-- 经典布局 -->
 <template>
-  <ElContainer class="layout" :class="{ 'mobile-menu-open': isMobile && mobileMenuOpen }">
-    <div v-if="isMobile && mobileMenuOpen" class="mobile-aside-backdrop" aria-hidden="true" @click="closeMobileMenu" />
+  <ElContainer class="layout">
     <ElHeader>
       <div class="header-lf mask-image">
         <div class="logo flex justify-center items-center">
@@ -15,20 +14,15 @@
       </div>
     </ElHeader>
     <ElContainer class="classic-content">
-      <ElAside
-        id="nexpro-mobile-navigation"
-        class="layout-aside"
-        :aria-hidden="isMobile && !mobileMenuOpen ? 'true' : 'false'"
-      >
-        <div class="aside-box" :style="{ width: isMobile ? 'min(280px, 82vw)' : isCollapse ? '65px' : '210px' }">
+      <ElAside>
+        <div class="aside-box" :style="{ width: isCollapse ? '65px' : '210px' }">
           <ElScrollbar>
             <ElMenu
               :router="false"
               :default-active="activeMenu"
-              :collapse="isMobile ? false : isCollapse"
+              :collapse="isCollapse"
               :unique-opened="accordion"
               :collapse-transition="false"
-              @select="closeMobileMenu"
             >
               <SubMenu :menu-list="menuList" />
             </ElMenu>
@@ -49,7 +43,6 @@ defineOptions({
 import { ElAside, ElContainer, ElHeader, ElMenu, ElScrollbar } from 'element-plus'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { useMobileNavigation } from '@/hooks/useMobileNavigation'
 import { useAuthStore } from '@/stores/modules/auth'
 import { useGlobalStore } from '@/stores/modules/global'
 import MainContainer from '@/layouts/components/Main/index.vue'
@@ -66,7 +59,6 @@ const accordion = computed(() => globalStore.accordion)
 const isCollapse = computed(() => globalStore.isCollapse)
 const menuList = computed(() => authStore.showMenuListGet)
 const activeMenu = computed(() => (route.meta.activeMenu ? route.meta.activeMenu : route.path) as string)
-const { isMobile, mobileMenuOpen, closeMobileMenu } = useMobileNavigation()
 </script>
 
 <style scoped lang="scss">
