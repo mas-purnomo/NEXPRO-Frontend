@@ -125,7 +125,7 @@ let sessionValidated = false
 router.beforeEach(async (to, from) => {
   NProgress.start()
 
-  const title = import.meta.env.VITE_GLOB_APP_TITLE
+  const title = import.meta.env.VITE_GLOB_APP_TITLE || 'NEXPRO'
   document.title = to.meta.title ? `${to.meta.title} - ${title}` : title
 
   // Jika route adalah route publik, izinkan tanpa login
