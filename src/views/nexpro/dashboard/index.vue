@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="nexpro-dashboard">
     <!-- Konteks evaluasi dan popup filter -->
     <section class="evaluation-section">
@@ -1434,7 +1434,7 @@ onMounted(loadMasterData)
 }
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
 }
 .metric-card {
@@ -2014,8 +2014,17 @@ onMounted(loadMasterData)
     padding: 10px;
   }
   .kpi-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .kpi-grid > .metric-card:not(.metric-progress) {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 148px;
+  }
+  .kpi-grid > .metric-progress {
+    flex: 0 0 100%;
+    width: 100%;
   }
   .metric-card {
     min-height: 150px;
