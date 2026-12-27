@@ -340,7 +340,7 @@
         <article v-if="monitoringModulesLoaded && activeFilters" class="indicator-board">
           <div class="indicator-heading">
             <div class="panel-title-group">
-              <span class="indicator-symbol">Ã¢â€ â€”</span>
+              <span class="indicator-symbol">&#8599;</span>
               <div>
                 <h3>Papan Indikator Pengendalian Material</h3>
                 <p>Perbandingan akumulasi Material Diterima dan realisasi Opname lapangan.</p>
