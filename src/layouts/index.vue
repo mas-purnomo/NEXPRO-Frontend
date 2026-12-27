@@ -57,27 +57,40 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
 
 @media (width <= 600px) {
   :deep(.layout .el-header) {
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
     padding-right: 8px;
     padding-left: 8px;
+    overflow: hidden;
   }
   :deep(.tool-bar-lf) {
+    flex: 0 0 auto;
     min-width: 0;
   }
   :deep(.tool-bar-lf #breadcrumb) {
     display: none;
   }
   :deep(.tool-bar-lf .collapse-button) {
-    margin-right: 8px;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    margin-right: 4px;
   }
   :deep(.tool-bar-ri) {
-    flex-shrink: 0;
-    gap: 8px;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-end;
     min-width: 0;
+    max-width: 100%;
     padding-right: 0;
+    overflow: hidden;
   }
   :deep(.tool-bar-ri .header-icon) {
-    flex-shrink: 0;
+    flex: 0 0 auto;
     gap: 0 2px;
   }
   :deep(.tool-bar-ri .header-icon .el-dropdown:has(#assembly-size)),
@@ -93,19 +106,28 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  :deep(.tool-bar-ri > .el-dropdown) {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
   :deep(.avatar) {
     display: inline-flex;
-    flex-shrink: 0;
     gap: 6px;
     align-items: center;
-    overflow: visible;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
   :deep(.avatar .username) {
     display: inline-block;
-    max-width: 120px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 96px;
     margin: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -115,9 +137,9 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
   }
   :deep(.avatar img) {
     display: block;
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
     object-fit: cover;
     border-radius: 50%;
   }

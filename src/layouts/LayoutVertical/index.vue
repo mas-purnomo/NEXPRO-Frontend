@@ -97,12 +97,14 @@ onMounted(() => {
   syncViewport()
   window.addEventListener('resize', syncViewport)
   window.addEventListener('nexpro:toggle-mobile-menu', toggleMobileMenu)
+  window.addEventListener('nexpro:close-mobile-menu', closeMobileMenu)
   window.addEventListener('keydown', handleKeydown)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', syncViewport)
   window.removeEventListener('nexpro:toggle-mobile-menu', toggleMobileMenu)
+  window.removeEventListener('nexpro:close-mobile-menu', closeMobileMenu)
   window.removeEventListener('keydown', handleKeydown)
 })
 

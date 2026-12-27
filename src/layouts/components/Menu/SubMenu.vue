@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <template v-for="subItem in menuList" :key="subItem.path">
     <el-sub-menu v-if="subItem.children?.length" :index="subItem.path">
       <template #title>
@@ -35,6 +35,7 @@ const handleClickMenu = (subItem: MenuOptions) => {
   if (subItem.meta.isLink) {
     return window.open(subItem.meta.isLink, '_blank')
   }
+  window.dispatchEvent(new CustomEvent('nexpro:close-mobile-menu'))
   router.push(subItem.path)
 }
 </script>
