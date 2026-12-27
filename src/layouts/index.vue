@@ -67,20 +67,32 @@ watch(isDark, () => (font.color = isDark.value ? 'rgba(255, 255, 255, .15)' : 'r
   :deep(.tool-bar-lf #breadcrumb) {
     display: none;
   }
-  :deep(.collapse-icon) {
+  :deep(.tool-bar-lf .collapse-button) {
     margin-right: 8px;
   }
   :deep(.tool-bar-ri) {
+    gap: 10px;
     min-width: 0;
     padding-right: 0;
   }
   :deep(.tool-bar-ri .header-icon) {
-    gap: 0 8px;
+    gap: 0 4px;
   }
+  :deep(.tool-bar-ri .header-icon .el-dropdown:has(#assembly-size)),
+  :deep(.tool-bar-ri .header-icon .el-dropdown:has(#language)),
   :deep(#assembly-size),
   :deep(#language),
   :deep(#fullscreen) {
     display: none;
+  }
+  :deep(.tool-bar-ri .header-icon > .search-menu),
+  :deep(.tool-bar-ri .header-icon > .theme-setting),
+  :deep(.tool-bar-ri .header-icon > .message) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
   }
   :deep(.avatar .username) {
     display: none;

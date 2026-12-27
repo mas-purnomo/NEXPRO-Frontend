@@ -30,7 +30,13 @@
         </button>
 
         <nav class="layout-nav">
-          <el-menu mode="horizontal" :default-active="navMenu" class="nav-menu" @select="handleMenuSelect">
+          <el-menu
+            mode="horizontal"
+            :ellipsis="false"
+            :default-active="navMenu"
+            class="nav-menu"
+            @select="handleMenuSelect"
+          >
             <el-menu-item index="1">Beranda</el-menu-item>
             <el-menu-item index="2">Harga</el-menu-item>
             <el-menu-item index="3">Demo Aplikasi</el-menu-item>
