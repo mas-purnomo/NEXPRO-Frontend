@@ -50,17 +50,22 @@
         <el-date-picker
           v-model="selectedDateRange"
           type="daterange"
-          range-separator="s.d."
-          start-placeholder="Tanggal mulai"
-          end-placeholder="Tanggal akhir"
+          range-separator="-"
+          start-placeholder="Mulai"
+          end-placeholder="Akhir"
           value-format="YYYY-MM-DD"
           format="DD/MM/YYYY"
+          size="small"
           clearable
           class="date-range-picker"
         />
-        <el-button type="primary" @click="applyDateFilter"> Terapkan Filter </el-button>
-        <el-button @click="resetDateFilter"> Reset </el-button>
-        <el-button type="success" :disabled="!filteredTransactions.length" @click="printPDF"> Cetak PDF </el-button>
+        <div class="filter-actions">
+          <el-button size="small" type="primary" @click="applyDateFilter">Filter</el-button>
+          <el-button size="small" plain @click="resetDateFilter">Reset</el-button>
+          <el-button size="small" type="success" plain :disabled="!filteredTransactions.length" @click="printPDF"
+            >PDF</el-button
+          >
+        </div>
       </div>
       <el-table
         v-if="selectedProjectId && !loading && !error"
@@ -1087,14 +1092,19 @@ onBeforeUnmount(() => {
 .filter-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .date-range-picker {
-  width: 310px;
+  width: 240px;
 }
-.filter-toolbar .el-button {
+.filter-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.filter-actions .el-button {
   margin-left: 0;
 }
 
@@ -1122,10 +1132,24 @@ onBeforeUnmount(() => {
   .project-select,
   .date-range-picker,
   .filter-toolbar :deep(.el-date-editor),
-  .filter-toolbar .el-button,
   .header-actions .el-button {
     width: 100% !important;
     max-width: 100%;
+  }
+  .filter-toolbar {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .filter-actions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+  }
+  .filter-actions .el-button {
+    width: 100%;
+    padding: 6px 8px;
+    margin-left: 0;
   }
   .material-table :deep(.el-table__cell) {
     padding: 6px 3px;
