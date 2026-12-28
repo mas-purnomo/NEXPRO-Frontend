@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="nexpro-material-diterima">
     <div class="page-header">
       <h1>Material Diterima</h1>
@@ -15,7 +15,7 @@
               placeholder="Pilih proyek"
               filterable
               clearable
-              style="width: 280px"
+              class="project-select"
               @change="onProjectChange"
             >
               <el-option
@@ -56,7 +56,7 @@
           value-format="YYYY-MM-DD"
           format="DD/MM/YYYY"
           clearable
-          style="width: 310px"
+          class="date-range-picker"
         />
         <el-button type="primary" @click="applyDateFilter"> Terapkan Filter </el-button>
         <el-button @click="resetDateFilter"> Reset </el-button>
@@ -67,49 +67,57 @@
         :data="filteredTransactions"
         stripe
         border
+        class="material-table"
         style="width: 100%"
       >
-        <el-table-column type="index" label="No." width="60" />
-        <el-table-column label="Tanggal Terima" min-width="155">
+        <el-table-column v-if="!isMobile" type="index" label="No." width="56" />
+        <el-table-column :label="isMobile ? 'Tanggal' : 'Tanggal Terima'" :min-width="isMobile ? 74 : 140">
           <template #default="{ row }">
             {{ formatDate(row.tanggal) }}
           </template>
         </el-table-column>
-        <el-table-column prop="material" label="Jenis Pekerjaan" min-width="190" />
-        <el-table-column label="Jenis Material" min-width="160">
+        <el-table-column v-if="!isMobile" prop="material" label="Jenis Pekerjaan" min-width="160" />
+        <el-table-column :label="isMobile ? 'Material' : 'Jenis Material'" :min-width="isMobile ? 96 : 150">
           <template #default="{ row }">
-            {{ row.material_master_nama || '-' }}
+            {{ row.material_master_nama || row.material || '-' }}
           </template>
         </el-table-column>
-        <el-table-column prop="jumlah" label="Jumlah" width="110" />
-        <el-table-column prop="satuan" label="Satuan" width="90" />
-        <el-table-column prop="supplier" label="Supplier" min-width="140" />
-        <el-table-column prop="penerima" label="Penerima" min-width="140" />
-        <el-table-column label="Foto" width="100" align="center">
+        <el-table-column v-if="isMobile" label="Qty" width="64" align="center">
+          <template #default="{ row }"> {{ row.jumlah }} {{ row.satuan }} </template>
+        </el-table-column>
+        <el-table-column v-if="!isMobile" prop="jumlah" label="Jumlah" width="96" />
+        <el-table-column v-if="!isMobile" prop="satuan" label="Satuan" width="82" />
+        <el-table-column v-if="!isMobile" prop="supplier" label="Supplier" min-width="130" />
+        <el-table-column v-if="!isMobile" prop="penerima" label="Penerima" min-width="130" />
+        <el-table-column label="Foto" :width="isMobile ? 54 : 88" align="center">
           <template #default="{ row }">
             <el-image
               v-if="transactionPhotoUrls[row.id]"
               :src="transactionPhotoUrls[row.id]"
               :preview-src-list="[transactionPhotoUrls[row.id]]"
               fit="cover"
-              style="width: 52px; height: 52px; border-radius: 6px"
+              :style="
+                isMobile
+                  ? 'width: 36px; height: 36px; border-radius: 4px'
+                  : 'width: 52px; height: 52px; border-radius: 6px'
+              "
             />
-            <span v-else>{{ row.foto_surat_jalan ? 'Tidak tersedia' : '-' }}</span>
+            <span v-else>{{ row.foto_surat_jalan ? 'N/A' : '-' }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="Lokasi" min-width="110">
+        <el-table-column label="Lokasi" :width="isMobile ? 52 : 104" align="center">
           <template #default="{ row }">
             <a
               v-if="row.latitude != null && row.longitude != null"
               :href="`https://www.google.com/maps?q=${row.latitude},${row.longitude}`"
               target="_blank"
               rel="noopener noreferrer"
-              >Buka Maps</a
+              >{{ isMobile ? 'Maps' : 'Buka Maps' }}</a
             >
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column prop="keterangan" label="Keterangan" min-width="160" />
+        <el-table-column v-if="!isMobile" prop="keterangan" label="Keterangan" min-width="150" />
       </el-table>
 
       <div
@@ -133,7 +141,7 @@
           <tr>
             <th>No.</th>
             <th>Tanggal Terima</th>
-            <th>Uraian Material</th>
+            <th>Jenis Pekerjaan</th>
             <th>Jenis Material</th>
             <th>Jumlah</th>
             <th>Satuan</th>
@@ -388,13 +396,40 @@ const printPeriod = computed(() =>
   dateRange.value ? `${dateRange.value[0]} s.d. ${dateRange.value[1]}` : 'Semua tanggal'
 )
 
+const isMobile = ref(false)
+let mobileMediaQuery: MediaQueryList | null = null
+
+const updateIsMobile = (event?: MediaQueryListEvent) => {
+  isMobile.value = event ? event.matches : (mobileMediaQuery?.matches ?? window.innerWidth <= 640)
+}
+
+onMounted(() => {
+  mobileMediaQuery = window.matchMedia('(max-width: 640px)')
+  updateIsMobile()
+  mobileMediaQuery.addEventListener('change', updateIsMobile)
+})
+
+onBeforeUnmount(() => {
+  mobileMediaQuery?.removeEventListener('change', updateIsMobile)
+})
+
 const printPDF = () => {
   if (!filteredTransactions.value.length) {
     ElMessage.warning('Tidak ada transaksi untuk dicetak.')
     return
   }
 
+  const prevTitle = document.title
+  document.title = 'Laporan Material Diterima'
+
+  const restoreTitle = () => {
+    document.title = prevTitle
+    window.removeEventListener('afterprint', restoreTitle)
+  }
+
+  window.addEventListener('afterprint', restoreTitle)
   window.print()
+  setTimeout(restoreTitle, 1500)
 }
 
 const transactionPhotoUrls = ref<Record<number, string>>({})
@@ -815,11 +850,11 @@ onBeforeUnmount(() => {
     margin: 0;
     font-size: 24px;
     font-weight: 700;
-    color: #303133;
+    color: #ffffff;
   }
   p {
     margin: 4px 0 0;
-    color: #909399;
+    color: rgb(255 255 255 / 78%);
   }
 }
 .main-card {
@@ -870,16 +905,59 @@ onBeforeUnmount(() => {
   line-height: 1.8;
   color: #606266;
 }
+.project-select {
+  width: 280px;
+}
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.date-range-picker {
+  width: 310px;
+}
+.filter-toolbar .el-button {
+  margin-left: 0;
+}
 
 @media (width <= 768px) {
+  .nexpro-material-diterima {
+    padding: 12px;
+  }
+  .page-header {
+    margin-bottom: 14px;
+    h1 {
+      font-size: 18px;
+    }
+    p {
+      font-size: 12px;
+    }
+  }
   .card-header,
-  .header-actions {
+  .header-actions,
+  .project-filter,
+  .filter-toolbar {
     flex-direction: column;
+    gap: 8px;
     align-items: stretch;
   }
-  .project-filter {
-    flex-direction: column;
-    align-items: stretch;
+  .project-select,
+  .date-range-picker,
+  .filter-toolbar :deep(.el-date-editor),
+  .filter-toolbar .el-button,
+  .header-actions .el-button {
+    width: 100% !important;
+    max-width: 100%;
+  }
+  .material-table :deep(.el-table__cell) {
+    padding: 6px 3px;
+    font-size: 12px;
+  }
+  .material-table :deep(.cell) {
+    padding: 0 3px;
+    overflow-wrap: break-word;
   }
 }
 .print-report {
@@ -888,21 +966,25 @@ onBeforeUnmount(() => {
 
 @page {
   size: A4 landscape;
-  margin: 10mm;
+  margin: 8mm;
 }
 
 @media print {
-  :global(body *) {
-    visibility: hidden !important;
+  :global(.el-header),
+  :global(.el-aside),
+  :global(.tabs-box),
+  :global(.el-footer),
+  :global(.screen-only),
+  .page-header,
+  .main-card {
+    display: none !important;
   }
-  .print-report,
-  .print-report * {
-    visibility: visible !important;
+  .nexpro-material-diterima {
+    padding: 0 !important;
+    background: #ffffff !important;
   }
   .print-report {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: static;
     display: block !important;
     width: 100%;
     font-family: Arial, sans-serif;
