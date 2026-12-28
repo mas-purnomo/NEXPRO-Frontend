@@ -130,59 +130,75 @@
         Belum ada penerimaan material untuk proyek ini.
       </div>
     </el-card>
-    <div class="print-report">
-      <h2>LAPORAN MATERIAL DITERIMA</h2>
-      <h3>{{ userStore.userInfo?.nama_perusahaan || '-' }}</h3>
-      <p><strong>Proyek:</strong> {{ selectedProjectName }}</p>
-      <p><strong>Periode:</strong> {{ printPeriod }}</p>
+    <el-dialog
+      v-model="printPreviewVisible"
+      title="Pratinjau Laporan Material Diterima"
+      width="min(1120px, calc(100vw - 24px))"
+      top="4vh"
+      destroy-on-close
+      class="print-preview-dialog"
+    >
+      <div class="print-preview-scroll">
+        <div class="print-preview-sheet">
+          <h2>LAPORAN MATERIAL DITERIMA</h2>
+          <h3>{{ userStore.userInfo?.nama_perusahaan || '-' }}</h3>
+          <p class="preview-meta"><strong>Proyek:</strong> {{ selectedProjectName }}</p>
+          <p class="preview-meta"><strong>Periode:</strong> {{ printPeriod }}</p>
 
-      <table class="print-table">
-        <thead>
-          <tr>
-            <th>No.</th>
-            <th>Tanggal Terima</th>
-            <th>Jenis Pekerjaan</th>
-            <th>Jenis Material</th>
-            <th>Jumlah</th>
-            <th>Satuan</th>
-            <th>Supplier</th>
-            <th>Penerima</th>
-            <th>Foto</th>
-            <th>Lokasi</th>
-            <th>Keterangan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(row, index) in filteredTransactions" :key="row.id">
-            <td>{{ index + 1 }}</td>
-            <td>{{ formatDate(row.tanggal) }}</td>
-            <td>{{ row.material || '-' }}</td>
-            <td>{{ materialList.find(item => item.id === row.material_id)?.nama || row.material || '-' }}</td>
-            <td>{{ row.jumlah }}</td>
-            <td>{{ row.satuan }}</td>
-            <td>{{ row.supplier || '-' }}</td>
-            <td>{{ row.penerima || '-' }}</td>
-            <td>
-              <img v-if="transactionPhotoUrls[row.id]" :src="transactionPhotoUrls[row.id]" class="print-photo" />
-              <span v-else>{{ row.foto_surat_jalan ? 'Tidak tersedia' : '-' }}</span>
-            </td>
-            <td>
-              <a
-                v-if="row.latitude != null && row.longitude != null"
-                :href="`https://www.google.com/maps?q=${row.latitude},${row.longitude}`"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Buka Maps</a
-              >
-              <span v-else>-</span>
-            </td>
-            <td>{{ row.keterangan || '-' }}</td>
-          </tr>
-        </tbody>
-      </table>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width: 36px">No.</th>
+                <th style="width: 90px">Tanggal Terima</th>
+                <th>Jenis Pekerjaan</th>
+                <th>Jenis Material</th>
+                <th style="width: 58px">Jumlah</th>
+                <th style="width: 52px">Satuan</th>
+                <th>Supplier</th>
+                <th>Penerima</th>
+                <th style="width: 68px">Foto</th>
+                <th style="width: 64px">Lokasi</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(row, index) in filteredTransactions" :key="row.id">
+                <td style="text-align: center">{{ index + 1 }}</td>
+                <td>{{ formatDate(row.tanggal) }}</td>
+                <td>{{ row.material || '-' }}</td>
+                <td>{{ row.material_master_nama || row.material || '-' }}</td>
+                <td style="text-align: right">{{ row.jumlah }}</td>
+                <td style="text-align: center">{{ row.satuan }}</td>
+                <td>{{ row.supplier || '-' }}</td>
+                <td>{{ row.penerima || '-' }}</td>
+                <td style="text-align: center">
+                  <img v-if="transactionPhotoUrls[row.id]" :src="transactionPhotoUrls[row.id]" class="print-photo" />
+                  <span v-else>{{ row.foto_surat_jalan ? 'Tidak tersedia' : '-' }}</span>
+                </td>
+                <td style="text-align: center">
+                  <a
+                    v-if="row.latitude != null && row.longitude != null"
+                    :href="`https://www.google.com/maps?q=${row.latitude},${row.longitude}`"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Buka Maps</a
+                  >
+                  <span v-else>-</span>
+                </td>
+                <td>{{ row.keterangan || '-' }}</td>
+              </tr>
+            </tbody>
+          </table>
 
-      <p class="print-footer">Dicetak: {{ formatDate(new Date().toISOString()) }}</p>
-    </div>
+          <p class="print-footer">Dicetak: {{ formatDate(new Date().toISOString()) }}</p>
+        </div>
+      </div>
+
+      <template #footer>
+        <el-button @click="printPreviewVisible = false">Tutup</el-button>
+        <el-button type="success" @click="executePrint">Cetak / Simpan PDF (A4 Landscape)</el-button>
+      </template>
+    </el-dialog>
     <el-dialog
       v-model="formVisible"
       title="Formulir Penerimaan Material"
@@ -413,23 +429,183 @@ onBeforeUnmount(() => {
   mobileMediaQuery?.removeEventListener('change', updateIsMobile)
 })
 
+const printPreviewVisible = ref(false)
+
+const escapeHtml = (value: unknown) =>
+  String(value ?? '-')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
 const printPDF = () => {
   if (!filteredTransactions.value.length) {
     ElMessage.warning('Tidak ada transaksi untuk dicetak.')
     return
   }
 
-  const prevTitle = document.title
-  document.title = 'Laporan Material Diterima'
+  printPreviewVisible.value = true
+}
 
-  const restoreTitle = () => {
-    document.title = prevTitle
-    window.removeEventListener('afterprint', restoreTitle)
+const executePrint = () => {
+  if (!filteredTransactions.value.length) {
+    ElMessage.warning('Tidak ada transaksi untuk dicetak.')
+    return
   }
 
-  window.addEventListener('afterprint', restoreTitle)
-  window.print()
-  setTimeout(restoreTitle, 1500)
+  const rowsHtml = filteredTransactions.value
+    .map((row, index) => {
+      const photoUrl = transactionPhotoUrls.value[row.id]
+      const fotoCell = photoUrl
+        ? `<img src="${escapeHtml(photoUrl)}" style="max-width:60px;max-height:50px;object-fit:contain;display:block;margin:0 auto;" />`
+        : escapeHtml(row.foto_surat_jalan ? 'Tidak tersedia' : '-')
+      const lokasiCell =
+        row.latitude != null && row.longitude != null
+          ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(String(row.latitude))},${encodeURIComponent(String(row.longitude))}" target="_blank">Buka Maps</a>`
+          : '-'
+
+      return `
+        <tr>
+          <td style="text-align:center;">${index + 1}</td>
+          <td>${escapeHtml(formatDate(row.tanggal))}</td>
+          <td>${escapeHtml(row.material || '-')}</td>
+          <td>${escapeHtml(row.material_master_nama || row.material || '-')}</td>
+          <td style="text-align:right;">${escapeHtml(row.jumlah)}</td>
+          <td style="text-align:center;">${escapeHtml(row.satuan)}</td>
+          <td>${escapeHtml(row.supplier || '-')}</td>
+          <td>${escapeHtml(row.penerima || '-')}</td>
+          <td style="text-align:center;">${fotoCell}</td>
+          <td style="text-align:center;">${lokasiCell}</td>
+          <td>${escapeHtml(row.keterangan || '-')}</td>
+        </tr>`
+    })
+    .join('')
+
+  const printedAt = escapeHtml(formatDate(new Date().toISOString()))
+  const companyName = escapeHtml(userStore.userInfo?.nama_perusahaan || '-')
+  const projectName = escapeHtml(selectedProjectName.value)
+  const periodText = escapeHtml(printPeriod.value)
+
+  const docHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laporan Material Diterima</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      font-size: 9.5px;
+      color: #000;
+      background: #fff;
+    }
+    h2, h3, .meta {
+      margin: 3px 0;
+      text-align: center;
+    }
+    h2 {
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+    h3 {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      padding: 5px 4px;
+      border: 1px solid #333;
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    th {
+      background: #e9eef5;
+      font-weight: bold;
+      text-align: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 9px;
+    }
+  </style>
+</head>
+<body>
+  <h2>LAPORAN MATERIAL DITERIMA</h2>
+  <h3>${companyName}</h3>
+  <p class="meta"><strong>Proyek:</strong> ${projectName}</p>
+  <p class="meta"><strong>Periode:</strong> ${periodText}</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%;">No.</th>
+        <th style="width:9%;">Tanggal Terima</th>
+        <th style="width:12%;">Jenis Pekerjaan</th>
+        <th style="width:12%;">Jenis Material</th>
+        <th style="width:6%;">Jumlah</th>
+        <th style="width:5%;">Satuan</th>
+        <th style="width:10%;">Supplier</th>
+        <th style="width:10%;">Penerima</th>
+        <th style="width:8%;">Foto</th>
+        <th style="width:8%;">Lokasi</th>
+        <th style="width:16%;">Keterangan</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>
+  <p class="footer">Dicetak: ${printedAt}</p>
+</body>
+</html>`
+
+  const iframe = document.createElement('iframe')
+  iframe.style.position = 'fixed'
+  iframe.style.right = '0'
+  iframe.style.bottom = '0'
+  iframe.style.width = '0'
+  iframe.style.height = '0'
+  iframe.style.border = '0'
+  document.body.appendChild(iframe)
+
+  const doc = iframe.contentWindow?.document
+  if (!doc) {
+    document.body.removeChild(iframe)
+    ElMessage.error('Gagal membuka pratinjau cetak.')
+    return
+  }
+
+  doc.open()
+  doc.write(docHtml)
+  doc.close()
+
+  setTimeout(() => {
+    iframe.contentWindow?.focus()
+    iframe.contentWindow?.print()
+    setTimeout(() => {
+      iframe.remove()
+    }, 1000)
+  }, 250)
 }
 
 const transactionPhotoUrls = ref<Record<number, string>>({})
@@ -960,70 +1136,54 @@ onBeforeUnmount(() => {
     overflow-wrap: break-word;
   }
 }
-.print-report {
-  display: none;
+.print-preview-scroll {
+  padding: 8px;
+  overflow-x: auto;
+  background: #f0f2f5;
+  border-radius: 6px;
 }
-
-@page {
-  size: A4 landscape;
-  margin: 8mm;
+.print-preview-sheet {
+  min-width: 920px;
+  padding: 20px 24px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
 }
-
-@media print {
-  :global(.el-header),
-  :global(.el-aside),
-  :global(.tabs-box),
-  :global(.el-footer),
-  :global(.screen-only),
-  .page-header,
-  .main-card {
-    display: none !important;
-  }
-  .nexpro-material-diterima {
-    padding: 0 !important;
-    background: #ffffff !important;
-  }
-  .print-report {
-    position: static;
-    display: block !important;
-    width: 100%;
-    font-family: Arial, sans-serif;
-    font-size: 9px;
-    color: #000000;
-    background: #ffffff;
-  }
-  .print-report h2,
-  .print-report h3,
-  .print-report > p {
-    margin: 4px 0;
-    text-align: center;
-  }
-  .print-table {
-    width: 100%;
-    margin-top: 14px;
-    table-layout: auto;
-    border-collapse: collapse;
-  }
-  .print-table th,
-  .print-table td {
-    padding: 4px;
-    vertical-align: top;
-    text-align: left;
-    overflow-wrap: anywhere;
-    border: 1px solid #333333;
-  }
-  .print-table th {
-    font-weight: bold;
-    background: #eeeeee !important;
-  }
-  .print-photo {
-    max-width: 65px;
-    max-height: 55px;
-    object-fit: contain;
-  }
-  .print-footer {
-    margin-top: 12px;
-    text-align: right;
-  }
+.print-preview-sheet h2,
+.print-preview-sheet h3,
+.preview-meta {
+  margin: 4px 0;
+  text-align: center;
+}
+.print-table {
+  width: 100%;
+  margin-top: 14px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.print-table th,
+.print-table td {
+  padding: 6px 5px;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  border: 1px solid #333333;
+}
+.print-table th {
+  font-weight: bold;
+  text-align: center;
+  background: #e9eef5;
+}
+.print-photo {
+  max-width: 60px;
+  max-height: 50px;
+  object-fit: contain;
+}
+.print-footer {
+  margin-top: 12px;
+  text-align: right;
 }
 </style>
