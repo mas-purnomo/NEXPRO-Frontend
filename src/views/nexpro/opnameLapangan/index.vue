@@ -503,7 +503,15 @@ const executePrint = () => {
   doc.close()
   setTimeout(() => {
     iframe.contentWindow?.focus()
+    const prevTitle = document.title
+    document.title = 'Laporan Opname Pekerjaan'
+    const restoreTitle = () => {
+      document.title = prevTitle
+      window.removeEventListener('afterprint', restoreTitle)
+    }
+    window.addEventListener('afterprint', restoreTitle)
     iframe.contentWindow?.print()
+    setTimeout(restoreTitle, 1500)
     setTimeout(() => iframe.remove(), 1000)
   }, 250)
 }
