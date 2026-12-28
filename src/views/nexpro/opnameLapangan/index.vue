@@ -22,47 +22,66 @@
         <el-date-picker
           v-model="selectedDateRange"
           type="daterange"
-          range-separator="s/d"
-          start-placeholder="Tanggal awal"
-          end-placeholder="Tanggal akhir"
-          format="DD-MM-YYYY"
+          range-separator="-"
+          start-placeholder="Mulai"
+          end-placeholder="Akhir"
+          format="DD/MM/YYYY"
           value-format="YYYY-MM-DD"
+          size="small"
           clearable
+          class="date-range-picker"
         />
-        <el-button type="primary" @click="applyDateFilter"> Terapkan </el-button>
-        <el-button @click="resetDateFilter"> Reset </el-button>
-        <el-button type="success" @click="printPDF"> Export PDF </el-button>
+        <div class="filter-actions">
+          <el-button size="small" type="primary" @click="applyDateFilter">Filter</el-button>
+          <el-button size="small" plain @click="resetDateFilter">Reset</el-button>
+          <el-button size="small" type="success" plain :disabled="!filteredOpnameList.length" @click="printPDF"
+            >PDF</el-button
+          >
+        </div>
       </div>
 
-      <el-table v-if="filteredOpnameList.length" :data="filteredOpnameList" style="width: 100%" stripe>
-        <el-table-column label="Tanggal Opname" min-width="155">
-          <template #default="scope">
-            {{ formatDateWIB(scope.row.created_at) }}
-          </template>
+      <el-table
+        v-if="filteredOpnameList.length"
+        :data="filteredOpnameList"
+        class="opname-table"
+        style="width: 100%"
+        stripe
+        border
+      >
+        <el-table-column :label="isMobile ? 'Tanggal' : 'Tanggal Opname'" :min-width="isMobile ? 76 : 145">
+          <template #default="scope">{{ formatDateWIB(scope.row.created_at) }}</template>
         </el-table-column>
-        <el-table-column prop="project_nama" label="Proyek" min-width="160" />
-        <el-table-column prop="jenis_pekerjaan" label="Jenis Pekerjaan" min-width="160" />
-        <el-table-column prop="uraian_pekerjaan" label="Uraian Pekerjaan" min-width="180" />
-        <el-table-column prop="jenis_material" label="Jenis Material" min-width="160" />
-        <el-table-column label="Opname Pekerjaan" min-width="145" align="right">
-          <template #default="scope">
-            {{ Number(scope.row.opname_pekerjaan).toLocaleString('id-ID') }}
-          </template>
+        <el-table-column v-if="!isMobile" prop="project_nama" label="Proyek" min-width="150" />
+        <el-table-column v-if="!isMobile" prop="jenis_pekerjaan" label="Jenis Pekerjaan" min-width="150" />
+        <el-table-column
+          :prop="isMobile ? 'jenis_pekerjaan' : 'uraian_pekerjaan'"
+          :label="isMobile ? 'Pekerjaan' : 'Uraian Pekerjaan'"
+          :min-width="isMobile ? 105 : 170"
+        />
+        <el-table-column v-if="!isMobile" prop="jenis_material" label="Jenis Material" min-width="150" />
+        <el-table-column
+          :label="isMobile ? 'Opname' : 'Opname Pekerjaan'"
+          :min-width="isMobile ? 74 : 135"
+          align="right"
+        >
+          <template #default="scope"
+            >{{ Number(scope.row.opname_pekerjaan).toLocaleString('id-ID')
+            }}<span v-if="isMobile"> {{ scope.row.satuan }}</span></template
+          >
         </el-table-column>
-        <el-table-column prop="satuan" label="Satuan" width="90" />
-        <el-table-column prop="referensi" label="Ref. Transaksi" min-width="145" />
-        <el-table-column prop="pemasok" label="Pemasok" min-width="150" />
-        <el-table-column prop="penerima" label="Penerima" min-width="130" />
-        <el-table-column label="Lokasi GPS" width="110">
+        <el-table-column v-if="!isMobile" prop="satuan" label="Satuan" width="84" />
+        <el-table-column v-if="!isMobile" prop="referensi" label="Ref. Transaksi" min-width="140" />
+        <el-table-column v-if="!isMobile" prop="pemasok" label="Pemasok" min-width="140" />
+        <el-table-column v-if="!isMobile" prop="penerima" label="Penerima" min-width="125" />
+        <el-table-column :label="isMobile ? 'Peta' : 'Lokasi GPS'" :width="isMobile ? 52 : 104" align="center">
           <template #default="scope">
             <el-link
               type="primary"
               :href="mapsUrl(scope.row.latitude, scope.row.longitude)"
               target="_blank"
               :underline="false"
+              >{{ isMobile ? 'Maps' : 'Lihat Peta' }}</el-link
             >
-              Lihat Peta
-            </el-link>
           </template>
         </el-table-column>
       </el-table>
@@ -71,51 +90,68 @@
         {{ opnameList.length ? 'Tidak ada data pada rentang tanggal ini.' : 'Belum ada data opname lapangan.' }}
       </div>
     </el-card>
-    <section class="print-report">
-      <h2>{{ userStore.userInfo?.nama_perusahaan || 'NEXPRO' }}</h2>
-      <h3>LAPORAN OPNAME PEKERJAAN</h3>
-      <p>Periode: {{ printPeriod }}</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Tanggal Opname</th>
-            <th>Proyek</th>
-            <th>Jenis Pekerjaan</th>
-            <th>Uraian Pekerjaan</th>
-            <th>Jenis Material</th>
-            <th>Opname Pekerjaan</th>
-            <th>Satuan</th>
-            <th>Ref. Transaksi</th>
-            <th>Pemasok</th>
-            <th>Penerima</th>
-            <th>Lokasi GPS</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in filteredOpnameList" :key="row.id">
-            <td>{{ formatDateWIB(row.created_at) }}</td>
-            <td>{{ row.project_nama || '-' }}</td>
-            <td>{{ row.jenis_pekerjaan }}</td>
-            <td>{{ row.uraian_pekerjaan }}</td>
-            <td>{{ row.jenis_material }}</td>
-            <td class="number-cell">{{ Number(row.opname_pekerjaan).toLocaleString('id-ID') }}</td>
-            <td>{{ row.satuan }}</td>
-            <td>{{ row.referensi || '-' }}</td>
-            <td>{{ row.pemasok || '-' }}</td>
-            <td>{{ row.penerima || '-' }}</td>
-            <td>
-              <a :href="mapsUrl(row.latitude, row.longitude)" target="_blank"> Lihat Peta </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <el-dialog
+      v-model="printPreviewVisible"
+      title="Pratinjau Laporan Opname Pekerjaan"
+      width="min(1120px, calc(100vw - 24px))"
+      top="4vh"
+      destroy-on-close
+      class="print-preview-dialog"
+    >
+      <div class="print-preview-scroll">
+        <div class="print-preview-sheet">
+          <h2>LAPORAN OPNAME PEKERJAAN</h2>
+          <h3>{{ userStore.userInfo?.nama_perusahaan || 'NEXPRO' }}</h3>
+          <p class="preview-meta"><strong>Periode:</strong> {{ printPeriod }}</p>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width: 34px">No.</th>
+                <th style="width: 86px">Tanggal Opname</th>
+                <th>Proyek</th>
+                <th>Jenis Pekerjaan</th>
+                <th>Uraian Pekerjaan</th>
+                <th>Jenis Material</th>
+                <th style="width: 72px">Opname</th>
+                <th style="width: 50px">Satuan</th>
+                <th>Ref. Transaksi</th>
+                <th>Pemasok</th>
+                <th>Penerima</th>
+                <th style="width: 58px">Lokasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(row, index) in filteredOpnameList" :key="row.id">
+                <td style="text-align: center">{{ index + 1 }}</td>
+                <td>{{ formatDateWIB(row.created_at) }}</td>
+                <td>{{ row.project_nama || '-' }}</td>
+                <td>{{ row.jenis_pekerjaan || '-' }}</td>
+                <td>{{ row.uraian_pekerjaan || '-' }}</td>
+                <td>{{ row.jenis_material || '-' }}</td>
+                <td style="text-align: right">{{ Number(row.opname_pekerjaan).toLocaleString('id-ID') }}</td>
+                <td style="text-align: center">{{ row.satuan || '-' }}</td>
+                <td>{{ row.referensi || '-' }}</td>
+                <td>{{ row.pemasok || '-' }}</td>
+                <td>{{ row.penerima || '-' }}</td>
+                <td style="text-align: center">
+                  <a :href="mapsUrl(row.latitude, row.longitude)" target="_blank" rel="noopener noreferrer">Peta</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="print-footer">Dicetak: {{ formatDateWIB(new Date().toISOString()) }}</p>
+        </div>
+      </div>
+      <template #footer>
+        <el-button @click="printPreviewVisible = false">Tutup</el-button>
+        <el-button type="success" @click="executePrint">Cetak / Simpan PDF (A4 Landscape)</el-button>
+      </template>
+    </el-dialog>
 
     <el-dialog
       v-model="formVisible"
       title="Form Opname Pekerjaan"
-      width="650px"
+      width="min(650px, calc(100vw - 24px))"
       :close-on-click-modal="false"
       destroy-on-close
       @closed="resetForm"
@@ -289,7 +325,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Camera } from '@element-plus/icons-vue'
 import {
@@ -386,13 +422,90 @@ const resetDateFilter = () => {
   dateRange.value = { start: '', end: '' }
 }
 
+const isMobile = ref(false)
+let mobileMediaQuery: MediaQueryList | null = null
+const updateIsMobile = (event?: MediaQueryListEvent) => {
+  isMobile.value = event ? event.matches : (mobileMediaQuery?.matches ?? window.innerWidth <= 640)
+}
+const printPreviewVisible = ref(false)
+const escapeHtml = (value: unknown) =>
+  String(value ?? '-')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 const printPDF = () => {
   if (!filteredOpnameList.value.length) {
     ElMessage.warning('Tidak ada data Opname untuk dicetak.')
     return
   }
-
-  window.print()
+  printPreviewVisible.value = true
+}
+const executePrint = () => {
+  if (!filteredOpnameList.value.length) {
+    ElMessage.warning('Tidak ada data Opname untuk dicetak.')
+    return
+  }
+  const rowsHtml = filteredOpnameList.value
+    .map(
+      (row, index) => `
+    <tr>
+      <td style="text-align:center;">${index + 1}</td>
+      <td>${escapeHtml(formatDateWIB(row.created_at))}</td>
+      <td>${escapeHtml(row.project_nama || '-')}</td>
+      <td>${escapeHtml(row.jenis_pekerjaan || '-')}</td>
+      <td>${escapeHtml(row.uraian_pekerjaan || '-')}</td>
+      <td>${escapeHtml(row.jenis_material || '-')}</td>
+      <td style="text-align:right;">${escapeHtml(Number(row.opname_pekerjaan).toLocaleString('id-ID'))}</td>
+      <td style="text-align:center;">${escapeHtml(row.satuan || '-')}</td>
+      <td>${escapeHtml(row.referensi || '-')}</td>
+      <td>${escapeHtml(row.pemasok || '-')}</td>
+      <td>${escapeHtml(row.penerima || '-')}</td>
+      <td style="text-align:center;"><a href="${escapeHtml(mapsUrl(row.latitude, row.longitude))}" target="_blank">Lihat Peta</a></td>
+    </tr>`
+    )
+    .join('')
+  const docHtml = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" /><title>Laporan Opname Pekerjaan</title><style>
+    @page { size: A4 landscape; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 9px; color: #000; background: #fff; }
+    h2, h3, .meta { margin: 3px 0; text-align: center; }
+    h2 { font-size: 14px; } h3 { font-size: 11px; margin-bottom: 6px; }
+    table { width: 100%; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
+    th, td { padding: 5px 4px; border: 1px solid #333; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+    th { background: #e9eef5; font-weight: bold; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: #1d4ed8; text-decoration: underline; }
+    .footer { margin-top: 12px; text-align: right; font-size: 9px; }
+  </style></head><body>
+    <h2>LAPORAN OPNAME PEKERJAAN</h2>
+    <h3>${escapeHtml(userStore.userInfo?.nama_perusahaan || 'NEXPRO')}</h3>
+    <p class="meta"><strong>Periode:</strong> ${escapeHtml(printPeriod.value)}</p>
+    <table><thead><tr>
+      <th style="width:4%;">No.</th><th style="width:9%;">Tanggal Opname</th><th style="width:10%;">Proyek</th>
+      <th style="width:10%;">Jenis Pekerjaan</th><th style="width:12%;">Uraian Pekerjaan</th><th style="width:10%;">Jenis Material</th>
+      <th style="width:7%;">Opname</th><th style="width:5%;">Satuan</th><th style="width:9%;">Ref. Transaksi</th>
+      <th style="width:9%;">Pemasok</th><th style="width:8%;">Penerima</th><th style="width:7%;">Lokasi</th>
+    </tr></thead><tbody>${rowsHtml}</tbody></table>
+    <p class="footer">Dicetak: ${escapeHtml(formatDateWIB(new Date().toISOString()))}</p>
+  </body></html>`
+  const iframe = document.createElement('iframe')
+  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;'
+  document.body.appendChild(iframe)
+  const doc = iframe.contentWindow?.document
+  if (!doc) {
+    iframe.remove()
+    ElMessage.error('Gagal membuka pratinjau cetak.')
+    return
+  }
+  doc.open()
+  doc.write(docHtml)
+  doc.close()
+  setTimeout(() => {
+    iframe.contentWindow?.focus()
+    iframe.contentWindow?.print()
+    setTimeout(() => iframe.remove(), 1000)
+  }, 250)
 }
 const loadHistory = async () => {
   const results = await Promise.all(
@@ -660,7 +773,16 @@ const onProjectChangeAfterSave = async (projectId: number) => {
   }
 }
 
-onMounted(loadData)
+onMounted(() => {
+  mobileMediaQuery = window.matchMedia('(max-width: 640px)')
+  updateIsMobile()
+  mobileMediaQuery.addEventListener('change', updateIsMobile)
+  loadData()
+})
+
+onBeforeUnmount(() => {
+  mobileMediaQuery?.removeEventListener('change', updateIsMobile)
+})
 </script>
 
 <style scoped lang="scss">
@@ -679,12 +801,12 @@ onMounted(loadData)
     margin: 0;
     font-size: 24px;
     font-weight: 700;
-    color: #303133;
+    color: #ffffff;
   }
   p {
     flex: 1;
     margin: 4px 0 0;
-    color: #909399;
+    color: rgb(255 255 255 / 78%);
   }
 }
 .loading-state,
@@ -755,77 +877,113 @@ onMounted(loadData)
   gap: 8px;
   justify-content: flex-end;
 }
-
-@media (width <= 640px) {
-  .nexpro-opname-lapangan {
-    padding: 12px;
-  }
-}
 .filter-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
-.print-report {
-  display: none;
+.date-range-picker {
+  width: 240px;
+}
+.filter-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.filter-actions .el-button {
+  margin-left: 0;
 }
 
-@page {
-  size: A4 landscape;
-  margin: 10mm;
+@media (width <= 768px) {
+  .nexpro-opname-lapangan {
+    padding: 12px;
+  }
+  .page-header {
+    gap: 8px;
+    margin-bottom: 14px;
+    h1 {
+      font-size: 18px;
+    }
+    p {
+      font-size: 12px;
+    }
+  }
+  .filter-toolbar {
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+    margin-bottom: 8px;
+  }
+  .date-range-picker,
+  .filter-toolbar :deep(.el-date-editor) {
+    width: 100% !important;
+    max-width: 100%;
+  }
+  .filter-actions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+  }
+  .filter-actions .el-button {
+    width: 100%;
+    padding: 6px 8px;
+    margin-left: 0;
+  }
+  .opname-table :deep(.el-table__cell) {
+    padding: 6px 3px;
+    font-size: 12px;
+  }
+  .opname-table :deep(.cell) {
+    padding: 0 3px;
+    overflow-wrap: break-word;
+  }
 }
-
-@media print {
-  :global(body *) {
-    visibility: hidden !important;
-  }
-  .print-report,
-  .print-report * {
-    visibility: visible !important;
-  }
-  .print-report {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block !important;
-    width: 100%;
-    font-size: 9px;
-    color: black;
-    background: white;
-  }
-  .print-report h2,
-  .print-report h3,
-  .print-report p {
-    margin: 4px 0;
-    text-align: center;
-  }
-  .print-report table {
-    width: 100%;
-    table-layout: auto;
-    border-collapse: collapse;
-  }
-  .print-report th,
-  .print-report td {
-    padding: 5px 4px;
-    vertical-align: top;
-    text-align: left;
-    overflow-wrap: anywhere;
-    border: 1px solid #555555;
-  }
-  .print-report th {
-    font-weight: bold;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    background: #eeeeee !important;
-  }
-  .print-report .number-cell {
-    text-align: right;
-  }
-  .print-report a {
-    color: black;
-    text-decoration: underline;
-  }
+.print-preview-scroll {
+  padding: 8px;
+  overflow-x: auto;
+  background: #f0f2f5;
+  border-radius: 6px;
+}
+.print-preview-sheet {
+  min-width: 960px;
+  padding: 20px 24px;
+  font-family: Arial, sans-serif;
+  font-size: 10.5px;
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+.print-preview-sheet h2,
+.print-preview-sheet h3,
+.preview-meta {
+  margin: 4px 0;
+  text-align: center;
+}
+.print-table {
+  width: 100%;
+  margin-top: 14px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.print-table th,
+.print-table td {
+  padding: 6px 5px;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  border: 1px solid #333333;
+}
+.print-table th {
+  font-weight: bold;
+  text-align: center;
+  background: #e9eef5;
+}
+.print-footer {
+  margin-top: 12px;
+  text-align: right;
 }
 </style>
