@@ -41,7 +41,7 @@
   margin: 0 0 22px;
   font-size: 15px;
   line-height: 1.6;
-  color: rgb(255 255 255 / 86%);
+  color: rgb(255 255 255 / 94%);
 }
 .flow-strip {
   display: flex;
@@ -60,7 +60,7 @@
 }
 .flow-arrow {
   font-size: 14px;
-  color: rgb(255 255 255 / 72%);
+  color: rgb(255 255 255 / 88%);
 }
 .content-section {
   max-width: 1120px;
@@ -79,7 +79,7 @@
 .section-header p {
   margin: 0;
   font-size: 14px;
-  color: var(--el-text-color-secondary, #6b7280);
+  color: var(--el-text-color-regular, #374151);
 }
 .feature-grid {
   display: grid;
@@ -116,7 +116,7 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--el-text-color-secondary, #6b7280);
+  color: var(--el-text-color-regular, #374151);
 }
 .benefit-row {
   display: grid;
@@ -140,7 +140,7 @@
 .benefit-item span {
   font-size: 13px;
   line-height: 1.45;
-  color: var(--el-text-color-secondary, #6b7280);
+  color: var(--el-text-color-regular, #374151);
 }
 
 @media (width <= 960px) {
