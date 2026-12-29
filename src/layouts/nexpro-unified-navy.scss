@@ -159,16 +159,22 @@ html.dark .el-select-dropdown__item.is-selected {
   color: #60a5fa !important;
 }
 
-/* Opsi A Mode Gelap: blok aksen naik jadi Biru Baja Terang (#254e82) agar menonjol di atas #0f172a */
+/* Aturan Mode Gelap: header menu bar tetap #0f2b5b; header panel & grafik lebih terang (#2b5b8e) */
 html.dark #watermark .el-header {
-  background-color: #254e82 !important;
-  border-bottom: 1px solid rgb(255 255 255 / 18%) !important;
+  background-color: #0f2b5b !important;
+  border-bottom: 1px solid rgb(255 255 255 / 14%) !important;
 }
 html.dark .panel-material .panel-heading,
 html.dark .panel-opname .panel-heading,
 html.dark .context-summary,
 html.dark .indicator-board,
 html.dark .indicator-chart-wrap {
-  background: #254e82 !important;
-  border-color: rgb(255 255 255 / 20%) !important;
+  background: #2b5b8e !important;
+  border-color: rgb(255 255 255 / 22%) !important;
+}
+html.dark .el-table thead tr th,
+html.dark .monitor-table th,
+html.dark .context-info-table th {
+  color: #f8fafc !important;
+  background-color: #334155 !important;
 }
