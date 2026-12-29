@@ -14,31 +14,39 @@
         </el-button>
       </div>
 
-      <div v-if="activeFilters" class="context-summary">
-        <div class="context-summary-item">
-          <span>TANGGAL EVALUASI:</span>
-          <strong>{{ formatDate(activeFilters.evaluation_date) }}</strong>
-          <small v-if="activeFilters.evaluation_date_source === 'latest_material_receipt'">
-            (Mengikuti penerimaan material terbaru)
-          </small>
-        </div>
-        <span class="context-separator">-</span>
-        <div class="context-summary-item">
-          <span>NAMA PROYEK:</span>
-          <strong>{{ selectedProjectName }}</strong>
-        </div>
-        <span class="context-separator">-</span>
-        <div class="context-summary-item">
-          <span>JENIS PEKERJAAN:</span>
-          <strong>{{ selectedPekerjaanName }}</strong>
-        </div>
-        <span class="context-separator">-</span>
-        <div class="context-summary-item">
-          <span>JENIS MATERIAL:</span>
-          <strong>{{ selectedMaterialName }}</strong>
-        </div>
+      <div v-if="activeFilters" class="context-table-wrap">
+        <table class="context-info-table">
+          <tbody>
+            <tr>
+              <th>Tanggal Evaluasi</th>
+              <td>
+                <strong>{{ formatDate(activeFilters.evaluation_date) }}</strong>
+                <small v-if="activeFilters.evaluation_date_source === 'latest_material_receipt'">
+                  (Mengikuti penerimaan material terbaru)
+                </small>
+              </td>
+            </tr>
+            <tr>
+              <th>Nama Proyek</th>
+              <td>
+                <strong>{{ selectedProjectName }}</strong>
+              </td>
+            </tr>
+            <tr>
+              <th>Jenis Pekerjaan</th>
+              <td>
+                <strong>{{ selectedPekerjaanName }}</strong>
+              </td>
+            </tr>
+            <tr>
+              <th>Jenis Material</th>
+              <td>
+                <strong>{{ selectedMaterialName }}</strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-
       <div v-else class="context-empty">
         Gunakan tombol Filter untuk menentukan tanggal evaluasi, proyek, jenis pekerjaan, dan jenis material.
       </div>
@@ -2120,6 +2128,102 @@ onMounted(loadMasterData)
   .kpi-section,
   .monitoring-section {
     padding: 12px;
+  }
+}
+
+/* Penyederhanaan mobile: tabel info filter, KPI 2 ukuran font, blok grafik warna header */
+.context-table-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: var(--el-bg-color);
+  border: 1px solid var(--el-border-color);
+  border-radius: 6px;
+}
+.context-info-table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.context-info-table th,
+.context-info-table td {
+  padding: 9px 12px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+.context-info-table tr:last-child th,
+.context-info-table tr:last-child td {
+  border-bottom: 0;
+}
+.context-info-table th {
+  width: 148px;
+  font-weight: 600;
+  color: var(--el-text-color-regular);
+  background: var(--el-fill-color-light);
+}
+.context-info-table td {
+  color: var(--el-text-color-primary);
+  overflow-wrap: anywhere;
+}
+.context-info-table td small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--el-text-color-regular);
+}
+
+/* 4 Kartu KPI ringkas: tepat 2 ukuran font (11px & 20px) */
+.kpi-grid > .metric-card:not(.metric-progress) {
+  gap: 6px;
+  min-height: 110px;
+  padding: 12px 10px;
+}
+.kpi-grid > .metric-card:not(.metric-progress) .metric-card-heading > span:first-child,
+.kpi-grid > .metric-card:not(.metric-progress) .metric-unit,
+.kpi-grid > .metric-card:not(.metric-progress) > p,
+.kpi-grid > .metric-card:not(.metric-progress) .metric-empty {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--el-text-color-regular);
+}
+.kpi-grid > .metric-card:not(.metric-progress) .metric-value-row strong {
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--el-text-color-primary);
+}
+.kpi-grid > .metric-card:not(.metric-progress) .metric-icon {
+  display: none;
+}
+
+/* Blok khusus grafik: warna sama dengan header (#0f2b5b) di Light & Dark Mode */
+.indicator-board {
+  color: #ffffff;
+  background: #0f2b5b !important;
+  border: 1px solid rgb(255 255 255 / 14%) !important;
+  border-radius: 6px;
+}
+.indicator-heading .panel-title-group h3,
+.indicator-heading .panel-title-group p,
+.indicator-chart-note {
+  color: #ffffff;
+}
+.indicator-chart-wrap {
+  background: #0f2b5b !important;
+  border: 1px solid rgb(255 255 255 / 14%);
+}
+
+@media (width <= 560px) {
+  .context-info-table th {
+    width: 118px;
+    padding: 8px 10px;
+  }
+  .context-info-table td {
+    padding: 8px 10px;
+  }
+  .kpi-grid > .metric-card:not(.metric-progress) {
+    min-height: 98px;
+    padding: 10px 8px;
   }
 }
 </style>
