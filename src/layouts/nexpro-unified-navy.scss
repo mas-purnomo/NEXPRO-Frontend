@@ -1,150 +1,191 @@
-/* NEXPRO Clean Architecture: Light & Soft Gray (html.dark) mode */
+/* NEXPRO Unified Navy Theme & Dark Mode (#37393b) */
 :root {
-  --el-color-primary: #0f2b5b;
-  --el-bg-color-page: #f4f6f9;
-  --el-bg-color: #ffffff;
-  --el-bg-color-overlay: #ffffff;
-  --el-fill-color-light: #f1f5f9;
-  --el-fill-color-lighter: #f8fafc;
-  --el-fill-color: #e9eef5;
-  --el-text-color-primary: #1f2937;
-  --el-text-color-regular: #374151;
-  --el-text-color-secondary: #4b5563;
-  --el-border-color: #cbd5e1;
-  --el-border-color-light: #e2e8f0;
-  --el-border-color-lighter: #e5e7eb;
-  --el-card-bg-color: #ffffff;
-  --el-card-border-color: #e2e8f0;
+  --nexpro-header-navy: #0f2b5b;
+  --nexpro-panel-light: #0f2b5b;
+  --nexpro-panel-dark: #2b5b8e;
 }
 
-/* Mode Gelap (Pilihan 2): abu-abu terang bersih (#dfe5ec), kartu putih, teks gelap tajam */
-html.dark {
-  --el-color-primary: #0f2b5b;
-  --el-bg-color-page: #dfe5ec;
-  --el-bg-color: #ffffff;
-  --el-bg-color-overlay: #ffffff;
-  --el-fill-color-light: #eef2f6;
-  --el-fill-color-lighter: #f6f8fb;
-  --el-fill-color: #e2e8f0;
-  --el-text-color-primary: #111827;
-  --el-text-color-regular: #1f2937;
-  --el-text-color-secondary: #374151;
-  --el-border-color: #94a3b8;
-  --el-border-color-light: #cbd5e1;
-  --el-border-color-lighter: #d6dde6;
-  --el-card-bg-color: #ffffff;
-  --el-card-border-color: #cbd5e1;
-}
+/* Hapus background gambar lama secara global */
 body,
-#watermark {
-  min-height: 100vh;
-  color: var(--el-text-color-primary);
-  background-color: var(--el-bg-color-page);
+#app,
+#watermark,
+.el-container,
+.el-main,
+.main-box,
+.public-layout {
   background-image: none !important;
 }
 
-/* Header utama menu bar tetap #0f2b5b di kedua mode */
+/* Header utama menu bar selalu #0f2b5b di kedua mode */
 #watermark .el-header {
-  color: #ffffff;
-  background-color: #0f2b5b !important;
+  color: #ffffff !important;
+  background-color: var(--nexpro-header-navy) !important;
   border-bottom: 1px solid rgb(255 255 255 / 14%) !important;
 }
-#watermark .el-header .username,
-#watermark .el-header .el-breadcrumb__inner,
-#watermark .el-header .el-breadcrumb__separator,
-#watermark .el-header .toolBar-icon {
+#watermark .el-header * {
+  color: #ffffff;
+}
+
+/* Mode Terang (Light) */
+html:not(.dark) {
+  --el-bg-color-page: #f4f6f9;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-blank: #ffffff;
+  --el-text-color-primary: #111827;
+  --el-text-color-regular: #374151;
+  --el-card-border-color: #d1d5db;
+}
+html:not(.dark) body,
+html:not(.dark) #watermark .el-main,
+html:not(.dark) .main-box {
+  color: #111827;
+  background-color: #f4f6f9 !important;
+}
+html:not(.dark) .el-card,
+html:not(.dark) .card {
+  color: #111827;
+  background-color: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+}
+html:not(.dark) .public-layout .public-header,
+html:not(.dark) .public-layout.is-home .public-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #d1d5db !important;
+}
+html:not(.dark) .monitor-panel .panel-heading,
+html:not(.dark) .indicator-board,
+html:not(.dark) .indicator-chart-wrap {
   color: #ffffff !important;
+  background-color: var(--nexpro-panel-light) !important;
 }
-#watermark .el-aside {
-  background-color: var(--el-bg-color);
-  border-right: 1px solid var(--el-border-color-lighter);
-}
-
-/* Kartu dengan garis bingkai tipis seragam */
-#watermark .el-card {
-  background-color: var(--el-card-bg-color);
-  border: 1px solid var(--el-card-border-color) !important;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgb(15 23 42 / 5%);
-}
-
-/* Tabel bersih: garis horizontal tipis saja */
-#watermark .el-table {
-  --el-table-bg-color: var(--el-bg-color);
-  --el-table-tr-bg-color: var(--el-bg-color);
-  --el-table-header-bg-color: var(--el-fill-color-light);
-  --el-table-text-color: var(--el-text-color-regular);
-  --el-table-header-text-color: var(--el-text-color-primary);
-  --el-table-border-color: var(--el-border-color-lighter);
-}
-#watermark .el-table thead tr th,
-#watermark .el-table tbody tr td {
-  border-color: var(--el-border-color-lighter) !important;
-  border-style: solid !important;
-  border-width: 0 0 1px !important;
-}
-#watermark .el-table tbody tr:last-child td {
-  border-bottom: none !important;
-}
-
-/* Global kontras tinggi untuk el-dialog, el-select, el-input, & el-popper */
-.el-dialog {
-  background-color: #ffffff !important;
-  border: 1px solid var(--el-border-color) !important;
-}
-.el-dialog__title,
-.el-dialog .el-form-item__label {
+html:not(.dark) .monitor-table th {
   color: #111827 !important;
-}
-.el-select__wrapper,
-.el-input__wrapper,
-.el-textarea__inner {
-  background-color: #ffffff !important;
-  box-shadow: 0 0 0 1px var(--el-border-color) inset !important;
-}
-.el-select__selected-item,
-.el-select__selected-item span,
-.el-select__input,
-.el-input__inner,
-.el-textarea__inner,
-.el-range-input {
-  color: #111827 !important;
-  opacity: 1 !important;
-}
-.el-select__placeholder.is-transparent,
-.el-select__placeholder.is-transparent span,
-.el-input__inner::placeholder,
-.el-range-input::placeholder {
-  color: #6b7280 !important;
-  opacity: 0.9 !important;
-}
-.el-select__popper,
-.el-popper.is-light,
-.el-picker__popper {
-  background-color: #ffffff !important;
-  border: 1px solid var(--el-border-color) !important;
-}
-.el-select-dropdown__item {
-  color: #111827 !important;
-}
-.el-select-dropdown__item.is-selected {
-  font-weight: 700;
-  color: #0f2b5b !important;
+  background-color: #e9eef5 !important;
 }
 
-/* Mode Gelap (Pilihan 2): header panel tabel & grafik memakai biru baja (#2b5b8e) */
-html.dark .panel-material .panel-heading,
-html.dark .panel-opname .panel-heading,
-html.dark .context-summary,
+/* Mode Gelap (Dark): latar utama #37393b, teks putih kontras */
+html.dark {
+  --el-bg-color-page: #37393b;
+  --el-bg-color: #2d2f31;
+  --el-bg-color-overlay: #2d2f31;
+  --el-fill-color-blank: #2d2f31;
+  --el-fill-color-light: #3f4245;
+  --el-fill-color: #46494d;
+  --el-text-color-primary: #f3f4f6;
+  --el-text-color-regular: #e5e7eb;
+  --el-text-color-secondary: #d1d5db;
+  --el-text-color-placeholder: #9ca3af;
+  --el-border-color: #52565b;
+  --el-border-color-light: #4a4e53;
+  --el-border-color-lighter: #43474c;
+  --el-card-border-color: #52565b;
+}
+html.dark body,
+html.dark #app,
+html.dark #watermark,
+html.dark #watermark .el-main,
+html.dark .main-box,
+html.dark .public-layout {
+  color: #f3f4f6 !important;
+  background-color: #37393b !important;
+}
+html.dark .el-card,
+html.dark .card,
+html.dark .evaluation-section,
+html.dark .kpi-section,
+html.dark .monitoring-section,
+html.dark .monitor-panel,
+html.dark .metric-progress,
+html.dark .progress-gauge-row {
+  color: #f3f4f6 !important;
+  background-color: #2d2f31 !important;
+  border: 1px solid #52565b !important;
+}
+html.dark .public-layout .public-header,
+html.dark .public-layout.is-home .public-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: #f3f4f6 !important;
+  background-color: #2d2f31 !important;
+  border-bottom: 1px solid #52565b !important;
+}
+
+/* Header panel Monitoring & blok grafik dinamis di mode gelap */
+html.dark .monitor-panel .panel-heading,
 html.dark .indicator-board,
 html.dark .indicator-chart-wrap {
   color: #ffffff !important;
-  background: #2b5b8e !important;
-  border-color: rgb(255 255 255 / 22%) !important;
+  background-color: var(--nexpro-panel-dark) !important;
+  border-color: #3b72ad !important;
 }
-html.dark .el-table thead tr th,
+html.dark .monitor-panel .panel-heading h3,
+html.dark .monitor-panel .panel-heading p,
+html.dark .monitor-panel .panel-heading .panel-date {
+  color: #ffffff !important;
+}
+
+/* Header & sel tabel */
 html.dark .monitor-table th,
-html.dark .context-info-table th {
-  color: #111827 !important;
-  background-color: #e2e8f0 !important;
+html.dark .el-table th.el-table__cell {
+  color: #f8fafc !important;
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+}
+html.dark .monitor-table td,
+html.dark .el-table td.el-table__cell,
+html.dark .el-table,
+html.dark .el-table tr {
+  color: #f3f4f6 !important;
+  background-color: #2d2f31 !important;
+  border-color: #475569 !important;
+}
+
+/* Kontras Dialog, Input, Select & Dropdown di mode gelap */
+html.dark .el-dialog {
+  color: #f3f4f6 !important;
+  background-color: #2d2f31 !important;
+  border: 1px solid #52565b !important;
+}
+html.dark .el-dialog__title,
+html.dark .el-form-item__label {
+  color: #f3f4f6 !important;
+}
+html.dark .el-input__wrapper,
+html.dark .el-select__wrapper,
+html.dark .el-textarea__inner {
+  color: #f3f4f6 !important;
+  background-color: #37393b !important;
+  box-shadow: 0 0 0 1px #52565b inset !important;
+}
+html.dark .el-input__inner,
+html.dark .el-select__selected-item,
+html.dark .el-select__selected-item span {
+  color: #f3f4f6 !important;
+  -webkit-text-fill-color: #f3f4f6 !important;
+}
+html.dark .el-select__placeholder {
+  color: #b4b9c2 !important;
+  -webkit-text-fill-color: #b4b9c2 !important;
+}
+html.dark .el-popper,
+html.dark .el-select-dropdown {
+  color: #f3f4f6 !important;
+  background-color: #2d2f31 !important;
+  border-color: #52565b !important;
+}
+html.dark .el-select-dropdown__item {
+  color: #f3f4f6 !important;
+}
+html.dark .el-select-dropdown__item.is-hovering,
+html.dark .el-select-dropdown__item:hover {
+  background-color: #3f4245 !important;
+}
+html.dark .el-select-dropdown__item.is-selected {
+  color: #ffffff !important;
+  background-color: #2b5b8e !important;
 }
