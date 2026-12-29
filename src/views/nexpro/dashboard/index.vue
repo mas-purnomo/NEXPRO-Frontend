@@ -2396,4 +2396,73 @@ onMounted(loadMasterData)
   font-weight: 700;
   color: var(--el-color-primary) !important;
 }
+
+/* Tata letak teks rapi & proporsional pada header kedua tabel Monitoring */
+.panel-material .panel-heading,
+.panel-opname .panel-heading {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  text-align: left;
+}
+.panel-title-group {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  text-align: left;
+}
+.panel-title-group > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+.panel-title-group h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+.panel-title-group p {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: rgb(255 255 255 / 90%);
+  opacity: 1;
+}
+.panel-date {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+  background: rgb(255 255 255 / 16%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  opacity: 1;
+}
+
+@media (width <= 560px) {
+  .panel-material .panel-heading,
+  .panel-opname .panel-heading {
+    flex-direction: column !important;
+    gap: 6px;
+    align-items: flex-start !important;
+    padding: 8px 10px;
+  }
+  .panel-title-group {
+    width: 100%;
+  }
+  .panel-date {
+    margin-left: 34px;
+    font-size: 9.5px;
+  }
+}
 </style>
