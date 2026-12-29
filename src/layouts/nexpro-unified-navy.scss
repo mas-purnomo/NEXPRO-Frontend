@@ -158,3 +158,17 @@ html.dark .el-select-dropdown__item:hover {
 html.dark .el-select-dropdown__item.is-selected {
   color: #60a5fa !important;
 }
+
+/* Opsi A Mode Gelap: blok aksen naik jadi Biru Baja Terang (#254e82) agar menonjol di atas #0f172a */
+html.dark #watermark .el-header {
+  background-color: #254e82 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 18%) !important;
+}
+html.dark .panel-material .panel-heading,
+html.dark .panel-opname .panel-heading,
+html.dark .context-summary,
+html.dark .indicator-board,
+html.dark .indicator-chart-wrap {
+  background: #254e82 !important;
+  border-color: rgb(255 255 255 / 20%) !important;
+}
