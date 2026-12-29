@@ -413,3 +413,76 @@ html.dark .el-dialog .el-button:not(.el-button--primary) {
 html.dark .el-menu-item.is-active {
   border-left: 3px solid #e87524 !important;
 }
+
+/* === GLOBAL TEXT TOKENS === */
+html:not(.dark) {
+  --nexpro-text-primary: #111827;
+  --nexpro-text-secondary: #374151;
+  --nexpro-text-muted: #4b5563;
+  --el-text-color-primary: var(--nexpro-text-primary);
+  --el-text-color-regular: var(--nexpro-text-secondary);
+  --el-text-color-secondary: var(--nexpro-text-muted);
+  --el-text-color-placeholder: #64748b;
+}
+html.dark {
+  --nexpro-text-primary: #ffffff;
+  --nexpro-text-secondary: #e5e7eb;
+  --nexpro-text-muted: #cbd5e1;
+  --el-text-color-primary: var(--nexpro-text-primary);
+  --el-text-color-regular: var(--nexpro-text-secondary);
+  --el-text-color-secondary: var(--nexpro-text-muted);
+  --el-text-color-placeholder: #9ca3af;
+}
+
+/* Penerapan global ke teks konten utama (tanpa mengubah header/panel navy atau KPI) */
+.main-box,
+#watermark .el-main,
+.public-layout {
+  color: var(--nexpro-text-primary);
+}
+.main-box h1,
+.main-box h2,
+.main-box h3,
+.main-box h4,
+.public-layout h1,
+.public-layout h2,
+.public-layout h3,
+.public-layout h4 {
+  color: var(--nexpro-text-primary);
+}
+.main-box p,
+.main-box .el-form-item__label,
+.main-box .el-descriptions__label,
+.public-layout p {
+  color: var(--nexpro-text-secondary);
+}
+.main-box small,
+.main-box .field-hint,
+.main-box .dialog-description,
+.main-box .panel-empty,
+.el-dialog .field-hint,
+.el-dialog .dialog-description {
+  color: var(--nexpro-text-muted);
+}
+
+/* Pastikan teks di atas header/panel biru navy tetap putih */
+#watermark .el-header,
+#watermark .el-header *,
+.monitor-panel .panel-heading h3,
+.monitor-panel .panel-heading p,
+.monitor-panel .panel-heading .panel-date,
+.page-header h1,
+.page-header p {
+  color: #ffffff;
+}
+
+/* Kelas utilitas siap pakai untuk halaman berikutnya */
+.text-primary-global {
+  color: var(--nexpro-text-primary) !important;
+}
+.text-secondary-global {
+  color: var(--nexpro-text-secondary) !important;
+}
+.text-muted-global {
+  color: var(--nexpro-text-muted) !important;
+}
