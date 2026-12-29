@@ -338,3 +338,78 @@ html.dark .el-dialog .el-textarea__inner::placeholder,
   -webkit-text-fill-color: #64748b !important;
   opacity: 1 !important;
 }
+
+/* === DYNAMIC DIALOG & ORANGE ACCENT === */
+
+/* Mode Light: .el-dialog putih bersih */
+html:not(.dark) .el-dialog,
+html:not(.dark) .el-dialog .el-dialog__header,
+html:not(.dark) .el-dialog .el-dialog__body,
+html:not(.dark) .el-dialog .el-dialog__footer {
+  color: #111827 !important;
+  background-color: #ffffff !important;
+}
+html:not(.dark) .el-dialog {
+  border: 1px solid #cbd5e1 !important;
+}
+html:not(.dark) .el-dialog .el-dialog__header {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+html:not(.dark) .el-dialog .el-dialog__title,
+html:not(.dark) .el-dialog .el-dialog__headerbtn .el-dialog__close,
+html:not(.dark) .el-dialog .el-form-item__label,
+html:not(.dark) .el-dialog .el-checkbox__label,
+html:not(.dark) .el-dialog .el-radio__label {
+  color: #111827 !important;
+}
+html:not(.dark) .el-dialog .el-button:not(.el-button--primary) {
+  color: #1f2937 !important;
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Mode Gelap: .el-dialog tetap #343434 dengan teks putih */
+html.dark .el-dialog,
+html.dark .el-dialog .el-dialog__header,
+html.dark .el-dialog .el-dialog__body,
+html.dark .el-dialog .el-dialog__footer {
+  color: #ffffff !important;
+  background-color: #343434 !important;
+}
+html.dark .el-dialog {
+  border: 1px solid #505050 !important;
+}
+html.dark .el-dialog .el-dialog__header {
+  border-bottom: 1px solid #505050 !important;
+}
+html.dark .el-dialog .el-dialog__title,
+html.dark .el-dialog .el-dialog__headerbtn .el-dialog__close,
+html.dark .el-dialog .el-form-item__label,
+html.dark .el-dialog .el-checkbox__label,
+html.dark .el-dialog .el-radio__label {
+  color: #ffffff !important;
+}
+html.dark .el-dialog .el-button:not(.el-button--primary) {
+  color: #ffffff !important;
+  background-color: #4b5563 !important;
+  border-color: #64748b !important;
+}
+
+/* Aksen Oranye #e87524 (fokus, tombol kirim, dan indikator menu aktif) */
+.el-dialog .el-button--primary {
+  color: #ffffff !important;
+  background-color: #e87524 !important;
+  border-color: #e87524 !important;
+}
+.el-dialog .el-button--primary:hover,
+.el-dialog .el-button--primary:focus {
+  background-color: #d46519 !important;
+  border-color: #d46519 !important;
+}
+.el-dialog .el-input__wrapper.is-focus,
+.el-dialog .el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px #e87524 inset !important;
+}
+html.dark .el-menu-item.is-active {
+  border-left: 3px solid #e87524 !important;
+}
