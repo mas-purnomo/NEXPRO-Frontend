@@ -2261,4 +2261,56 @@ onMounted(loadMasterData)
     width: auto !important;
   }
 }
+
+/* Monitoring Pelaksanaan Terbaru: header seragam navy & spasi ringkas */
+.monitoring-grid {
+  gap: 10px;
+}
+.panel-material .panel-heading,
+.panel-opname .panel-heading {
+  min-height: 0;
+  padding: 9px 12px;
+  color: #ffffff;
+  background: #0f2b5b !important;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+.panel-title-group {
+  gap: 8px;
+}
+.panel-title-group p {
+  margin-top: 2px;
+}
+.panel-icon {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+.monitor-table th,
+.monitor-table td {
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.monitor-list {
+  padding: 2px 12px;
+}
+.monitor-row {
+  gap: 8px;
+  padding: 7px 0;
+}
+.panel-empty {
+  padding: 16px 12px;
+}
+
+@media (width <= 560px) {
+  .monitoring-section {
+    margin-top: 14px;
+  }
+  .panel-material .panel-heading,
+  .panel-opname .panel-heading {
+    padding: 8px 10px;
+  }
+}
 </style>
