@@ -1,31 +1,39 @@
-/* NEXPRO Clean Architecture: Light & Dark mode ready (no static BG image) */
+/* NEXPRO Clean Architecture: Light & Soft Gray (html.dark) mode */
 :root {
   --el-color-primary: #0f2b5b;
   --el-bg-color-page: #f4f6f9;
   --el-bg-color: #ffffff;
   --el-bg-color-overlay: #ffffff;
+  --el-fill-color-light: #f1f5f9;
+  --el-fill-color-lighter: #f8fafc;
+  --el-fill-color: #e9eef5;
   --el-text-color-primary: #1f2937;
   --el-text-color-regular: #374151;
   --el-text-color-secondary: #4b5563;
-  --el-border-color: #d1d5db;
-  --el-border-color-light: #e5e7eb;
+  --el-border-color: #cbd5e1;
+  --el-border-color-light: #e2e8f0;
   --el-border-color-lighter: #e5e7eb;
   --el-card-bg-color: #ffffff;
-  --el-card-border-color: #e5e7eb;
+  --el-card-border-color: #e2e8f0;
 }
+
+/* Mode Gelap (Pilihan 2): abu-abu terang bersih (#dfe5ec), kartu putih, teks gelap tajam */
 html.dark {
-  --el-color-primary: #3b82f6;
-  --el-bg-color-page: #0f172a;
-  --el-bg-color: #1e293b;
-  --el-bg-color-overlay: #1e293b;
-  --el-text-color-primary: #f8fafc;
-  --el-text-color-regular: #e2e8f0;
-  --el-text-color-secondary: #cbd5e1;
-  --el-border-color: rgb(255 255 255 / 16%);
-  --el-border-color-light: rgb(255 255 255 / 12%);
-  --el-border-color-lighter: rgb(255 255 255 / 10%);
-  --el-card-bg-color: #1e293b;
-  --el-card-border-color: rgb(255 255 255 / 12%);
+  --el-color-primary: #0f2b5b;
+  --el-bg-color-page: #dfe5ec;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-light: #eef2f6;
+  --el-fill-color-lighter: #f6f8fb;
+  --el-fill-color: #e2e8f0;
+  --el-text-color-primary: #111827;
+  --el-text-color-regular: #1f2937;
+  --el-text-color-secondary: #374151;
+  --el-border-color: #94a3b8;
+  --el-border-color-light: #cbd5e1;
+  --el-border-color-lighter: #d6dde6;
+  --el-card-bg-color: #ffffff;
+  --el-card-border-color: #cbd5e1;
 }
 body,
 #watermark {
@@ -35,11 +43,11 @@ body,
   background-image: none !important;
 }
 
-/* Header & sidebar bersih */
+/* Header utama menu bar tetap #0f2b5b di kedua mode */
 #watermark .el-header {
   color: #ffffff;
-  background-color: #0f2b5b;
-  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  background-color: #0f2b5b !important;
+  border-bottom: 1px solid rgb(255 255 255 / 14%) !important;
 }
 #watermark .el-header .username,
 #watermark .el-header .el-breadcrumb__inner,
@@ -52,11 +60,11 @@ body,
   border-right: 1px solid var(--el-border-color-lighter);
 }
 
-/* Semua kartu dengan garis bingkai tipis seragam */
+/* Kartu dengan garis bingkai tipis seragam */
 #watermark .el-card {
   background-color: var(--el-card-bg-color);
   border: 1px solid var(--el-card-border-color) !important;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: 0 1px 4px rgb(15 23 42 / 5%);
 }
 
@@ -79,19 +87,19 @@ body,
   border-bottom: none !important;
 }
 
-/* Global kontras tinggi untuk el-dialog, el-select, el-input, & el-popper (Light & Dark) */
+/* Global kontras tinggi untuk el-dialog, el-select, el-input, & el-popper */
 .el-dialog {
-  background-color: var(--el-bg-color) !important;
+  background-color: #ffffff !important;
   border: 1px solid var(--el-border-color) !important;
 }
 .el-dialog__title,
 .el-dialog .el-form-item__label {
-  color: var(--el-text-color-primary) !important;
+  color: #111827 !important;
 }
 .el-select__wrapper,
 .el-input__wrapper,
 .el-textarea__inner {
-  background-color: var(--el-bg-color) !important;
+  background-color: #ffffff !important;
   box-shadow: 0 0 0 1px var(--el-border-color) inset !important;
 }
 .el-select__selected-item,
@@ -100,81 +108,43 @@ body,
 .el-input__inner,
 .el-textarea__inner,
 .el-range-input {
-  color: var(--el-text-color-primary) !important;
+  color: #111827 !important;
   opacity: 1 !important;
 }
 .el-select__placeholder.is-transparent,
 .el-select__placeholder.is-transparent span,
 .el-input__inner::placeholder,
 .el-range-input::placeholder {
-  color: var(--el-text-color-secondary) !important;
-  opacity: 0.75 !important;
+  color: #6b7280 !important;
+  opacity: 0.9 !important;
 }
 .el-select__popper,
 .el-popper.is-light,
 .el-picker__popper {
-  background-color: var(--el-bg-color-overlay) !important;
+  background-color: #ffffff !important;
   border: 1px solid var(--el-border-color) !important;
 }
 .el-select-dropdown__item {
-  color: var(--el-text-color-primary) !important;
+  color: #111827 !important;
 }
 .el-select-dropdown__item.is-selected {
   font-weight: 700;
-  color: var(--el-color-primary) !important;
+  color: #0f2b5b !important;
 }
 
-/* Mode Gelap: kontras bertingkat antara halaman (#0f172a), dialog (#1e293b), dan input (#0f172a) */
-html.dark .el-dialog {
-  background-color: #1e293b !important;
-  border-color: rgb(255 255 255 / 20%) !important;
-}
-html.dark .el-dialog .el-select__wrapper,
-html.dark .el-dialog .el-input__wrapper,
-html.dark .el-dialog .el-textarea__inner {
-  background-color: #0f172a !important;
-  box-shadow: 0 0 0 1px #64748b inset !important;
-}
-html.dark .el-select__selected-item,
-html.dark .el-select__selected-item span,
-html.dark .el-select__input,
-html.dark .el-input__inner,
-html.dark .el-range-input {
-  color: #f8fafc !important;
-}
-html.dark .el-select__popper,
-html.dark .el-popper.is-light,
-html.dark .el-picker__popper {
-  background-color: #1e293b !important;
-  border-color: #64748b !important;
-}
-html.dark .el-select-dropdown__item {
-  color: #f8fafc !important;
-}
-html.dark .el-select-dropdown__item.is-hovering,
-html.dark .el-select-dropdown__item:hover {
-  background-color: #334155 !important;
-}
-html.dark .el-select-dropdown__item.is-selected {
-  color: #60a5fa !important;
-}
-
-/* Aturan Mode Gelap: header menu bar tetap #0f2b5b; header panel & grafik lebih terang (#2b5b8e) */
-html.dark #watermark .el-header {
-  background-color: #0f2b5b !important;
-  border-bottom: 1px solid rgb(255 255 255 / 14%) !important;
-}
+/* Mode Gelap (Pilihan 2): header panel tabel & grafik memakai biru baja (#2b5b8e) */
 html.dark .panel-material .panel-heading,
 html.dark .panel-opname .panel-heading,
 html.dark .context-summary,
 html.dark .indicator-board,
 html.dark .indicator-chart-wrap {
+  color: #ffffff !important;
   background: #2b5b8e !important;
   border-color: rgb(255 255 255 / 22%) !important;
 }
 html.dark .el-table thead tr th,
 html.dark .monitor-table th,
 html.dark .context-info-table th {
-  color: #f8fafc !important;
-  background-color: #334155 !important;
+  color: #111827 !important;
+  background-color: #e2e8f0 !important;
 }
