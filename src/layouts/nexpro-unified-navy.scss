@@ -277,3 +277,28 @@ html.dark .monitor-table td {
     white-space: nowrap !important;
   }
 }
+
+/* === DASHBOARD FILTER DIALOG LOCK === */
+.el-dialog.dashboard-filter-dialog .el-select__wrapper,
+.el-dialog.dashboard-filter-dialog .el-input__wrapper,
+.el-dialog.dashboard-filter-dialog .el-textarea__inner {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #c5cfdb inset !important;
+}
+.el-dialog.dashboard-filter-dialog .el-select__selected-item,
+.el-dialog.dashboard-filter-dialog .el-select__selected-item span,
+.el-dialog.dashboard-filter-dialog .el-select__input,
+.el-dialog.dashboard-filter-dialog .el-input__inner,
+.el-dialog.dashboard-filter-dialog .el-range-input,
+.el-dialog.dashboard-filter-dialog .el-textarea__inner {
+  color: #263238 !important;
+  -webkit-text-fill-color: #263238 !important;
+  opacity: 1 !important;
+}
+.el-dialog.dashboard-filter-dialog .el-select__placeholder.is-transparent,
+.el-dialog.dashboard-filter-dialog .el-input__inner::placeholder,
+.el-dialog.dashboard-filter-dialog .el-textarea__inner::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+  opacity: 1 !important;
+}
