@@ -1,8 +1,11 @@
-/* NEXPRO Unified Navy Theme & Gemini Dark Mode (#37393b / #282a2c) */
+/* NEXPRO Unified Navy Theme — Dark Mode aligned with element.scss (.el-dialog #343434) */
 :root {
   --nexpro-header-navy: #0f2b5b;
   --nexpro-panel-light: #0f2b5b;
   --nexpro-panel-dark: #2b5b8e;
+  --nexpro-dark-bg: #343434;
+  --nexpro-dark-recessed: #2b2b2b;
+  --nexpro-dark-border: #505050;
 }
 
 /* Hapus background gambar lama secara global */
@@ -67,22 +70,22 @@ html:not(.dark) .monitor-table th {
   background-color: #e9eef5 !important;
 }
 
-/* Mode Gelap (Dark): serasi bar ketik Gemini (#37393b & #282a2c) */
+/* Mode Gelap (Dark): serasi aturan .el-dialog di element.scss (#343434 / #505050 / #ffffff) */
 html.dark {
-  --el-bg-color-page: #37393b;
-  --el-bg-color: #282a2c;
-  --el-bg-color-overlay: #282a2c;
-  --el-fill-color-blank: #282a2c;
-  --el-fill-color-light: #37393b;
-  --el-fill-color: #424548;
-  --el-text-color-primary: #f3f4f6;
-  --el-text-color-regular: #e3e5e8;
-  --el-text-color-secondary: #c9cdd2;
-  --el-text-color-placeholder: #9aa0a6;
-  --el-border-color: #4a4d50;
-  --el-border-color-light: #44474a;
-  --el-border-color-lighter: #3c3f42;
-  --el-card-border-color: #4a4d50;
+  --el-bg-color-page: var(--nexpro-dark-recessed);
+  --el-bg-color: var(--nexpro-dark-bg);
+  --el-bg-color-overlay: var(--nexpro-dark-bg);
+  --el-fill-color-blank: var(--nexpro-dark-bg);
+  --el-fill-color-light: #3f3f3f;
+  --el-fill-color: #4a4a4a;
+  --el-text-color-primary: #ffffff;
+  --el-text-color-regular: #f1f5f9;
+  --el-text-color-secondary: #d1d5db;
+  --el-text-color-placeholder: #9ca3af;
+  --el-border-color: var(--nexpro-dark-border);
+  --el-border-color-light: #4a4a4a;
+  --el-border-color-lighter: #444444;
+  --el-card-border-color: var(--nexpro-dark-border);
 }
 html.dark body,
 html.dark #app,
@@ -90,34 +93,36 @@ html.dark #watermark,
 html.dark #watermark .el-main,
 html.dark .main-box,
 html.dark .public-layout {
-  color: #f3f4f6 !important;
-  background-color: #37393b !important;
+  color: #ffffff !important;
+  background-color: var(--nexpro-dark-recessed) !important;
 }
 
-/* Sidebar kiri disamakan dengan #282a2c */
+/* Sidebar kiri mengikuti palet #343434 + border #505050 */
 html.dark .el-aside,
 html.dark .aside-box,
 html.dark .el-menu,
 html.dark .el-menu--vertical,
 html.dark .el-sub-menu .el-menu {
-  color: #e3e5e8 !important;
-  background-color: #282a2c !important;
-  border-right-color: #44474a !important;
+  color: #ffffff !important;
+  background-color: var(--nexpro-dark-bg) !important;
+  border-right: 1px solid var(--nexpro-dark-border) !important;
 }
 html.dark .el-menu-item,
 html.dark .el-sub-menu__title {
-  color: #e3e5e8 !important;
+  color: #f1f5f9 !important;
   background-color: transparent !important;
 }
 html.dark .el-menu-item:hover,
 html.dark .el-sub-menu__title:hover {
   color: #ffffff !important;
-  background-color: #37393b !important;
+  background-color: #454545 !important;
 }
 html.dark .el-menu-item.is-active {
   color: #ffffff !important;
-  background-color: #2b5b8e !important;
+  background-color: var(--nexpro-panel-dark) !important;
 }
+
+/* Kartu & panel mengikuti aturan #343434 + border #505050 */
 html.dark .el-card,
 html.dark .card,
 html.dark .evaluation-section,
@@ -126,18 +131,18 @@ html.dark .monitoring-section,
 html.dark .monitor-panel,
 html.dark .metric-progress,
 html.dark .progress-gauge-row {
-  color: #f3f4f6 !important;
-  background-color: #282a2c !important;
-  border: 1px solid #4a4d50 !important;
+  color: #ffffff !important;
+  background-color: var(--nexpro-dark-bg) !important;
+  border: 1px solid var(--nexpro-dark-border) !important;
 }
 html.dark .public-layout .public-header,
 html.dark .public-layout.is-home .public-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  color: #f3f4f6 !important;
-  background-color: #282a2c !important;
-  border-bottom: 1px solid #4a4d50 !important;
+  color: #ffffff !important;
+  background-color: var(--nexpro-dark-bg) !important;
+  border-bottom: 1px solid var(--nexpro-dark-border) !important;
 }
 
 /* Header panel Monitoring & blok grafik dinamis di mode gelap */
@@ -159,58 +164,72 @@ html.dark .monitor-table th,
 html.dark .el-table th.el-table__cell {
   color: #f8fafc !important;
   background-color: #334155 !important;
-  border-color: #475569 !important;
+  border-color: var(--nexpro-dark-border) !important;
 }
 html.dark .monitor-table td,
 html.dark .el-table td.el-table__cell,
 html.dark .el-table,
 html.dark .el-table tr {
-  color: #f3f4f6 !important;
-  background-color: #282a2c !important;
-  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+  background-color: var(--nexpro-dark-bg) !important;
+  border-color: var(--nexpro-dark-border) !important;
 }
 
-/* Kontras Dialog, Input, Select & Dropdown di mode gelap */
-html.dark .el-dialog {
-  color: #f3f4f6 !important;
-  background-color: #282a2c !important;
-  border: 1px solid #4a4d50 !important;
-}
-html.dark .el-dialog__title,
-html.dark .el-form-item__label {
-  color: #f3f4f6 !important;
-}
-html.dark .el-input__wrapper,
-html.dark .el-select__wrapper,
-html.dark .el-textarea__inner {
-  color: #f3f4f6 !important;
-  background-color: #37393b !important;
-  box-shadow: 0 0 0 1px #4a4d50 inset !important;
-}
-html.dark .el-input__inner,
-html.dark .el-select__selected-item,
-html.dark .el-select__selected-item span {
-  color: #f3f4f6 !important;
-  -webkit-text-fill-color: #f3f4f6 !important;
-}
-html.dark .el-select__placeholder {
-  color: #9aa0a6 !important;
-  -webkit-text-fill-color: #9aa0a6 !important;
-}
-html.dark .el-popper,
-html.dark .el-select-dropdown {
-  color: #f3f4f6 !important;
-  background-color: #282a2c !important;
-  border-color: #4a4d50 !important;
-}
-html.dark .el-select-dropdown__item {
-  color: #f3f4f6 !important;
-}
-html.dark .el-select-dropdown__item.is-hovering,
-html.dark .el-select-dropdown__item:hover {
-  background-color: #37393b !important;
-}
-html.dark .el-select-dropdown__item.is-selected {
+/* Serasikan .el-dialog & semua field (el-select / el-input / el-date-editor) dengan element.scss */
+html.dark .el-dialog,
+.el-dialog {
   color: #ffffff !important;
-  background-color: #2b5b8e !important;
+  background-color: var(--nexpro-dark-bg) !important;
+  border: 1px solid var(--nexpro-dark-border) !important;
+}
+html.dark .el-dialog .el-dialog__title,
+html.dark .el-dialog .el-form-item__label,
+html.dark .el-dialog .el-checkbox__label,
+html.dark .el-dialog .el-radio__label {
+  color: #ffffff !important;
+}
+html.dark .el-dialog .el-input__wrapper,
+html.dark .el-dialog .el-select__wrapper,
+html.dark .el-dialog .el-textarea__inner {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #c5cfdb inset !important;
+}
+html.dark .el-dialog .el-input__inner,
+html.dark .el-dialog .el-textarea__inner,
+html.dark .el-dialog .el-select__selected-item,
+html.dark .el-dialog .el-select__selected-item span,
+html.dark .el-dialog .el-select__input {
+  color: #263238 !important;
+  -webkit-text-fill-color: #263238 !important;
+}
+html.dark .el-dialog .el-select__placeholder,
+html.dark .el-dialog .el-input__inner::placeholder,
+html.dark .el-dialog .el-textarea__inner::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+}
+
+/* Dropdown popper kontras tinggi serasi .nexpro-select-popper */
+html.dark .el-popper.el-select__popper,
+html.dark .nexpro-select-popper {
+  background-color: #ffffff !important;
+  border: 1px solid #c5cfdb !important;
+}
+html.dark .el-popper.el-select__popper .el-select-dropdown,
+html.dark .nexpro-select-popper .el-select-dropdown {
+  background-color: #ffffff !important;
+}
+html.dark .el-popper.el-select__popper .el-select-dropdown__item,
+html.dark .nexpro-select-popper .el-select-dropdown__item {
+  color: #263238 !important;
+}
+html.dark .el-popper.el-select__popper .el-select-dropdown__item.is-hovering,
+html.dark .el-popper.el-select__popper .el-select-dropdown__item:hover,
+html.dark .nexpro-select-popper .el-select-dropdown__item.is-hovering {
+  background-color: #fff1e6 !important;
+}
+html.dark .el-popper.el-select__popper .el-select-dropdown__item.is-selected,
+html.dark .nexpro-select-popper .el-select-dropdown__item.is-selected {
+  font-weight: 700;
+  color: #c65b12 !important;
 }
