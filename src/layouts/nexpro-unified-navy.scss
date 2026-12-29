@@ -279,12 +279,43 @@ html.dark .monitor-table td {
 }
 
 /* === DASHBOARD FILTER DIALOG LOCK === */
+html.dark .el-dialog,
+.el-dialog.dashboard-filter-dialog {
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f1f5f9;
+  --el-disabled-bg-color: #f1f5f9;
+  --el-disabled-text-color: #64748b;
+  --el-text-color-primary: #263238;
+  --el-text-color-regular: #263238;
+  --el-text-color-placeholder: #64748b;
+  --el-border-color: #c5cfdb;
+}
+html.dark .el-dialog .el-select__wrapper,
+html.dark .el-dialog .el-select__wrapper.is-filterable,
+html.dark .el-dialog .el-select__wrapper.is-hovering,
+html.dark .el-dialog .el-select__wrapper.is-focused,
+html.dark .el-dialog .el-input__wrapper,
+html.dark .el-dialog .el-textarea__inner,
 .el-dialog.dashboard-filter-dialog .el-select__wrapper,
+.el-dialog.dashboard-filter-dialog .el-select__wrapper.is-filterable,
+.el-dialog.dashboard-filter-dialog .el-select__wrapper.is-hovering,
+.el-dialog.dashboard-filter-dialog .el-select__wrapper.is-focused,
 .el-dialog.dashboard-filter-dialog .el-input__wrapper,
 .el-dialog.dashboard-filter-dialog .el-textarea__inner {
-  background-color: #ffffff !important;
+  background: #ffffff !important;
   box-shadow: 0 0 0 1px #c5cfdb inset !important;
 }
+html.dark .el-dialog .el-select__wrapper.is-disabled,
+.el-dialog.dashboard-filter-dialog .el-select__wrapper.is-disabled {
+  background: #f1f5f9 !important;
+  box-shadow: 0 0 0 1px #cbd5e1 inset !important;
+}
+html.dark .el-dialog .el-select__selected-item,
+html.dark .el-dialog .el-select__selected-item span,
+html.dark .el-dialog .el-select__input,
+html.dark .el-dialog .el-input__inner,
+html.dark .el-dialog .el-range-input,
+html.dark .el-dialog .el-textarea__inner,
 .el-dialog.dashboard-filter-dialog .el-select__selected-item,
 .el-dialog.dashboard-filter-dialog .el-select__selected-item span,
 .el-dialog.dashboard-filter-dialog .el-select__input,
@@ -295,7 +326,12 @@ html.dark .monitor-table td {
   -webkit-text-fill-color: #263238 !important;
   opacity: 1 !important;
 }
-.el-dialog.dashboard-filter-dialog .el-select__placeholder.is-transparent,
+html.dark .el-dialog .el-select__placeholder,
+html.dark .el-dialog .el-select__placeholder span,
+html.dark .el-dialog .el-input__inner::placeholder,
+html.dark .el-dialog .el-textarea__inner::placeholder,
+.el-dialog.dashboard-filter-dialog .el-select__placeholder,
+.el-dialog.dashboard-filter-dialog .el-select__placeholder span,
 .el-dialog.dashboard-filter-dialog .el-input__inner::placeholder,
 .el-dialog.dashboard-filter-dialog .el-textarea__inner::placeholder {
   color: #64748b !important;
