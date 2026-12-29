@@ -147,10 +147,10 @@ export class RequestHttp {
         tryHideFullScreenLoading()
         // 请求超时 && 网络错误单独判断，没有 response
         if (error.message.indexOf('timeout') !== -1) {
-          ElMessage.error('请求超时！请您稍后重试')
+          ElMessage.error('Waktu permintaan habis! Silakan coba lagi.')
         }
         if (error.message.indexOf('Network Error') !== -1) {
-          ElMessage.error('网络错误！请您稍后重试')
+          ElMessage.error('Koneksi jaringan bermasalah! Silakan coba lagi.')
         }
         // 根据服务器响应的错误状态码，做不同的处理
         const requestConfig = error.config as CustomAxiosRequestConfig | undefined

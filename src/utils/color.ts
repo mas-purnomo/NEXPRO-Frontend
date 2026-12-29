@@ -8,7 +8,7 @@ import { ElMessage } from 'element-plus'
 export function hexToRgb(str: string) {
   const reg = /^#[0-9A-oa-f]{6}$/
   if (!reg.test(str)) {
-    return ElMessage.warning('入入错误的hex')
+    return ElMessage.warning('Format kode warna hex tidak valid')
   }
   return str
     .replace('#', '')
