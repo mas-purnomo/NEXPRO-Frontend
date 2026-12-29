@@ -2363,4 +2363,37 @@ onMounted(loadMasterData)
 .panel-empty {
   padding: 12px 10px;
 }
+
+/* Pastikan label terpilih pada el-select / input di dialog Filter selalu jelas */
+:global(.dashboard-filter-dialog) {
+  background-color: var(--el-bg-color) !important;
+}
+:global(.dashboard-filter-dialog .el-dialog__title),
+:global(.dashboard-filter-dialog .el-form-item__label) {
+  color: var(--el-text-color-primary) !important;
+}
+:global(.dashboard-filter-dialog .el-select__wrapper),
+:global(.dashboard-filter-dialog .el-input__wrapper) {
+  background-color: var(--el-bg-color) !important;
+  box-shadow: 0 0 0 1px var(--el-border-color) inset !important;
+}
+:global(.dashboard-filter-dialog .el-select__selected-item),
+:global(.dashboard-filter-dialog .el-select__selected-item span),
+:global(.dashboard-filter-dialog .el-input__inner),
+:global(.dashboard-filter-dialog .el-range-input) {
+  color: var(--el-text-color-primary) !important;
+  opacity: 1 !important;
+}
+:global(.dashboard-filter-dialog .el-select__placeholder.is-transparent),
+:global(.dashboard-filter-dialog .el-input__inner::placeholder) {
+  color: var(--el-text-color-secondary) !important;
+  opacity: 0.75 !important;
+}
+:global(.el-select-dropdown__item) {
+  color: var(--el-text-color-primary) !important;
+}
+:global(.el-select-dropdown__item.is-selected) {
+  font-weight: 700;
+  color: var(--el-color-primary) !important;
+}
 </style>
