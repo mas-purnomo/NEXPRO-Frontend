@@ -2226,4 +2226,39 @@ onMounted(loadMasterData)
     padding: 10px 8px;
   }
 }
+
+/* Polish ringkas: tabel filter rapat & KPI 2x2 pasti di ponsel */
+.context-info-table {
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+.context-info-table th,
+.context-info-table td {
+  padding: 5px 9px;
+}
+
+@media (width <= 560px) {
+  .context-info-table th {
+    width: 108px;
+    padding: 4px 8px;
+  }
+  .context-info-table td {
+    padding: 4px 8px;
+  }
+  .kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .kpi-grid > .metric-card:not(.metric-progress) {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 88px;
+    padding: 9px 7px;
+  }
+  .kpi-grid > .metric-progress {
+    grid-column: 1 / -1 !important;
+    width: auto !important;
+  }
+}
 </style>
