@@ -2064,4 +2064,62 @@ onMounted(loadMasterData)
     max-width: calc(100vw - 24px);
   }
 }
+
+/* Bingkai penanda blok & 4 kartu KPI persegi rata tengah */
+.evaluation-section,
+.kpi-section,
+.monitoring-section {
+  padding: 16px;
+  background: var(--el-bg-color, #ffffff);
+  border: 1px solid var(--el-border-color, #cbd5e1);
+  border-radius: 6px;
+}
+.kpi-grid > .metric-card:not(.metric-progress) {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid var(--el-border-color, #cbd5e1);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.kpi-grid > .metric-card:not(.metric-progress)::before {
+  inset: 0 0 auto;
+  width: 100%;
+  height: 3px;
+  border-radius: 4px 4px 0 0;
+}
+.kpi-grid > .metric-card:not(.metric-progress) .metric-card-heading {
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.kpi-grid > .metric-card:not(.metric-progress) .metric-value-row {
+  justify-content: center;
+  width: 100%;
+}
+.kpi-grid > .metric-card:not(.metric-progress) > p {
+  margin-top: 2px;
+  text-align: center;
+}
+.metric-progress,
+.progress-gauge-row,
+.monitor-panel,
+.indicator-board {
+  border: 1px solid var(--el-border-color, #cbd5e1);
+  border-radius: 6px;
+}
+.context-summary {
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 6px;
+}
+
+@media (width <= 560px) {
+  .evaluation-section,
+  .kpi-section,
+  .monitoring-section {
+    padding: 12px;
+  }
+}
 </style>
