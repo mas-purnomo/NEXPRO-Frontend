@@ -1,77 +1,80 @@
-/* NEXPRO Unified Deep Navy: operational layouts only */
+/* NEXPRO Clean Architecture: Light & Dark mode ready (no static BG image) */
+:root {
+  --el-color-primary: #0f2b5b;
+  --el-bg-color-page: #f4f6f9;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-text-color-primary: #1f2937;
+  --el-text-color-regular: #374151;
+  --el-text-color-secondary: #4b5563;
+  --el-border-color: #d1d5db;
+  --el-border-color-light: #e5e7eb;
+  --el-border-color-lighter: #e5e7eb;
+  --el-card-bg-color: #ffffff;
+  --el-card-border-color: #e5e7eb;
+}
+html.dark {
+  --el-color-primary: #3b82f6;
+  --el-bg-color-page: #0f172a;
+  --el-bg-color: #1e293b;
+  --el-bg-color-overlay: #1e293b;
+  --el-text-color-primary: #f8fafc;
+  --el-text-color-regular: #e2e8f0;
+  --el-text-color-secondary: #cbd5e1;
+  --el-border-color: rgb(255 255 255 / 16%);
+  --el-border-color-light: rgb(255 255 255 / 12%);
+  --el-border-color-lighter: rgb(255 255 255 / 10%);
+  --el-card-bg-color: #1e293b;
+  --el-card-border-color: rgb(255 255 255 / 12%);
+}
 body,
 #watermark {
   min-height: 100vh;
-  background-image: url('@/assets/branding/BG-2.jpg');
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-position: center;
-  background-size: cover;
-}
-#watermark {
-  --el-bg-color: transparent;
-  --el-bg-color-page: transparent;
-  --el-bg-color-overlay: transparent;
-  --el-fill-color-blank: transparent;
-  --el-fill-color-light: transparent;
-  --el-fill-color-lighter: transparent;
-  --el-fill-color-extra-light: transparent;
-  --el-text-color-primary: #ffffff;
-  --el-text-color-regular: #ffffff;
-  --el-text-color-secondary: #ffffff;
-  --el-text-color-placeholder: #ffffff;
-  --el-border-color: rgb(255 255 255 / 4%);
-  --el-border-color-light: rgb(255 255 255 / 4%);
-  --el-border-color-lighter: rgb(255 255 255 / 2%);
-  --el-border-color-extra-light: rgb(255 255 255 / 1%);
-  --el-color-primary: rgb(255 165 0 / 15%);
-  --el-menu-bg-color: transparent;
-  --el-menu-text-color: #ffffff;
-  --el-menu-hover-text-color: #ffffff;
-  --el-menu-active-color: #ffffff;
-  --el-header-bg-color: transparent;
-  --el-header-text-color: #ffffff;
-  --el-header-text-color-regular: rgb(255 255 255 / 78%);
-  --el-table-bg-color: transparent;
-  --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: transparent;
-  --el-table-row-hover-bg-color: transparent;
-  --el-table-text-color: #ffffff;
-  --el-table-header-text-color: #ffffff;
-  --el-table-border-color: rgb(255 255 255 / 4%);
-  --el-card-bg-color: transparent;
-  --el-card-border-color: rgb(255 255 255 / 4%);
+  color: var(--el-text-color-primary);
+  background-color: var(--el-bg-color-page);
+  background-image: none !important;
 }
 
-/* Table horizontal lines only - remove vertical borders */
+/* Header & sidebar bersih */
+#watermark .el-header {
+  color: #ffffff;
+  background-color: #0f2b5b;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+#watermark .el-header .username,
+#watermark .el-header .el-breadcrumb__inner,
+#watermark .el-header .el-breadcrumb__separator,
+#watermark .el-header .toolBar-icon {
+  color: #ffffff !important;
+}
+#watermark .el-aside {
+  background-color: var(--el-bg-color);
+  border-right: 1px solid var(--el-border-color-lighter);
+}
+
+/* Semua kartu dengan garis bingkai tipis seragam */
+#watermark .el-card {
+  background-color: var(--el-card-bg-color);
+  border: 1px solid var(--el-card-border-color) !important;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 5%);
+}
+
+/* Tabel bersih: garis horizontal tipis saja */
+#watermark .el-table {
+  --el-table-bg-color: var(--el-bg-color);
+  --el-table-tr-bg-color: var(--el-bg-color);
+  --el-table-header-bg-color: var(--el-fill-color-light);
+  --el-table-text-color: var(--el-text-color-regular);
+  --el-table-header-text-color: var(--el-text-color-primary);
+  --el-table-border-color: var(--el-border-color-lighter);
+}
 #watermark .el-table thead tr th,
-#watermark .el-table tbody tr th,
 #watermark .el-table tbody tr td {
-  border-color: rgb(255 255 255 / 4%) !important;
+  border-color: var(--el-border-color-lighter) !important;
   border-style: solid !important;
   border-width: 0 0 1px !important;
 }
-#watermark .el-table thead tr th:first-child,
-#watermark .el-table tbody tr th:first-child,
-#watermark .el-table tbody tr td:first-child {
-  border-left: none !important;
-}
-#watermark .el-table thead tr th:last-child,
-#watermark .el-table tbody tr th:last-child,
-#watermark .el-table tbody tr td:last-child {
-  border-right: none !important;
-}
-#watermark .el-table tbody tr:last-child th,
 #watermark .el-table tbody tr:last-child td {
   border-bottom: none !important;
-}
-
-/* Remove horizontal header line */
-#watermark .el-header {
-  border-bottom: none !important;
-}
-
-/* Remove vertical sidebar line */
-#watermark .el-aside {
-  border-right: none !important;
 }

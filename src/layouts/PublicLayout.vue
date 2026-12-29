@@ -17,33 +17,37 @@
           <img src="@/assets/branding/Logo Nexpro.png" alt="NEXPRO" />
         </div>
 
-        <button
-          class="hamburger-menu"
-          :class="{ 'is-open': toggleMenu }"
-          @click="toggleMenu = !toggleMenu"
-          :aria-expanded="toggleMenu"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
+        <div class="header-right">
+          <SwitchDark class="public-theme-switch" />
 
-        <nav class="layout-nav">
-          <el-menu
-            mode="horizontal"
-            :ellipsis="false"
-            :default-active="navMenu"
-            class="nav-menu"
-            @select="handleMenuSelect"
+          <button
+            class="hamburger-menu"
+            :class="{ 'is-open': toggleMenu }"
+            @click="toggleMenu = !toggleMenu"
+            :aria-expanded="toggleMenu"
+            aria-label="Toggle navigation menu"
           >
-            <el-menu-item index="1">Beranda</el-menu-item>
-            <el-menu-item index="2">Harga</el-menu-item>
-            <el-menu-item index="3">Demo Aplikasi</el-menu-item>
-            <el-menu-item index="4">Daftar</el-menu-item>
-            <el-menu-item index="5">Login</el-menu-item>
-          </el-menu>
-        </nav>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+
+          <nav class="layout-nav">
+            <el-menu
+              mode="horizontal"
+              :ellipsis="false"
+              :default-active="navMenu"
+              class="nav-menu"
+              @select="handleMenuSelect"
+            >
+              <el-menu-item index="1">Beranda</el-menu-item>
+              <el-menu-item index="2">Harga</el-menu-item>
+              <el-menu-item index="3">Demo Aplikasi</el-menu-item>
+              <el-menu-item index="4">Daftar</el-menu-item>
+              <el-menu-item index="5">Login</el-menu-item>
+            </el-menu>
+          </nav>
+        </div>
       </div>
     </header>
 
@@ -60,6 +64,7 @@
 import { ref, watch } from 'vue'
 import { ElMenu, ElMenuItem } from 'element-plus'
 import Assistenku from '@/components/Assistenku/index.vue'
+import SwitchDark from '@/components/SwitchDark/index.vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -110,12 +115,14 @@ const handleMenuSelect = (key: string) => {
   min-height: 100vh;
   .public-header {
     position: relative;
+    position: sticky;
+    top: 0;
     z-index: 20;
     box-sizing: border-box;
     width: 100%;
     padding: 10px 20px;
-    background: #ffffff;
-    border-bottom: 1px solid #dcdfe0;
+    background: var(--el-bg-color, #ffffff);
+    border-bottom: 1px solid var(--el-border-color-lighter, #e5e7eb);
     .layout-container {
       box-sizing: border-box;
       display: flex;
@@ -142,6 +149,15 @@ const handleMenuSelect = (key: string) => {
         font-weight: bold;
         color: #1f2d3d;
       }
+    }
+    .header-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .public-theme-switch {
+      display: inline-flex;
+      align-items: center;
     }
     .layout-nav {
       display: flex;
@@ -255,44 +271,25 @@ const handleMenuSelect = (key: string) => {
     }
   }
 
-  /* Homepage: background penuh tanpa blok header */
+  /* Homepage: header bersih Light/Dark dengan logo kiri atas */
   &.is-home {
-    .public-header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 20px 32px;
-      background: transparent;
-      border: 0;
-    }
-    .layout-container {
-      justify-content: flex-end;
-    }
-    .layout-logo {
-      display: none;
-    }
     .public-main {
-      min-height: 100vh;
+      min-height: calc(100vh - 68px);
       padding: 0;
     }
     .layout-content {
-      min-height: 100vh;
+      min-height: calc(100vh - 68px);
     }
     .nav-menu {
       background: transparent;
       :deep(.el-menu-item) {
-        color: #ffffff !important;
+        color: var(--el-text-color-primary, #1f2937);
         background: transparent !important;
         border-bottom: 2px solid transparent;
-        &:hover,
-        &:focus {
-          color: #ffffff !important;
-          background: rgb(255 255 255 / 12%) !important;
-        }
         &.is-active {
-          color: #ffffff !important;
-          border-bottom-color: #ffffff !important;
+          font-weight: 600;
+          color: var(--el-color-primary, #0f2b5b);
+          border-bottom-color: var(--el-color-primary, #0f2b5b);
         }
       }
     }
@@ -387,12 +384,12 @@ const handleMenuSelect = (key: string) => {
     }
     &.is-home {
       .public-header {
-        padding: 16px 20px;
+        padding: 10px 14px;
         .hamburger-menu .bar {
-          background: #ffffff;
+          background: var(--el-text-color-primary, #1f2937);
         }
         .layout-nav {
-          background: #ffffff;
+          background: var(--el-bg-color, #ffffff);
         }
       }
     }
