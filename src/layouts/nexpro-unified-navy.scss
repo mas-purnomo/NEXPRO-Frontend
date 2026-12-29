@@ -235,6 +235,19 @@ html.dark .nexpro-select-popper .el-select-dropdown__item.is-selected {
 }
 
 /* === MONITOR TABLE 1PX BORDERS === */
+.monitoring-section,
+.monitor-panel {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.monitor-table-wrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: auto hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y !important;
+}
 .monitor-table {
   width: 100%;
   border-spacing: 0 !important;
@@ -254,4 +267,13 @@ html.dark .monitor-table th {
 }
 html.dark .monitor-table td {
   border-color: #5a5a5a !important;
+}
+
+@media (width <= 768px) {
+  .monitor-table {
+    min-width: 640px !important;
+  }
+  .monitor-table th {
+    white-space: nowrap !important;
+  }
 }
