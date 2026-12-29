@@ -78,3 +78,83 @@ body,
 #watermark .el-table tbody tr:last-child td {
   border-bottom: none !important;
 }
+
+/* Global kontras tinggi untuk el-dialog, el-select, el-input, & el-popper (Light & Dark) */
+.el-dialog {
+  background-color: var(--el-bg-color) !important;
+  border: 1px solid var(--el-border-color) !important;
+}
+.el-dialog__title,
+.el-dialog .el-form-item__label {
+  color: var(--el-text-color-primary) !important;
+}
+.el-select__wrapper,
+.el-input__wrapper,
+.el-textarea__inner {
+  background-color: var(--el-bg-color) !important;
+  box-shadow: 0 0 0 1px var(--el-border-color) inset !important;
+}
+.el-select__selected-item,
+.el-select__selected-item span,
+.el-select__input,
+.el-input__inner,
+.el-textarea__inner,
+.el-range-input {
+  color: var(--el-text-color-primary) !important;
+  opacity: 1 !important;
+}
+.el-select__placeholder.is-transparent,
+.el-select__placeholder.is-transparent span,
+.el-input__inner::placeholder,
+.el-range-input::placeholder {
+  color: var(--el-text-color-secondary) !important;
+  opacity: 0.75 !important;
+}
+.el-select__popper,
+.el-popper.is-light,
+.el-picker__popper {
+  background-color: var(--el-bg-color-overlay) !important;
+  border: 1px solid var(--el-border-color) !important;
+}
+.el-select-dropdown__item {
+  color: var(--el-text-color-primary) !important;
+}
+.el-select-dropdown__item.is-selected {
+  font-weight: 700;
+  color: var(--el-color-primary) !important;
+}
+
+/* Mode Gelap: kontras bertingkat antara halaman (#0f172a), dialog (#1e293b), dan input (#0f172a) */
+html.dark .el-dialog {
+  background-color: #1e293b !important;
+  border-color: rgb(255 255 255 / 20%) !important;
+}
+html.dark .el-dialog .el-select__wrapper,
+html.dark .el-dialog .el-input__wrapper,
+html.dark .el-dialog .el-textarea__inner {
+  background-color: #0f172a !important;
+  box-shadow: 0 0 0 1px #64748b inset !important;
+}
+html.dark .el-select__selected-item,
+html.dark .el-select__selected-item span,
+html.dark .el-select__input,
+html.dark .el-input__inner,
+html.dark .el-range-input {
+  color: #f8fafc !important;
+}
+html.dark .el-select__popper,
+html.dark .el-popper.is-light,
+html.dark .el-picker__popper {
+  background-color: #1e293b !important;
+  border-color: #64748b !important;
+}
+html.dark .el-select-dropdown__item {
+  color: #f8fafc !important;
+}
+html.dark .el-select-dropdown__item.is-hovering,
+html.dark .el-select-dropdown__item:hover {
+  background-color: #334155 !important;
+}
+html.dark .el-select-dropdown__item.is-selected {
+  color: #60a5fa !important;
+}
