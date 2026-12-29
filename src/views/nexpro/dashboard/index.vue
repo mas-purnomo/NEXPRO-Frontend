@@ -271,7 +271,7 @@
           <article class="monitor-panel panel-material">
             <div class="panel-heading">
               <div class="panel-title-group">
-                <span class="panel-icon">M</span>
+                <span class="panel-icon">&#8862;</span>
                 <div>
                   <h3>Material Diterima</h3>
                   <p>Data langsung dari modul Material Diterima</p>
@@ -308,7 +308,7 @@
           <article class="monitor-panel panel-opname">
             <div class="panel-heading">
               <div class="panel-title-group">
-                <span class="panel-icon">O</span>
+                <span class="panel-icon">&#10003;</span>
                 <div>
                   <h3>Status Monitoring Opname Pekerjaan Terbaru</h3>
                 </div>
@@ -2312,5 +2312,55 @@ onMounted(loadMasterData)
   .panel-opname .panel-heading {
     padding: 8px 10px;
   }
+}
+
+/* Rapatkan ekstra spasi Monitoring Pelaksanaan Terbaru */
+.monitoring-section {
+  padding: 10px;
+  margin-top: 10px;
+}
+.monitoring-section .section-heading {
+  margin-bottom: 8px;
+}
+.monitoring-grid {
+  gap: 8px;
+}
+.panel-material .panel-heading,
+.panel-opname .panel-heading {
+  flex-direction: row !important;
+  gap: 8px;
+  align-items: center !important;
+  padding: 6px 10px;
+}
+.panel-title-group h3 {
+  font-size: 12px;
+  line-height: 1.2;
+}
+.panel-title-group p {
+  margin-top: 1px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+.panel-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+}
+.monitor-table th,
+.monitor-table td {
+  padding: 4px 6px;
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+.monitor-list {
+  padding: 2px 10px;
+}
+.monitor-row {
+  gap: 6px;
+  padding: 4px 0;
+}
+.panel-empty {
+  padding: 12px 10px;
 }
 </style>
