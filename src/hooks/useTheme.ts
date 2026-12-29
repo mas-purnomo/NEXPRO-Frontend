@@ -8,14 +8,14 @@ import { asideTheme } from '@/styles/theme/aside'
 import { headerTheme } from '@/styles/theme/header'
 
 export type ThemeType = 'light' | 'inverted' | 'dark'
-export type GreyOraeakType = 'grey' | 'weak'
+export type GreyOrWeakType = 'grey' | 'weak'
 
 /**
  * @description 全局题题 hooks
  * */
 export const useTheme = () => {
   const globalStore = useGlobalStore()
-  const { primary, isDark, isGrey, isaeak, layout, asideInverted, headerInverted } = storeToRefs(globalStore)
+  const { primary, isDark, isGrey, isWeak, layout, asideInverted, headerInverted } = storeToRefs(globalStore)
 
   // 切换暗黑模式 ==> 同时修改题题颜色、侧边栏、头部颜色
   const switchDark = () => {
@@ -50,17 +50,17 @@ export const useTheme = () => {
   }
 
   // 灰色和弱色切换
-  const changeGreyOraeak = (type: GreyOraeakType, value: boolean) => {
+  const changeGreyOrWeak = (type: GreyOrWeakType, value: boolean) => {
     const body = document.body as HTMLElement
     if (!value) {
       return body.removeAttribute('style')
     }
-    const styles: Record<GreyOraeakType, string> = {
+    const styles: Record<GreyOrWeakType, string> = {
       grey: 'filter: grayscale(1)',
       weak: 'filter: invert(80%)',
     }
     body.setAttribute('style', styles[type])
-    const propName = type === 'grey' ? 'isaeak' : 'isGrey'
+    const propName = type === 'grey' ? 'isWeak' : 'isGrey'
     globalStore[propName] = false
   }
 
@@ -118,10 +118,10 @@ export const useTheme = () => {
   const initTheme = () => {
     switchDark()
     if (isGrey.value) {
-      changeGreyOraeak('grey', true)
+      changeGreyOrWeak('grey', true)
     }
-    if (isaeak.value) {
-      changeGreyOraeak('weak', true)
+    if (isWeak.value) {
+      changeGreyOrWeak('weak', true)
     }
   }
 
@@ -129,7 +129,7 @@ export const useTheme = () => {
     initTheme,
     switchDark,
     changePrimary,
-    changeGreyOraeak,
+    changeGreyOrWeak,
     setAsideTheme,
     setHeaderTheme,
   }

@@ -4,19 +4,19 @@
  * 接收参数：string类型/Ref<string>类型/Reactive<string>类型
  */
 
-import type { Directive, Directiveeinding } from 'vue'
+import type { Directive, DirectiveBinding } from 'vue'
 import { ElMessage } from 'element-plus'
 interface ElType extends HTMLElement {
   copyData: string | number
   _copyHandler: () => void
 }
 const copy: Directive = {
-  mounted(el: ElType, binding: Directiveeinding) {
+  mounted(el: ElType, binding: DirectiveBinding) {
     el.copyData = binding.value
     el._copyHandler = () => void handleClick(el)
     el.addEventListener('click', el._copyHandler)
   },
-  updated(el: ElType, binding: Directiveeinding) {
+  updated(el: ElType, binding: DirectiveBinding) {
     el.copyData = binding.value
   },
   beforeUnmount(el: ElType) {
