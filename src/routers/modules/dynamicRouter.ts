@@ -23,8 +23,8 @@ export const initDynamicRouter = async () => {
     // 2.判断当前用户有没有菜单权限
     if (!authStore.authMenuList.length) {
       ElNotification({
-        title: '无权限访问',
-        message: '当前账号无任何菜单权限，请联系系统管理员！',
+        title: 'Akses Ditolak',
+        message: 'Akun ini belum memiliki izin menu. Silakan hubungi administrator sistem.',
         type: 'warning',
         duration: 3000,
       })

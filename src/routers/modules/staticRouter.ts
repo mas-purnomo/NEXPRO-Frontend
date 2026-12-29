@@ -14,7 +14,7 @@ export const staticRouter: RouteRecordRaw[] = [
     name: 'login',
     component: () => import('@/views/login/index.vue'),
     meta: {
-      title: '登录',
+      title: 'Masuk',
     },
   },
   {
@@ -36,7 +36,7 @@ export const errorRouter = [
     name: '403',
     component: () => import('@/components/ErrorMessage/Error403.vue'),
     meta: {
-      title: '403页面',
+      title: 'Halaman 403',
     },
   },
   {
@@ -44,7 +44,7 @@ export const errorRouter = [
     name: '404',
     component: () => import('@/components/ErrorMessage/Error404.vue'),
     meta: {
-      title: '404页面',
+      title: 'Halaman 404',
     },
   },
   {
@@ -52,7 +52,7 @@ export const errorRouter = [
     name: '500',
     component: () => import('@/components/ErrorMessage/Error500.vue'),
     meta: {
-      title: '500页面',
+      title: 'Halaman 500',
     },
   },
   // Resolve refresh page, route warnings
