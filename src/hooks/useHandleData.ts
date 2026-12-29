@@ -16,9 +16,9 @@ export const useHandleData = (
   confirmType: MessageType = 'warning'
 ) => {
   return new Promise((resolve, reject) => {
-    ElMessageBox.confirm(`是否${message}?`, '温馨提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+    ElMessageBox.confirm(`Apakah Anda yakin ingin ${message}?`, 'Konfirmasi', {
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Batal',
       type: confirmType,
       draggable: true,
     })
@@ -29,7 +29,7 @@ export const useHandleData = (
         }
         ElMessage({
           type: 'success',
-          message: `${message}成功!`,
+          message: `${message} berhasil!`,
         })
         resolve(true)
       })

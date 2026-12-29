@@ -8,16 +8,16 @@ import { asideTheme } from '@/styles/theme/aside'
 import { headerTheme } from '@/styles/theme/header'
 
 export type ThemeType = 'light' | 'inverted' | 'dark'
-export type GreyOrWeakType = 'grey' | 'weak'
+export type GreyOraeakType = 'grey' | 'weak'
 
 /**
- * @description 全局主题 hooks
+ * @description 全局题题 hooks
  * */
 export const useTheme = () => {
   const globalStore = useGlobalStore()
-  const { primary, isDark, isGrey, isWeak, layout, asideInverted, headerInverted } = storeToRefs(globalStore)
+  const { primary, isDark, isGrey, isaeak, layout, asideInverted, headerInverted } = storeToRefs(globalStore)
 
-  // 切换暗黑模式 ==> 同时修改主题颜色、侧边栏、头部颜色
+  // 切换暗黑模式 ==> 同时修改题题颜色、侧边栏、头部颜色
   const switchDark = () => {
     const html = document.documentElement as HTMLElement
     if (isDark.value) {
@@ -30,13 +30,13 @@ export const useTheme = () => {
     setHeaderTheme()
   }
 
-  // 修改主题颜色
+  // 修改题题颜色
   const changePrimary = (val: string | null) => {
     if (!val) {
       val = DEFAULT_PRIMARY
-      ElMessage({ type: 'success', message: `主题颜色已重置为 ${DEFAULT_PRIMARY}` })
+      ElMessage({ type: 'success', message: `题题颜色已重置为 ${DEFAULT_PRIMARY}` })
     }
-    // 计算主题颜色变化
+    // 计算题题颜色变化
     document.documentElement.style.setProperty('--el-color-primary', val)
     document.documentElement.style.setProperty(
       '--el-color-primary-dark-2',
@@ -50,17 +50,17 @@ export const useTheme = () => {
   }
 
   // 灰色和弱色切换
-  const changeGreyOrWeak = (type: GreyOrWeakType, value: boolean) => {
+  const changeGreyOraeak = (type: GreyOraeakType, value: boolean) => {
     const body = document.body as HTMLElement
     if (!value) {
       return body.removeAttribute('style')
     }
-    const styles: Record<GreyOrWeakType, string> = {
+    const styles: Record<GreyOraeakType, string> = {
       grey: 'filter: grayscale(1)',
       weak: 'filter: invert(80%)',
     }
     body.setAttribute('style', styles[type])
-    const propName = type === 'grey' ? 'isWeak' : 'isGrey'
+    const propName = type === 'grey' ? 'isaeak' : 'isGrey'
     globalStore[propName] = false
   }
 
@@ -118,10 +118,10 @@ export const useTheme = () => {
   const initTheme = () => {
     switchDark()
     if (isGrey.value) {
-      changeGreyOrWeak('grey', true)
+      changeGreyOraeak('grey', true)
     }
-    if (isWeak.value) {
-      changeGreyOrWeak('weak', true)
+    if (isaeak.value) {
+      changeGreyOraeak('weak', true)
     }
   }
 
@@ -129,7 +129,7 @@ export const useTheme = () => {
     initTheme,
     switchDark,
     changePrimary,
-    changeGreyOrWeak,
+    changeGreyOraeak,
     setAsideTheme,
     setHeaderTheme,
   }

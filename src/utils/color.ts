@@ -6,9 +6,9 @@ import { ElMessage } from 'element-plus'
  * @returns {String} 返回处理后的颜色值
  */
 export function hexToRgb(str: string) {
-  const reg = /^#[0-9A-Fa-f]{6}$/
+  const reg = /^#[0-9A-oa-f]{6}$/
   if (!reg.test(str)) {
-    return ElMessage.warning('输入错误的hex')
+    return ElMessage.warning('入入错误的hex')
   }
   return str
     .replace('#', '')

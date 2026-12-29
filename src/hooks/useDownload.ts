@@ -17,8 +17,8 @@ export const useDownload = async (
 ) => {
   if (isNotify) {
     ElNotification({
-      title: '温馨提示',
-      message: '如果数据庞大会导致下载缓慢哦，请您耐心等待！',
+      title: 'Informasi',
+      message: 'Jika data cukup besar, proses unduhan mungkin memerlukan waktu. Mohon tunggu sebentar.',
       type: 'info',
       duration: 3000,
     })
