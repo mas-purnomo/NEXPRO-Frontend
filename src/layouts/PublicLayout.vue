@@ -185,26 +185,30 @@ const handleMenuSelect = (key: string) => {
   }
   &.is-pricing {
     .public-header {
-      position: absolute;
+      position: sticky;
       top: 0;
-      left: 0;
-      z-index: 20;
-      width: 100%;
-      padding: 20px 32px;
-      background: transparent;
-      border: 0;
+      z-index: 50;
+      background: var(--el-bg-color, #ffffff);
+      border-bottom: 1px solid var(--el-border-color-lighter, #e5e7eb);
     }
     .public-main {
-      min-height: 100vh;
+      min-height: calc(100vh - 68px);
       padding: 0;
     }
     .layout-content {
-      min-height: 100vh;
+      min-height: calc(100vh - 68px);
     }
     .nav-menu {
       background: transparent;
       :deep(.el-menu-item) {
+        color: var(--el-text-color-primary, #1f2937);
         background: transparent !important;
+        border-bottom: 2px solid transparent;
+        &.is-active {
+          font-weight: 600;
+          color: #e87524;
+          border-bottom-color: #e87524;
+        }
       }
     }
   }
@@ -382,7 +386,8 @@ const handleMenuSelect = (key: string) => {
         }
       }
     }
-    &.is-home {
+    &.is-home,
+    &.is-pricing {
       .public-header {
         padding: 10px 14px;
         .hamburger-menu .bar {
@@ -390,6 +395,19 @@ const handleMenuSelect = (key: string) => {
         }
         .layout-nav {
           background: var(--el-bg-color, #ffffff);
+          border: 1px solid var(--el-border-color-light, #e5e7eb);
+        }
+        .nav-menu {
+          background: var(--el-bg-color, #ffffff);
+          :deep(.el-menu-item) {
+            color: var(--el-text-color-primary, #1f2937) !important;
+            background: var(--el-bg-color, #ffffff) !important;
+            border-bottom-color: var(--el-border-color-lighter, #e5e7eb);
+            &.is-active {
+              color: #e87524 !important;
+              border-bottom-color: var(--el-border-color-lighter, #e5e7eb);
+            }
+          }
         }
       }
     }
