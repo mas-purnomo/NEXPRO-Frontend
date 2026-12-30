@@ -350,30 +350,29 @@ const handleBosAction = async () => {
 
 <style scoped lang="scss">
 .pricing-page {
-  position: relative;
   box-sizing: border-box;
   width: 100%;
-  min-height: calc(100vh - 60px);
-  padding: 28px 18px 32px;
+  min-height: calc(100vh - 64px);
+  padding: 20px 16px 24px;
   color: var(--nexpro-text-primary, var(--el-text-color-primary));
   background-color: var(--el-bg-color-page);
   background-image: none;
 }
 .pricing-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 .subscription-intro {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--nexpro-text-muted, var(--el-text-color-secondary));
 }
 .terms-consent {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   align-items: flex-start;
 }
 .terms-content {
@@ -381,7 +380,7 @@ const handleBosAction = async () => {
   overflow: auto;
   font-family: inherit;
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--nexpro-text-primary, var(--el-text-color-primary));
   white-space: pre-wrap;
 }
@@ -392,36 +391,43 @@ const handleBosAction = async () => {
   width: 100%;
 }
 .page-header {
-  margin-bottom: 22px;
+  margin-bottom: 14px;
   text-align: center;
   h2 {
-    margin: 0 0 6px;
-    font-size: 25px;
+    margin: 0 0 4px;
+    font-size: 22px;
     font-weight: 700;
     line-height: 1.25;
     color: var(--nexpro-text-primary, var(--el-text-color-primary));
   }
   p {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.55;
+    font-size: 12.5px;
+    line-height: 1.45;
     color: var(--nexpro-text-secondary, var(--el-text-color-regular));
   }
 }
 .pricing-card {
-  height: calc(100% - 16px);
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 14px);
+  margin-bottom: 14px;
   overflow: hidden;
   color: var(--nexpro-text-primary, var(--el-text-color-primary));
   background: var(--el-bg-color);
   border: 1px solid #cbd5e1 !important;
-  border-radius: 10px;
+  border-top: 3px solid #e87524 !important;
+  border-radius: 8px;
   :deep(.el-card__body) {
-    padding: 20px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px 18px;
   }
 }
 :global(html.dark) .pricing-card {
   border-color: #5a5a5a !important;
+  border-top-color: #e87524 !important;
 }
 .plan-heading {
   display: flex;
@@ -434,23 +440,24 @@ const handleBosAction = async () => {
   }
   .plan-label {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     line-height: 1.2;
     color: #d46519;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
   }
   h3 {
-    margin: 4px 0 0;
-    font-size: 22px;
-    line-height: 1.25;
+    margin: 3px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
     color: var(--nexpro-text-primary, var(--el-text-color-primary));
     overflow-wrap: break-word;
   }
   .plan-avatar {
-    flex: 0 0 52px;
-    width: 52px;
-    height: 52px;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
     object-fit: cover;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
@@ -461,51 +468,51 @@ const handleBosAction = async () => {
   border-color: #5a5a5a;
 }
 .plan-description {
-  min-height: 36px;
-  margin: 10px 0 14px;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 8px 0 10px;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--nexpro-text-secondary, var(--el-text-color-regular));
 }
 .price-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 .price-option {
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  min-height: 112px;
-  padding: 12px;
+  padding: 9px 11px;
   background: var(--el-fill-color-light);
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: 7px;
   &.annual-option {
-    background: rgb(232 117 36 / 8%);
+    background: rgb(232 117 36 / 7%);
     border-color: #e87524;
   }
   .price-period {
-    margin-bottom: 6px;
-    font-size: 11px;
+    margin-bottom: 3px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1.2;
     color: #d46519;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
   }
   .price-value {
-    font-size: 18px;
-    line-height: 1.3;
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
     color: var(--nexpro-text-primary, var(--el-text-color-primary));
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .price-unit,
   .annual-equivalent,
   .usd-reference {
-    margin-top: 3px;
-    font-size: 11px;
-    line-height: 1.35;
+    margin-top: 2px;
+    font-size: 10.5px;
+    line-height: 1.3;
     color: var(--nexpro-text-muted, var(--el-text-color-secondary));
   }
 }
@@ -514,16 +521,21 @@ const handleBosAction = async () => {
 }
 .discount-info {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  justify-content: center;
-  min-height: auto;
-  margin: 10px 0 14px;
-  font-size: 12px;
-  line-height: 1.35;
-  color: #c65b12;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  margin: 8px 0 10px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #b45309;
+  background: rgb(232 117 36 / 8%);
+  border: 1px solid rgb(232 117 36 / 28%);
+  border-radius: 6px;
   strong {
-    font-size: 12.5px;
+    font-size: 11.5px;
+    font-weight: 700;
   }
 }
 :global(html.dark) .discount-info,
@@ -532,29 +544,30 @@ const handleBosAction = async () => {
   color: #f5b963;
 }
 .features-section {
+  flex: 1;
   h4 {
-    margin: 0 0 8px;
-    font-size: 14px;
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
     color: var(--nexpro-text-primary, var(--el-text-color-primary));
   }
 }
 .features {
-  min-height: 180px;
   padding: 0;
   margin: 0;
   list-style: none;
   li {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     align-items: flex-start;
-    margin-bottom: 7px;
-    font-size: 12px;
-    line-height: 1.45;
+    margin-bottom: 4.5px;
+    font-size: 11.5px;
+    line-height: 1.35;
     color: var(--nexpro-text-secondary, var(--el-text-color-regular));
     .el-icon {
       flex-shrink: 0;
       margin-top: 2px;
-      font-size: 14px;
+      font-size: 13px;
       color: #16a34a;
     }
   }
@@ -564,9 +577,11 @@ const handleBosAction = async () => {
 }
 .choose-button {
   width: 100%;
-  height: 40px;
+  height: 38px;
   margin-top: 10px;
+  font-size: 13px;
   font-weight: 700;
+  border-radius: 6px;
 }
 .bos-button {
   --el-button-bg-color: #e87524;
@@ -588,92 +603,93 @@ const handleBosAction = async () => {
   gap: 5px;
   align-items: center;
   justify-content: center;
-  margin: 8px 0 0;
-  font-size: 11px;
-  line-height: 1.35;
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  line-height: 1.3;
   color: var(--nexpro-text-muted, var(--el-text-color-secondary));
 }
 .pricing-footer {
-  margin: 4px auto 0;
-  font-size: 11px;
-  line-height: 1.55;
+  margin: 2px auto 0;
+  font-size: 10.5px;
+  line-height: 1.45;
   color: var(--nexpro-text-muted, var(--el-text-color-secondary));
   text-align: center;
   p {
-    margin: 3px 0;
+    margin: 2px 0;
   }
 }
 
 @media (width <= 600px) {
   .pricing-page {
-    padding: 18px 10px 24px;
+    padding: 12px 10px 18px;
   }
   .page-header {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     h2 {
-      margin-bottom: 4px;
-      font-size: 20px;
+      font-size: 19px;
     }
     p {
-      font-size: 12.5px;
+      font-size: 11.5px;
     }
   }
   .pricing-card {
     height: auto;
     margin-bottom: 12px;
     :deep(.el-card__body) {
-      padding: 14px;
+      padding: 12px 13px;
     }
   }
   .plan-heading {
     gap: 8px;
     h3 {
-      font-size: 19px;
+      font-size: 18px;
     }
     .plan-avatar {
-      flex: 0 0 44px;
-      width: 44px;
-      height: 44px;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
     }
   }
   .plan-description {
-    min-height: auto;
-    margin: 8px 0 10px;
-    font-size: 12.5px;
-    line-height: 1.45;
+    margin: 6px 0 8px;
+    font-size: 11.5px;
+    line-height: 1.35;
   }
   .price-options {
-    gap: 8px;
+    gap: 6px;
   }
   .price-option {
-    min-height: auto;
-    padding: 10px 11px;
-    .price-period {
-      margin-bottom: 4px;
-    }
+    padding: 8px 9px;
     .price-value {
-      font-size: 16px;
+      font-size: 14px;
+    }
+    .price-unit,
+    .annual-equivalent,
+    .usd-reference {
+      font-size: 10px;
     }
   }
   .discount-info {
-    margin: 8px 0 10px;
-  }
-  .features {
-    min-height: auto;
-    li {
-      margin-bottom: 6px;
-      line-height: 1.4;
+    padding: 5px 8px;
+    margin: 7px 0 8px;
+    font-size: 10.5px;
+    strong {
+      font-size: 11px;
     }
   }
-  .choose-button {
-    height: 38px;
-    margin-top: 8px;
+  .features-section h4 {
+    margin-bottom: 5px;
+    font-size: 12px;
   }
-}
-
-@media (width <= 420px) {
-  .price-options {
-    grid-template-columns: 1fr;
+  .features li {
+    margin-bottom: 4px;
+    font-size: 11px;
+    line-height: 1.32;
+  }
+  .choose-button {
+    height: 36px;
+    margin-top: 8px;
+    font-size: 12.5px;
   }
 }
 </style>
