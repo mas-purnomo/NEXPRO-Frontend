@@ -242,18 +242,29 @@ const submitForm = async () => {
 
 @media (width <= 768px) {
   .signup-bos-page {
-    background-position: 62% center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100dvh;
+    padding: 16px 16px 28px;
+    overflow-x: hidden;
+    background-color: #0b1d3a;
+    background-position: center center !important;
+    background-size: contain !important;
   }
   .signup-trigger {
+    position: relative;
     top: auto;
-    bottom: 32px;
-    left: 50%;
+    bottom: auto;
+    left: auto;
     width: min(260px, calc(100vw - 40px));
     min-width: 0;
     min-height: 46px;
-    transform: translateX(-50%);
+    transform: none;
     &:hover {
-      transform: translateX(-50%);
+      transform: none;
     }
   }
 }
