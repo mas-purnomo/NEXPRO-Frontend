@@ -136,12 +136,14 @@ const handleMenuSelect = (key: string) => {
       display: flex;
       gap: 8px;
       align-items: center;
+      padding: 5px 10px;
+      background-color: #343434;
+      border-radius: 6px;
       img {
         display: block;
-        width: 240px;
-        max-width: 100%;
-        height: auto;
-        max-height: 60px;
+        width: auto;
+        max-width: 180px;
+        height: 36px;
         object-fit: contain;
       }
       span {
@@ -308,11 +310,13 @@ const handleMenuSelect = (key: string) => {
       background: #ffffff;
     }
     .public-header {
+      .layout-logo {
+        padding: 4px 8px;
+      }
       .layout-logo img {
-        width: 168px;
-        max-width: 100%;
-        height: auto;
-        max-height: 43.2px;
+        width: auto;
+        max-width: 140px;
+        height: 30px;
         object-fit: contain;
       }
       .hamburger-menu {
