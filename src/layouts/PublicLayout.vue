@@ -239,7 +239,35 @@ const handleMenuSelect = (key: string) => {
       }
     }
   }
-  &.is-signup-choice,
+  &.is-signup-choice {
+    .public-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--el-bg-color, #ffffff);
+      border-bottom: 1px solid var(--el-border-color-lighter, #e5e7eb);
+    }
+    .public-main,
+    .layout-content {
+      min-height: calc(100vh - 64px);
+    }
+    .public-main {
+      padding: 0;
+    }
+    .nav-menu {
+      background: transparent;
+      :deep(.el-menu-item) {
+        color: var(--el-text-color-primary, #1f2937);
+        background: transparent !important;
+        border-bottom: 2px solid transparent;
+        &.is-active {
+          font-weight: 600;
+          color: #e87524;
+          border-bottom-color: #e87524;
+        }
+      }
+    }
+  }
   &.is-activate-pelaksana {
     .public-header {
       position: absolute;
@@ -305,7 +333,6 @@ const handleMenuSelect = (key: string) => {
 /* Responsive navigation */
 @media (width <= 900px) {
   .public-layout {
-    &.is-signup-choice .public-header .hamburger-menu .bar,
     &.is-activate-pelaksana .public-header .hamburger-menu .bar {
       background: #ffffff;
     }
@@ -391,7 +418,8 @@ const handleMenuSelect = (key: string) => {
       }
     }
     &.is-home,
-    &.is-pricing {
+    &.is-pricing,
+    &.is-signup-choice {
       .public-header {
         padding: 10px 14px;
         .hamburger-menu .bar {

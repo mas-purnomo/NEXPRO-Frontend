@@ -48,58 +48,71 @@ const goTo = (path: string) => router.push(path)
 <style scoped lang="scss">
 .signup-choice-page {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  min-height: 100vh;
-  padding: 128px 24px 64px;
-  background-image: linear-gradient(rgb(5 14 30 / 48%), rgb(5 14 30 / 48%)), var(--signup-background);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  min-height: calc(100vh - 64px);
+  padding: 36px 20px 44px;
+  color: var(--nexpro-text-primary, var(--el-text-color-primary));
+  background-color: var(--el-bg-color-page);
+  background-image: none;
 }
 .page-heading {
-  margin-bottom: 32px;
+  width: 100%;
+  max-width: 820px;
+  margin-bottom: 24px;
   text-align: center;
   .free-title {
-    margin: 0 0 8px;
-    font-size: 20px;
+    margin: 0 0 6px;
+    font-size: 16px;
     font-weight: 800;
-    color: #f5a623;
+    color: #d46519;
     letter-spacing: 2px;
   }
   .eyebrow {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    color: #e87924;
-    letter-spacing: 1.5px;
+    color: var(--nexpro-text-muted, var(--el-text-color-secondary));
+    letter-spacing: 1.4px;
   }
   h1 {
-    margin: 10px 0 8px;
-    font-size: clamp(25px, 4vw, 34px);
-    color: #ffffff;
+    margin: 8px 0 6px;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--nexpro-text-primary, var(--el-text-color-primary));
   }
   p {
     margin: 0;
-    font-size: 15px;
-    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--nexpro-text-secondary, var(--el-text-color-regular));
   }
+}
+:global(html.dark) .page-heading .free-title {
+  color: #f5b963;
 }
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
+  width: 100%;
+  max-width: 820px;
 }
 .choice-card {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   align-items: center;
-  min-height: 150px;
-  padding: 24px;
-  color: #ffffff;
+  min-height: 124px;
+  padding: 20px;
+  color: var(--nexpro-text-primary, var(--el-text-color-primary));
   text-align: left;
   cursor: pointer;
-  background: rgb(255 255 255 / 8%);
-  border: 1px solid rgb(255 255 255 / 36%);
-  border-radius: 14px;
+  background: var(--el-bg-color);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -107,74 +120,103 @@ const goTo = (path: string) => router.push(path)
   &:hover,
   &:focus-visible {
     outline: none;
-    background: rgb(255 255 255 / 16%);
-    border-color: rgb(255 255 255 / 72%);
-    box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+    border-color: #e87524;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 8%);
     transform: translateY(-2px);
   }
 }
+:global(html.dark) .choice-card {
+  background: #343434;
+  border-color: #505050;
+  &:hover,
+  &:focus-visible {
+    background: #3a3a3a;
+    border-color: #e87524;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
+  }
+}
 .choice-avatar {
-  flex: 0 0 68px;
-  width: 68px;
-  height: 68px;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
   object-fit: cover;
-  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+}
+:global(html.dark) .choice-avatar {
+  border-color: #505050;
 }
 .choice-copy {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
   min-width: 0;
   strong {
-    font-size: 17px;
-    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--nexpro-text-primary, var(--el-text-color-primary));
   }
   span {
-    font-size: 13px;
-    line-height: 1.55;
-    color: #ffffff;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--nexpro-text-secondary, var(--el-text-color-regular));
   }
 }
 .choice-arrow {
-  font-size: 30px;
-  color: #ffffff;
+  flex-shrink: 0;
+  font-size: 26px;
+  color: var(--nexpro-text-muted, var(--el-text-color-secondary));
 }
 .login-note {
-  margin: 28px 0 0;
-  color: #64748b;
+  margin: 22px 0 0;
+  font-size: 13px;
+  color: var(--nexpro-text-muted, var(--el-text-color-secondary));
   text-align: center;
   button {
     padding: 0;
     font: inherit;
     font-weight: 700;
-    color: #d96b1c;
+    color: #e87524;
     cursor: pointer;
     background: transparent;
     border: 0;
+    &:hover {
+      text-decoration: underline;
+    }
   }
+}
+:global(html.dark) .login-note button {
+  color: #f5b963;
 }
 
 @media (width <= 640px) {
   .signup-choice-page {
-    width: 100%;
-    min-height: 100vh;
-    padding: 112px 16px 36px;
-    margin: 0;
+    justify-content: flex-start;
+    padding: 24px 14px 32px;
+  }
+  .page-heading {
+    margin-bottom: 18px;
+    p {
+      font-size: 13px;
+    }
   }
   .choice-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   .choice-card {
-    gap: 14px;
-    min-height: 120px;
-    padding: 18px;
+    gap: 12px;
+    min-height: auto;
+    padding: 15px;
   }
   .choice-avatar {
-    flex-basis: 58px;
-    width: 58px;
-    height: 58px;
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+  .choice-copy strong {
+    font-size: 15px;
   }
 }
 </style>
