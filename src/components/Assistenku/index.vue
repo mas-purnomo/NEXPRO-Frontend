@@ -17,7 +17,7 @@
       <template #header>
         <div class="assistenku-header">
           <div class="assistenku-header__icon">
-            <el-icon :size="23"><ChatDotRound /></el-icon>
+            <img :src="asistenCantik" alt="Asistenku" class="assistenku-header__avatar" />
           </div>
           <div>
             <div class="assistenku-header__title">{{ t('assistenku.title') }}</div>
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import asistenCantik from '@/assets/branding/asisten_cantik.jpg'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
@@ -268,5 +269,21 @@ const sendMessage = () => {
       font-size: 17px;
     }
   }
+}
+.assistenku-header__icon {
+  flex: 0 0 46px;
+  width: 46px !important;
+  height: 46px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 2px solid #e87524;
+  border-radius: 50% !important;
+}
+.assistenku-header__avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 </style>
