@@ -426,8 +426,16 @@ const handleBosAction = async () => {
   }
 }
 :global(html.dark) .pricing-card {
-  border-color: #5a5a5a !important;
-  border-top-color: #e87524 !important;
+  border: 1px solid #505050 !important;
+  border-top: 1px solid #505050 !important;
+}
+:global(html.dark) .price-option.annual-option {
+  background: rgb(255 255 255 / 4%);
+  border-color: #6b7280;
+}
+:global(html.dark) .discount-info {
+  background: rgb(255 255 255 / 4%);
+  border-color: #505050;
 }
 .plan-heading {
   display: flex;
