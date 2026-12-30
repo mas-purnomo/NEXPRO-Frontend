@@ -1,7 +1,6 @@
 <template>
   <section class="signup-choice-page" :style="{ '--signup-background': `url(${signupBackground})` }">
     <header class="page-heading">
-      <h2 class="free-title">GRATIS</h2>
       <span class="eyebrow">PENDAFTARAN NEXPRO</span>
       <h1>Pilih Jenis Pendaftaran</h1>
       <p>Pilih jenis akun yang sesuai untuk melanjutkan.</p>
@@ -54,44 +53,38 @@ const goTo = (path: string) => router.push(path)
   justify-content: center;
   width: 100%;
   min-height: calc(100vh - 64px);
-  padding: 36px 20px 44px;
+  padding: 24px 18px 32px;
   color: var(--nexpro-text-primary, var(--el-text-color-primary));
   background-color: var(--el-bg-color-page);
   background-image: none;
 }
 .page-heading {
   width: 100%;
-  max-width: 820px;
-  margin-bottom: 24px;
+  max-width: 780px;
+  margin-bottom: 16px;
   text-align: center;
-  .free-title {
-    margin: 0 0 6px;
-    font-size: 16px;
-    font-weight: 800;
-    color: #d46519;
-    letter-spacing: 2px;
-  }
   .eyebrow {
-    font-size: 11px;
+    display: block;
+    font-size: 10.5px;
     font-weight: 700;
-    color: var(--nexpro-text-muted, var(--el-text-color-secondary));
-    letter-spacing: 1.4px;
+    color: #d46519;
+    letter-spacing: 1.3px;
   }
   h1 {
-    margin: 8px 0 6px;
-    font-size: clamp(22px, 3.5vw, 30px);
+    margin: 4px 0;
+    font-size: clamp(21px, 3vw, 26px);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
     color: var(--nexpro-text-primary, var(--el-text-color-primary));
   }
   p {
     margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.4;
     color: var(--nexpro-text-secondary, var(--el-text-color-regular));
   }
 }
-:global(html.dark) .page-heading .free-title {
+:global(html.dark) .page-heading .eyebrow {
   color: #f5b963;
 }
 .choice-grid {
@@ -169,7 +162,7 @@ const goTo = (path: string) => router.push(path)
   color: var(--nexpro-text-muted, var(--el-text-color-secondary));
 }
 .login-note {
-  margin: 22px 0 0;
+  margin: 16px 0 0;
   font-size: 13px;
   color: var(--nexpro-text-muted, var(--el-text-color-secondary));
   text-align: center;
@@ -193,10 +186,10 @@ const goTo = (path: string) => router.push(path)
 @media (width <= 640px) {
   .signup-choice-page {
     justify-content: flex-start;
-    padding: 24px 14px 32px;
+    padding: 18px 12px 24px;
   }
   .page-heading {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     p {
       font-size: 13px;
     }
