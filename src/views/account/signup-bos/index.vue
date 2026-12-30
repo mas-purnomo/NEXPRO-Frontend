@@ -5,7 +5,7 @@
     <el-dialog
       v-model="dialogVisible"
       title="Pendaftaran Akun Bos NEXPRO"
-      width="480px"
+      width="min(480px, calc(100vw - 24px))"
       center
       :teleported="false"
       :close-on-click-modal="!isSubmitting"
@@ -165,8 +165,10 @@ const submitForm = async () => {
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
-  background-image: url('@/assets/branding/BG-10.jpg');
+  background-color: #0f2b5b;
+  background-image: url('@/assets/branding/BG-10.jpg') !important;
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -199,10 +201,10 @@ const submitForm = async () => {
   width: 100%;
 }
 .password-hint {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #606266;
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--nexpro-text-muted, var(--el-text-color-secondary));
 }
 .dialog-actions {
   display: flex;
@@ -217,24 +219,21 @@ const submitForm = async () => {
   overflow: hidden;
   border-radius: 12px;
   .el-dialog__header {
-    padding: 22px 24px 14px;
+    padding: 18px 22px 12px;
     margin-right: 0;
-    border-bottom: 1px solid #ebeef5;
   }
   .el-dialog__title {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
-    color: #172b45;
   }
   .el-dialog__body {
-    padding: 22px 26px 10px;
+    padding: 16px 22px 8px;
   }
   .el-dialog__footer {
-    padding: 12px 26px 22px;
+    padding: 10px 22px 18px;
   }
   .el-form-item__label {
     font-weight: 600;
-    color: #303b4a;
   }
   .el-input__wrapper {
     min-height: 40px;
@@ -243,25 +242,43 @@ const submitForm = async () => {
 
 @media (width <= 768px) {
   .signup-bos-page {
-    background-position: 58% center;
+    background-position: 62% center;
   }
   .signup-trigger {
-    top: 569px;
-    bottom: auto;
-    left: 221px;
-    min-width: 170px;
-    transform: translate(-50%, -50%);
+    top: auto;
+    bottom: 32px;
+    left: 50%;
+    width: min(260px, calc(100vw - 40px));
+    min-width: 0;
+    min-height: 46px;
+    transform: translateX(-50%);
+    &:hover {
+      transform: translateX(-50%);
+    }
   }
 }
 
 @media (width <= 520px) {
   :deep(.signup-bos-dialog) {
-    width: calc(100vw - 28px) !important;
+    width: calc(100vw - 24px) !important;
+    .el-dialog__header {
+      padding: 14px 16px 10px;
+    }
+    .el-dialog__title {
+      font-size: 16.5px;
+    }
     .el-dialog__body {
-      padding: 18px 18px 8px;
+      padding: 14px 16px 6px;
     }
     .el-dialog__footer {
-      padding: 10px 18px 18px;
+      padding: 10px 16px 14px;
+    }
+  }
+  .dialog-actions {
+    flex-direction: row-reverse;
+    .el-button {
+      flex: 1;
+      margin-left: 0;
     }
   }
 }
