@@ -1,6 +1,31 @@
 <template>
   <div class="signup-bos-page">
-    <el-button type="primary" class="signup-trigger" @click="dialogVisible = true"> COBA GRATIS </el-button>
+    <section class="signup-bos-card">
+      <span class="signup-eyebrow">AKUN UTAMA NEXPRO</span>
+      <h1 class="signup-title">Daftar Akun Bos</h1>
+      <p class="signup-subtitle">
+        Kelola proyek konstruksi, pantau material diterima, opname lapangan, dan evaluasi kinerja dalam satu dashboard.
+      </p>
+
+      <ul class="signup-highlights">
+        <li>
+          <span class="check-dot">&#10003;</span>
+          <span>Pantau ringkasan kinerja &amp; grafik evaluasi langsung</span>
+        </li>
+        <li>
+          <span class="check-dot">&#10003;</span>
+          <span>Kelola akun Pelaksana lapangan dalam satu perusahaan</span>
+        </li>
+        <li>
+          <span class="check-dot">&#10003;</span>
+          <span>Dokumentasi foto, titik GPS, dan ekspor laporan PDF</span>
+        </li>
+      </ul>
+
+      <el-button type="primary" class="signup-trigger" @click="dialogVisible = true"> COBA GRATIS </el-button>
+
+      <a class="signup-back-link" href="#/daftar">&larr; Kembali ke Pilih Jenis Pendaftaran</a>
+    </section>
 
     <el-dialog
       v-model="dialogVisible"
@@ -153,48 +178,125 @@ const submitForm = async () => {
 :global(.public-layout.is-signup-bos .public-header) {
   display: none;
 }
-:global(.public-layout.is-signup-bos .public-main) {
+:global(.public-layout.is-signup-bos .public-main),
+:global(.public-layout.is-signup-bos .layout-content) {
   min-height: 100vh;
   padding: 0;
 }
-:global(.public-layout.is-signup-bos .layout-content) {
-  min-height: 100vh;
-}
 .signup-bos-page {
-  position: relative;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  overflow: hidden;
-  background-color: #0f2b5b;
-  background-image: url('@/assets/branding/BG-10.jpg') !important;
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
+  padding: 24px 16px;
+  color: var(--nexpro-text-primary, var(--el-text-color-primary));
+  background-color: var(--el-bg-color-page);
+  background-image: none;
+}
+.signup-bos-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 26px 24px;
+  background-color: var(--el-bg-color);
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #e87524;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 6%);
+}
+:global(html.dark) .signup-bos-card {
+  background-color: #343434;
+  border-color: #505050;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 32%);
+}
+.signup-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #d46519;
+  letter-spacing: 1.2px;
+}
+:global(html.dark) .signup-eyebrow {
+  color: #f5b963;
+}
+.signup-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--nexpro-text-primary, var(--el-text-color-primary));
+}
+.signup-subtitle {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--nexpro-text-secondary, var(--el-text-color-regular));
+}
+.signup-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  margin: 0 0 22px;
+  list-style: none;
+  background-color: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 8px;
+  li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--nexpro-text-secondary, var(--el-text-color-regular));
+  }
+}
+:global(html.dark) .signup-highlights {
+  background-color: #2b2b2b;
+  border-color: #505050;
+}
+.check-dot {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #ffffff;
+  text-align: center;
+  background-color: #16a34a;
+  border-radius: 50%;
 }
 .signup-trigger {
-  position: absolute;
-  top: 569px;
-  left: 221px;
-  min-width: 190px;
-  min-height: 46px;
-  padding: 0 26px;
+  width: 100%;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   letter-spacing: 0.5px;
-  background: linear-gradient(100deg, #f28c28, #e64b25);
-  border: none;
-  border-radius: 7px;
-  box-shadow: 0 5px 18px rgb(0 0 0 / 25%);
-  transform: translate(-50%, -50%);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  background-color: #e87524 !important;
+  border-color: #e87524 !important;
+  border-radius: 8px;
+  &:hover,
+  &:focus {
+    background-color: #d46519 !important;
+    border-color: #d46519 !important;
+  }
+}
+.signup-back-link {
+  display: block;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--nexpro-text-muted, var(--el-text-color-secondary));
+  text-align: center;
+  text-decoration: none;
   &:hover {
-    box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
-    transform: translate(-50%, calc(-50% - 2px));
+    color: #e87524;
+    text-decoration: underline;
   }
 }
 .form-layout {
@@ -240,36 +342,28 @@ const submitForm = async () => {
   }
 }
 
-@media (width <= 768px) {
+@media (width <= 520px) {
   .signup-bos-page {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: 100%;
-    max-width: 100vw;
-    min-height: 100dvh;
-    padding: 16px 16px 28px;
-    overflow-x: hidden;
-    background-color: #0b1d3a;
-    background-position: center center !important;
-    background-size: contain !important;
+    padding: 16px 12px;
   }
-  .signup-trigger {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    left: auto;
-    width: min(260px, calc(100vw - 40px));
-    min-width: 0;
-    min-height: 46px;
-    transform: none;
-    &:hover {
-      transform: none;
+  .signup-bos-card {
+    padding: 20px 16px 18px;
+  }
+  .signup-title {
+    font-size: 21px;
+  }
+  .signup-subtitle {
+    margin-bottom: 14px;
+    font-size: 12.5px;
+  }
+  .signup-highlights {
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 18px;
+    li {
+      font-size: 12px;
     }
   }
-}
-
-@media (width <= 520px) {
   :deep(.signup-bos-dialog) {
     width: calc(100vw - 24px) !important;
     .el-dialog__header {
