@@ -56,7 +56,7 @@
         <router-view />
       </div>
     </main>
-    <Assistenku v-if="route.path === '/demo-aplikasi'" />
+    <Assistenku />
   </div>
 </template>
 

@@ -103,129 +103,210 @@ const sendMessage = () => {
 <style lang="scss">
 .assistenku-trigger {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 22px;
+  bottom: 22px;
   z-index: 2000;
   display: inline-flex;
-  gap: 10px;
+  gap: 9px;
   align-items: center;
-  padding: 12px 19px;
-  font-size: 14px;
+  padding: 11px 18px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #ffffff;
   cursor: pointer;
-  background: #142b45;
-  border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 30px;
-  box-shadow: 0 6px 22px rgb(20 43 69 / 28%);
-  transition: all 0.2s ease;
+  background: #0f2b5b;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgb(15 43 91 / 28%);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
   &:hover {
-    background: #d02b27;
+    background: #e87524;
+    box-shadow: 0 10px 26px rgb(232 117 36 / 32%);
     transform: translateY(-2px);
+  }
+}
+html.dark .assistenku-trigger {
+  background: #2b2b2b;
+  border-color: #505050;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  &:hover {
+    background: #e87524;
+    border-color: #e87524;
   }
 }
 .assistenku-header {
   display: flex;
   gap: 12px;
   align-items: center;
+  min-width: 0;
   &__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    color: white;
-    background: #142b45;
-    border-radius: 11px;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid #e87524;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  }
+  &__avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
   }
   &__title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
-    color: #142b45;
+    line-height: 1.25;
+    color: var(--nexpro-text-primary, #111827);
   }
   &__subtitle {
-    margin-top: 3px;
-    font-size: 11px;
-    color: #7a8694;
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--nexpro-text-muted, #4b5563);
+  }
+}
+html.dark .assistenku-header {
+  &__title {
+    color: #ffffff !important;
+  }
+  &__subtitle {
+    color: #cbd5e1 !important;
   }
 }
 .assistenku-dialog-overlay {
   .el-dialog {
     max-width: calc(100vw - 24px);
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 14px;
+    box-shadow: 0 18px 48px rgb(0 0 0 / 28%);
   }
   .el-dialog__header {
-    padding: 20px 22px 15px;
+    padding: 16px 20px 14px;
     margin-right: 0;
-    border-bottom: 1px solid #e9edf2;
+    border-bottom: 1px solid var(--el-border-color-light, #e5e7eb);
   }
   .el-dialog__body {
-    padding: 22px;
+    padding: 18px 20px;
   }
   .el-dialog__footer {
-    padding: 16px 22px 19px;
-    border-top: 1px solid #e9edf2;
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--el-border-color-light, #e5e7eb);
+  }
+}
+html.dark .assistenku-dialog-overlay {
+  .el-dialog__header {
+    border-bottom-color: #505050 !important;
+  }
+  .el-dialog__footer {
+    border-top-color: #505050 !important;
   }
 }
 .assistenku-welcome {
-  padding: 20px;
-  margin-bottom: 25px;
-  background: #f3f6fa;
-  border-left: 4px solid #d02b27;
-  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: #f4f6f9;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #e87524;
+  border-radius: 9px;
   &__eyebrow {
-    margin-bottom: 9px;
-    font-size: 11px;
+    margin-bottom: 6px;
+    font-size: 10.5px;
     font-weight: 700;
-    color: #d02b27;
-    letter-spacing: 1.4px;
+    color: #d46519;
+    letter-spacing: 1.1px;
   }
   h2 {
-    margin: 0 0 10px;
-    font-size: 19px;
-    line-height: 1.4;
-    color: #142b45;
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #111827;
   }
   p {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #647184;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #374151;
+  }
+}
+html.dark .assistenku-welcome {
+  background: #2b2b2b;
+  border-color: #505050;
+  border-left-color: #e87524;
+  &__eyebrow {
+    color: #f5b963;
+  }
+  h2 {
+    color: #ffffff;
+  }
+  p {
+    color: #e5e7eb;
   }
 }
 .assistenku-section-label {
-  margin-bottom: 11px;
-  font-size: 10px;
+  margin-bottom: 8px;
+  font-size: 10.5px;
   font-weight: 700;
-  color: #8993a1;
-  letter-spacing: 1px;
+  color: var(--nexpro-text-muted, #4b5563);
+  letter-spacing: 0.9px;
+}
+html.dark .assistenku-section-label {
+  color: #cbd5e1;
 }
 .assistenku-suggestions {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
 }
 .assistenku-suggestion {
   display: flex;
+  gap: 10px;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 12px 14px;
-  color: #34465c;
+  padding: 10px 13px;
+  color: #1f2937;
   text-align: left;
   cursor: pointer;
   background: #ffffff;
-  border: 1px solid #e5eaf0;
-  border-radius: 9px;
-  transition: all 0.2s ease;
-  &:hover {
-    color: #d02b27;
-    background: #fffafa;
-    border-color: #d02b27;
-  }
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  transition: all 0.18s ease;
   span {
-    font-size: 12px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .el-icon {
+    flex-shrink: 0;
+    color: #9ca3af;
+  }
+  &:hover {
+    color: #c65b12;
+    background: rgb(232 117 36 / 6%);
+    border-color: #e87524;
+    .el-icon {
+      color: #e87524;
+    }
+  }
+}
+html.dark .assistenku-suggestion {
+  color: #f1f5f9;
+  background: #2b2b2b;
+  border-color: #505050;
+  &:hover {
+    color: #f5b963;
+    background: rgb(232 117 36 / 10%);
+    border-color: #e87524;
+    .el-icon {
+      color: #f5b963;
+    }
   }
 }
 .assistenku-composer {
@@ -236,54 +317,67 @@ const sendMessage = () => {
   .el-button {
     height: 42px;
     padding: 0 16px;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: #e87524 !important;
+    border-color: #e87524 !important;
+    border-radius: 8px;
+    &:hover:not(:disabled) {
+      background-color: #d46519 !important;
+      border-color: #d46519 !important;
+    }
+    &:disabled {
+      opacity: 0.5;
+    }
   }
 }
 .assistenku-footer-note {
-  margin-top: 10px;
-  font-size: 10px;
-  color: #9aa3ad;
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--nexpro-text-muted, #64748b);
   text-align: left;
+}
+html.dark .assistenku-footer-note {
+  color: #9ca3af;
 }
 
 @media (width <= 600px) {
   .assistenku-trigger {
-    right: 16px;
-    bottom: 16px;
-    padding: 11px 16px;
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 15px;
+    font-size: 13px;
   }
   .assistenku-dialog-overlay {
     .el-dialog {
-      width: calc(100vw - 24px) !important;
+      width: calc(100vw - 20px) !important;
       margin-top: 4vh;
     }
+    .el-dialog__header {
+      padding: 14px 15px 12px;
+    }
     .el-dialog__body {
-      padding: 16px;
+      padding: 14px 15px;
     }
     .el-dialog__footer {
-      padding: 14px 16px;
+      padding: 12px 15px 14px;
     }
   }
   .assistenku-welcome {
-    padding: 16px;
+    padding: 12px 13px;
+    margin-bottom: 12px;
     h2 {
-      font-size: 17px;
+      font-size: 15.5px;
+    }
+    p {
+      font-size: 12px;
     }
   }
-}
-.assistenku-header__icon {
-  flex: 0 0 46px;
-  width: 46px !important;
-  height: 46px !important;
-  padding: 0 !important;
-  overflow: hidden;
-  border: 2px solid #e87524;
-  border-radius: 50% !important;
-}
-.assistenku-header__avatar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  .assistenku-suggestion {
+    padding: 9px 11px;
+    span {
+      font-size: 12px;
+    }
+  }
 }
 </style>
